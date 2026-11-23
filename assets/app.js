@@ -352,6 +352,7 @@
       });
       el.appendChild(cp);
     }
+    if (s.video) el.appendChild(videoBlock(s.video));
     if (s.see) el.appendChild(h('div', { class: 'see' }, '<span class="box-label">이렇게 보이면 성공</span>' + s.see));
     if (s.sim) el.appendChild(simBlock(s.sim, m));
     if (s.trouble && s.trouble.length) {
@@ -367,6 +368,36 @@
       el.appendChild(h('label', { class: 'done-toggle' }, '<input type="checkbox" id="done-' + esc(s.id) + '"> 이 단계를 끝냈어요'));
     }
     return el;
+  }
+
+  // ---------- screencast ----------
+  function videoBlock(v) {
+    const name = typeof v === 'string' ? v : v.name;
+    const box = h('section', { class: 'cast' });
+    box.innerHTML = '<header><b>화면 녹화</b><h4>' + esc((typeof v === 'object' && v.title) || '이 단계를 실제로 해 보는 영상') + '</h4>' +
+      '<p>' + ((typeof v === 'object' && v.note) || '같은 화면을 그대로 따라 하면 됩니다. 소리는 없습니다.') + '</p></header>';
+    const body = h('div', { class: 'cast-body' }, '<p class="note">영상을 불러오는 중입니다…</p>');
+    box.appendChild(body);
+    loadJSON('data/screencasts/' + name + '.json').then((meta) => {
+      body.replaceChildren();
+      const vid = h('video', { controls: true, preload: 'metadata', playsinline: true, src: meta.file, 'aria-label': '화면 녹화 영상' });
+      body.appendChild(vid);
+      if (meta.chapters && meta.chapters.length) {
+        const row = h('div', { class: 'cast-ch' }, '<span class="box-label">장면 바로 가기</span>');
+        const list = h('div', { class: 'cast-ch-list' });
+        meta.chapters.forEach((c) => {
+          const b = h('button', { class: 'btn small', type: 'button' }, esc(c.label));
+          b.addEventListener('click', () => { vid.currentTime = c.t; vid.play().catch(() => {}); });
+          list.appendChild(b);
+        });
+        row.appendChild(list);
+        body.appendChild(row);
+      }
+      body.appendChild(h('p', { class: 'note' }, '길이 ' + Math.round(meta.duration) + '초. 사이트 화면은 바뀔 수 있으니 버튼 이름과 순서를 중심으로 보세요.'));
+    }).catch(() => {
+      body.replaceChildren(h('p', { class: 'note' }, '영상을 불러오지 못했습니다. 아래 따라하기 순서대로 진행하세요.'));
+    });
+    return box;
   }
 
   function simBlock(sim, m) {

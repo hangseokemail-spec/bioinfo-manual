@@ -1,0 +1,359 @@
+{
+ "id": "covid",
+ "no": 9,
+ "title": "코로나19 변이 추적",
+ "question": "바이러스는 어디가 바뀌면서 더 잘 퍼지게 되었을까?",
+ "meta": {
+  "duration": "50분 × 2차시",
+  "level": 2,
+  "account": "필요 없음",
+  "prep": [
+   "PC·태블릿(크롬 권장)",
+   "인터넷"
+  ]
+ },
+ "use": [
+  {
+   "t": "감염병 감시",
+   "d": "각국이 바이러스 유전체를 읽어 새 변이주를 조기에 찾습니다."
+  },
+  {
+   "t": "백신 업데이트",
+   "d": "스파이크 단백질의 변이를 보고 백신에 넣을 변이주를 정합니다."
+  },
+  {
+   "t": "치료 항체 설계",
+   "d": "변이가 몰린 자리를 피하거나 겨냥해 항체를 설계합니다."
+  }
+ ],
+ "learn": [
+  "Nextstrain 계통수에서 변이주(클레이드)의 출현 순서를 읽는 법",
+  "스파이크 단백질의 수용체 결합 부위(RBD)가 사람 ACE2에 붙는 구조",
+  "N501Y, E484K, K417N 같은 표기법 읽기(원래 아미노산·번호·바뀐 아미노산)",
+  "변이가 결합 부위에 몰리는 이유를 자연선택으로 설명"
+ ],
+ "concept": {
+  "title": "먼저 알고 가기",
+  "html": "<p>SARS-CoV-2는 스파이크(S) 단백질의 RBD로 사람 세포의 ACE2 수용체에 붙습니다. <b>N501Y</b>는 ‘501번 아스파라진(N)이 타이로신(Y)으로 바뀜’이라는 뜻입니다. 전파력이 좋아지거나 항체를 피하는 변이가 선택되어 퍼집니다.</p>"
+ },
+ "parts": [
+  {
+   "title": "1차시 · 변이주의 족보",
+   "short": "1차시",
+   "time": "50분",
+   "steps": [
+    {
+     "id": "nextstrain",
+     "title": "Nextstrain 계통수 열기",
+     "time": "15분",
+     "goal": "실시간 계통수에서 변이주의 출현 순서를 확인한다.",
+     "link": {
+      "label": "Nextstrain 열기",
+      "url": "https://nextstrain.org/ncov/open/global/all-time"
+     },
+     "demo": "화면 왼쪽 위 날짜 축(가로)이 시간이라는 것, 점 하나가 바이러스 유전체 하나라는 것을 먼저 짚어 주세요.",
+     "do": [
+      "<span class=\"ui\">Nextstrain 열기</span>를 누릅니다(공개 데이터, 로그인 필요 없음).",
+      "가운데 계통수에서 가로축이 날짜(시간)임을 확인합니다.",
+      "왼쪽 <span class=\"ui\">Color By</span> 메뉴가 <b>Clade</b>인지 확인합니다.",
+      "색깔 범례에서 Alpha, Delta, Omicron 계열을 찾아 처음 나타난 시기를 적습니다.",
+      "점 하나에 마우스를 올려 국가와 날짜를 확인합니다."
+     ],
+     "see": "계통수 왼쪽(초기)에서 오른쪽(최근)으로 갈수록 새 클레이드가 가지를 치며 이어집니다.",
+     "trouble": [
+      "화면이 무거우면 아래 지도(Map) 패널을 접으세요.",
+      "모바일에서는 가로 화면으로 보세요."
+     ],
+     "record": [
+      {
+       "q": "Alpha, Delta, Omicron이 처음 보인 시기를 순서대로 쓰세요.",
+       "a": "Alpha(2020년 말) → Delta(2021년) → Omicron(2021년 말). 계통수에서 각 가지가 시작되는 날짜로 확인합니다."
+      }
+     ]
+    },
+    {
+     "id": "genotype",
+     "title": "501번 자리 색칠하기",
+     "time": "20분",
+     "goal": "특정 아미노산 자리의 변이가 언제 퍼졌는지 본다.",
+     "do": [
+      "<span class=\"ui\">Color By</span>를 <span class=\"ui\">Genotype</span>으로 바꿉니다.",
+      "Gene에 <kbd>S</kbd>, Position에 <kbd>501</kbd>을 입력합니다.",
+      "N(원래)과 Y(변이)의 색이 시간에 따라 어떻게 바뀌는지 봅니다.",
+      "같은 방법으로 484번, 417번도 확인합니다."
+     ],
+     "see": "501번이 Y인 가지가 점점 넓어져 최근에는 대부분이 Y가 됩니다.",
+     "record": [
+      {
+       "q": "N501Y가 여러 변이주에서 따로따로 나타나 퍼진 이유를 추측해 보세요.",
+       "a": "이 변이가 ACE2 결합을 강하게 해 전파에 유리했기 때문에 자연선택으로 여러 번 선택되었다고 볼 수 있습니다(수렴 진화)."
+      }
+     ]
+    },
+    {
+     "id": "notation",
+     "title": "변이 표기법 연습",
+     "time": "15분",
+     "goal": "변이 이름을 읽고 쓴다.",
+     "do": [
+      "E484K, K417N, N501Y를 각각 ‘원래 아미노산 – 번호 – 바뀐 아미노산’으로 풀어 씁니다.",
+      "아미노산 한 글자 표에서 성질(전하, 크기)을 찾아 적습니다."
+     ],
+     "record": [
+      {
+       "q": "E484K는 전하가 어떻게 바뀌나요?",
+       "a": "글루탐산(E, 음전하) → 라이신(K, 양전하). 전하가 정반대가 되어 항체 결합이 약해질 수 있습니다."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "2차시 · 구조에서 변이 위치 보기",
+   "short": "2차시",
+   "time": "50분",
+   "steps": [
+    {
+     "id": "rbd",
+     "title": "RBD–ACE2 결합 구조(6M0J) 보기",
+     "time": "25분",
+     "goal": "변이 자리가 ACE2와 맞닿는 곳에 있는지 확인한다.",
+     "link": {
+      "label": "RCSB PDB 6M0J 열기",
+      "url": "https://www.rcsb.org/structure/6M0J"
+     },
+     "do": [
+      "6M0J 페이지에서 제목 <b>SARS-CoV-2 spike receptor-binding domain bound with ACE2</b>를 확인합니다.",
+      "아래 시뮬레이터에서 <span class=\"ui\">결합면 확대</span>를 누릅니다.",
+      "회색(ACE2)과 초록(RBD)이 맞닿는 곳에서 분홍 막대(417, 484, 501번)를 찾습니다.",
+      "<span class=\"ui\">표면 보기</span>로 두 단백질이 맞물린 모습을 봅니다."
+     ],
+     "sim": {
+      "id": "mol3d",
+      "title": "스파이크 RBD + 사람 ACE2 (PDB 6M0J)",
+      "hint": "회색 = 사람 ACE2(A사슬), 초록 = 바이러스 RBD(E사슬), 분홍 = 변이가 자주 나타난 자리.",
+      "opts": {
+       "file": "data/structures/6M0J_RBD_ACE2.txt",
+       "base": {
+        "cartoon": {
+         "color": "#b9c6c1"
+        }
+       },
+       "styles": [
+        {
+         "sel": {
+          "chain": "E"
+         },
+         "style": {
+          "cartoon": {
+           "color": "#8fd19e"
+          }
+         }
+        },
+        {
+         "sel": {
+          "chain": "E",
+          "resi": [
+           417,
+           484,
+           501
+          ]
+         },
+         "style": {
+          "cartoon": {
+           "color": "#8fd19e"
+          },
+          "stick": {
+           "colorscheme": "magentaCarbon",
+           "radius": 0.35
+          }
+         }
+        },
+        {
+         "sel": {
+          "chain": "A",
+          "resi": [
+           41,
+           353
+          ]
+         },
+         "style": {
+          "cartoon": {
+           "color": "#b9c6c1"
+          },
+          "stick": {
+           "colorscheme": "cyanCarbon",
+           "radius": 0.25
+          }
+         }
+        }
+       ],
+       "views": [
+        {
+         "label": "결합면 확대",
+         "sel": {
+          "chain": "E",
+          "resi": [
+           417,
+           449,
+           484,
+           493,
+           498,
+           501,
+           505
+          ]
+         },
+         "zoom": 0.8
+        }
+       ],
+       "labels": [
+        {
+         "sel": {
+          "chain": "E",
+          "resi": 501,
+          "atom": "CA"
+         },
+         "text": "N501"
+        },
+        {
+         "sel": {
+          "chain": "E",
+          "resi": 484,
+          "atom": "CA"
+         },
+         "text": "E484"
+        },
+        {
+         "sel": {
+          "chain": "E",
+          "resi": 417,
+          "atom": "CA"
+         },
+         "text": "K417"
+        }
+       ],
+       "legend": [
+        {
+         "color": "#8fd19e",
+         "text": "RBD (바이러스)"
+        },
+        {
+         "color": "#b9c6c1",
+         "text": "ACE2 (사람)"
+        },
+        {
+         "color": "#d6336c",
+         "text": "변이 자리"
+        },
+        {
+         "color": "#1c9fd1",
+         "text": "ACE2 Tyr41·Lys353"
+        }
+       ],
+       "surface": {
+        "sel": {
+         "chain": "E"
+        },
+        "opacity": 0.6
+       }
+      }
+     },
+     "see": "501번은 ACE2의 Tyr41·Lys353 바로 앞, 417번도 결합면에 있습니다. 484번은 결합면 가장자리로, 항체가 붙는 자리이기도 합니다.",
+     "record": [
+      {
+       "q": "변이가 RBD에 몰리는 이유는?",
+       "a": "RBD는 수용체 결합(전파력)과 중화 항체 결합(면역 회피)이 모두 일어나는 곳이라, 여기 변이가 바이러스의 생존에 가장 큰 영향을 주기 때문입니다."
+      }
+     ]
+    },
+    {
+     "id": "discuss",
+     "title": "토의: 다음 변이는 어디서?",
+     "time": "25분",
+     "goal": "구조와 진화 지식을 종합해 예측한다.",
+     "do": [
+      "Nextstrain에서 최근 많이 보이는 변이 자리 하나를 골라 Genotype으로 확인합니다.",
+      "그 자리가 RBD 안인지 밖인지 구조에서 찾습니다.",
+      "‘백신 업데이트가 필요한 이유’를 서열·구조 근거로 씁니다."
+     ]
+    }
+   ]
+  }
+ ],
+ "wrapup": {
+  "table": {
+   "head": [
+    "변이",
+    "뜻",
+    "주요 영향(알려진 것)"
+   ],
+   "rows": [
+    [
+     "N501Y",
+     "Asn → Tyr",
+     "ACE2 결합 강화"
+    ],
+    [
+     "E484K",
+     "Glu → Lys",
+     "일부 항체 회피"
+    ],
+    [
+     "K417N",
+     "Lys → Asn",
+     "일부 항체 회피"
+    ]
+   ]
+  }
+ },
+ "teacher": {
+  "timeline": [
+   {
+    "part": "1차시",
+    "rows": [
+     [
+      "0–15분",
+      "Nextstrain 기본"
+     ],
+     [
+      "15–35분",
+      "Genotype 색칠"
+     ],
+     [
+      "35–50분",
+      "표기법"
+     ]
+    ]
+   },
+   {
+    "part": "2차시",
+    "rows": [
+     [
+      "0–25분",
+      "6M0J 구조"
+     ],
+     [
+      "25–50분",
+      "토의"
+     ]
+    ]
+   }
+  ],
+  "pitfalls": [
+   "Nextstrain은 데이터가 커서 학교 PC에서 느릴 수 있습니다. 교사 화면 시연 후 학생은 시뮬레이터 위주로 진행해도 됩니다."
+  ],
+  "sources": [
+   {
+    "label": "Nextstrain SARS-CoV-2 (open data)",
+    "url": "https://nextstrain.org/ncov/open/global/all-time"
+   },
+   {
+    "label": "RCSB PDB 6M0J",
+    "url": "https://www.rcsb.org/structure/6M0J"
+   }
+  ]
+ },
+ "scripts": [
+  "assets/sims/common.js"
+ ]
+}

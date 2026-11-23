@@ -1,0 +1,238 @@
+{
+ "id": "primer",
+ "no": 10,
+ "title": "PCR 프라이머 설계",
+ "question": "원하는 DNA 구간만 골라 복제하려면 프라이머를 어떻게 만들어야 할까?",
+ "meta": {
+  "duration": "50분 × 2차시",
+  "level": 2,
+  "account": "필요 없음",
+  "prep": [
+   "PC·태블릿(크롬 권장)",
+   "인터넷"
+  ]
+ },
+ "use": [
+  {
+   "t": "진단 PCR",
+   "d": "코로나19 PCR 검사는 바이러스 유전자에만 붙는 프라이머로 증폭합니다."
+  },
+  {
+   "t": "유전자 클로닝",
+   "d": "원하는 유전자만 증폭해 플라스미드에 넣을 때 씁니다."
+  },
+  {
+   "t": "학교 PCR 실험",
+   "d": "실험 전에 설계·검증을 컴퓨터로 해 두면 실패를 줄일 수 있습니다."
+  }
+ ],
+ "learn": [
+  "좋은 프라이머의 조건: 길이 18~24, GC 40~60%, Tm 55~65°C, 3' 끝 G/C 1~3개",
+  "정방향(F)과 역방향(R) 프라이머가 서로 반대 가닥에 붙는 원리",
+  "Primer-BLAST로 설계하고 특이성(엉뚱한 곳에 안 붙는지)을 확인하는 법",
+  "PCR 산물 크기를 미리 계산하는 법"
+ ],
+ "concept": {
+  "title": "먼저 알고 가기",
+  "html": "<p>PCR은 두 프라이머 사이 구간만 복제합니다. F 프라이머는 주형의 위 가닥 서열 그대로, R 프라이머는 아래 가닥에 붙으므로 위 가닥의 <b>역상보 서열</b>로 씁니다. 두 프라이머의 녹는점(Tm)이 비슷해야 같은 온도에서 함께 붙습니다.</p>"
+ },
+ "parts": [
+  {
+   "title": "1차시 · 좋은 프라이머의 조건",
+   "short": "1차시",
+   "time": "50분",
+   "steps": [
+    {
+     "id": "rules",
+     "title": "나쁜 프라이머 고쳐 보기",
+     "time": "20분",
+     "goal": "규칙을 숫자로 확인하며 익힌다.",
+     "do": [
+      "아래 시뮬레이터의 F 칸에 GFP 첫 20염기 <kbd>ATGAGTAAAGGAGAAGAACT</kbd>를 넣습니다.",
+      "GC%와 Tm이 주황(기준 밖)인지 확인합니다.",
+      "F 칸에 <kbd>CTGTCAGTGGAGAGGGTGAAG</kbd>를 넣고 숫자가 어떻게 바뀌는지 봅니다.",
+      "R 칸의 서열이 주형 어디에 붙는지, 산물 크기가 얼마인지 확인합니다."
+     ],
+     "sim": {
+      "id": "primer-check",
+      "title": "프라이머 검사기 (GFP 주형)",
+      "hint": "초록 = 기준 안, 주황 = 주의, 분홍 = 나쁨.",
+      "opts": {
+       "template": "ATGAGTAAAGGAGAAGAACTTTTCACTGGAGTTGTCCCAATTCTTGTTGAATTAGATGGTGATGTTAATGGGCACAAATTTTCTGTCAGTGGAGAGGGTGAAGGTGATGCAACATACGGAAAACTTACCCTTAAATTTATTTGCACTACTGGAAAACTACCTGTTCCATGGCCAACACTTGTCACTACTTTCTCTTATGGTGTTCAATGCTTTTCAAGATACCCAGATCATATGAAACAGCATGACTTTTTCAAGAGTGCCATGCCCGAAGGTTATGTACAGGAAAGAACTATATTTTTCAAAGATGACGGGAACTACAAGACACGTGCTGAAGTCAAGTTTGAAGGTGATACCCTTGTTAATAGAATCGAGTTAAAAGGTATTGATTTTAAAGAAGATGGAAACATTCTTGGACACAAATTGGAATACAACTATAACTCACACAATGTATACATCATGGCAGACAAACAAAAGAATGGAATCAAAGTTAACTTCAAAATTAGACACAACATTGAAGATGGAAGCGTTCAACTAGCAGACCATTATCAACAAAATACTCCAATTGGCGATGGCCCTGTCCTTTTACCAGACAACCATTACCTGTCCACACAATCTGCCCTTTCGAAAGATCCCAACGAAAAGAGAGACCACATGGTCCTTCTTGAGTTTGTAACAGCTGCTGGGATTACACATGGCATGGATGAACTATACAAATAA",
+       "fwd": "ATGAGTAAAGGAGAAGAACT",
+       "rev": "GGGCAGATTGTGTGGACAGG"
+      }
+     },
+     "see": "첫 20염기는 GC 35%, Tm 약 46°C로 너무 낮고, 고친 F는 GC 52%, Tm 약 59°C로 R과 비슷합니다. 산물은 <b>537 bp</b>입니다.",
+     "record": [
+      {
+       "q": "두 프라이머의 Tm 차이가 크면 어떤 문제가 생기나요?",
+       "a": "낮은 Tm에 맞추면 높은 쪽이 엉뚱한 곳에도 붙고, 높은 Tm에 맞추면 낮은 쪽이 잘 붙지 않아 증폭이 약해집니다."
+      }
+     ]
+    },
+    {
+     "id": "rc",
+     "title": "R 프라이머가 역상보인 이유",
+     "time": "15분",
+     "goal": "두 가닥과 5'→3' 방향을 그림으로 이해한다.",
+     "do": [
+      "노트에 이중 가닥 DNA를 그리고 5', 3'을 표시합니다.",
+      "F는 위 가닥과 같은 서열로 아래 가닥에 붙어 오른쪽으로, R은 아래 가닥과 같은 서열로 위 가닥에 붙어 왼쪽으로 늘어남을 화살표로 그립니다.",
+      "시뮬레이터 R 칸의 서열을 거꾸로 뒤집고 상보 염기로 바꿔 GFP 서열에서 찾아봅니다."
+     ],
+     "record": [
+      {
+       "q": "R 프라이머 GGGCAGATTGTGTGGACAGG의 역상보 서열은?",
+       "a": "CCTGTCCACACAATCTGCCC. 이 서열이 GFP 위 가닥에 있습니다."
+      }
+     ]
+    },
+    {
+     "id": "design",
+     "title": "내 프라이머 설계해 보기",
+     "time": "15분",
+     "goal": "규칙을 지켜 다른 구간의 프라이머를 직접 만든다.",
+     "do": [
+      "GFP 주형의 다른 구간에서 20염기를 골라 F로 넣어 봅니다.",
+      "모든 칸이 초록이 될 때까지 위치를 조정합니다.",
+      "산물 크기가 300~600 bp가 되도록 R도 바꿔 봅니다."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "2차시 · Primer-BLAST로 설계와 검증",
+   "short": "2차시",
+   "time": "50분",
+   "steps": [
+    {
+     "id": "pblast",
+     "title": "Primer-BLAST로 자동 설계",
+     "time": "25분",
+     "goal": "실제 연구 도구로 프라이머를 설계한다.",
+     "link": {
+      "label": "Primer-BLAST 열기",
+      "url": "https://www.ncbi.nlm.nih.gov/tools/primer-blast/"
+     },
+     "do": [
+      "<span class=\"ui\">Primer-BLAST 열기</span>를 누릅니다.",
+      "<b>PCR Template</b> 칸에 GFP 서열을 붙여 넣습니다(아래 복사).",
+      "<b>PCR product size</b>를 Min <kbd>300</kbd>, Max <kbd>600</kbd>으로 정합니다.",
+      "<b>Primer Pair Specificity Checking Parameters</b>의 Database는 <b>Refseq mRNA</b>, Organism은 <b>Homo sapiens</b>로 둡니다.",
+      "<span class=\"ui\">Get Primers</span>를 누릅니다.",
+      "Primer pair 1의 서열, Tm, GC%, Product length를 적습니다."
+     ],
+     "copy": [
+      {
+       "label": "GFP CDS (M62653, 717염기)",
+       "text": ">GFP_CDS\nATGAGTAAAGGAGAAGAACTTTTCACTGGAGTTGTCCCAATTCTTGTTGAATTAGATGGT\nGATGTTAATGGGCACAAATTTTCTGTCAGTGGAGAGGGTGAAGGTGATGCAACATACGGA\nAAACTTACCCTTAAATTTATTTGCACTACTGGAAAACTACCTGTTCCATGGCCAACACTT\nGTCACTACTTTCTCTTATGGTGTTCAATGCTTTTCAAGATACCCAGATCATATGAAACAG\nCATGACTTTTTCAAGAGTGCCATGCCCGAAGGTTATGTACAGGAAAGAACTATATTTTTC\nAAAGATGACGGGAACTACAAGACACGTGCTGAAGTCAAGTTTGAAGGTGATACCCTTGTT\nAATAGAATCGAGTTAAAAGGTATTGATTTTAAAGAAGATGGAAACATTCTTGGACACAAA\nTTGGAATACAACTATAACTCACACAATGTATACATCATGGCAGACAAACAAAAGAATGGA\nATCAAAGTTAACTTCAAAATTAGACACAACATTGAAGATGGAAGCGTTCAACTAGCAGAC\nCATTATCAACAAAATACTCCAATTGGCGATGGCCCTGTCCTTTTACCAGACAACCATTAC\nCTGTCCACACAATCTGCCCTTTCGAAAGATCCCAACGAAAAGAGAGACCACATGGTCCTT\nCTTGAGTTTGTAACAGCTGCTGGGATTACACATGGCATGGATGAACTATACAAATAA"
+      }
+     ],
+     "see": "Primer pair 1~10이 나오고, 각 쌍에 Tm 약 59~61°C, GC 45~60%가 표시됩니다. 특이성 검사 결과 사람 mRNA에는 붙는 곳이 없다고 나옵니다.",
+     "trouble": [
+      "결과가 1~2분 걸릴 수 있습니다.",
+      "‘No primers found’가 나오면 product size 범위를 넓히세요."
+     ],
+     "record": [
+      {
+       "q": "특이성 검사에서 사람 mRNA를 고른 이유는?",
+       "a": "사람 세포에 넣은 GFP 유전자를 검출할 때 사람 유전자가 잘못 증폭되지 않는지 확인하기 위해서입니다."
+      }
+     ]
+    },
+    {
+     "id": "check",
+     "title": "자동 설계 결과 검사하기",
+     "time": "25분",
+     "goal": "Primer-BLAST 결과를 시뮬레이터로 다시 검증한다.",
+     "do": [
+      "Primer pair 1의 F, R을 1차시 시뮬레이터에 넣습니다.",
+      "산물 크기가 Primer-BLAST 값과 같은지 확인합니다.",
+      "Tm 값이 조금 다른 이유(계산식 차이)를 토의합니다."
+     ]
+    }
+   ]
+  }
+ ],
+ "wrapup": {
+  "table": {
+   "head": [
+    "항목",
+    "좋은 범위"
+   ],
+   "rows": [
+    [
+     "길이",
+     "18~24 nt"
+    ],
+    [
+     "GC%",
+     "40~60%"
+    ],
+    [
+     "Tm",
+     "55~65°C, 두 프라이머 차이 5°C 이내"
+    ],
+    [
+     "3' 끝",
+     "마지막 5개 중 G/C 1~3개"
+    ],
+    [
+     "피할 것",
+     "같은 염기 4~5개 연속, 자기 상보 서열"
+    ]
+   ]
+  }
+ },
+ "teacher": {
+  "timeline": [
+   {
+    "part": "1차시",
+    "rows": [
+     [
+      "0–20분",
+      "나쁜 프라이머 고치기"
+     ],
+     [
+      "20–35분",
+      "역상보 그림"
+     ],
+     [
+      "35–50분",
+      "직접 설계"
+     ]
+    ]
+   },
+   {
+    "part": "2차시",
+    "rows": [
+     [
+      "0–25분",
+      "Primer-BLAST"
+     ],
+     [
+      "25–50분",
+      "검증"
+     ]
+    ]
+   }
+  ],
+  "pitfalls": [
+   "R 프라이머를 위 가닥 서열 그대로 쓰는 실수가 가장 많습니다.",
+   "시뮬레이터 Tm은 간이식이라 Primer-BLAST와 1~3°C 다를 수 있습니다."
+  ],
+  "sources": [
+   {
+    "label": "GenBank M62653 GFP CDS"
+   },
+   {
+    "label": "Primer-BLAST",
+    "url": "https://www.ncbi.nlm.nih.gov/tools/primer-blast/"
+   }
+  ]
+ },
+ "scripts": [
+  "assets/sims/common.js"
+ ]
+}

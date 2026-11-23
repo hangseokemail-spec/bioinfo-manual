@@ -242,6 +242,15 @@ body.teacher .teacher-only { display: block; }
 .tip .box-label { color: var(--ink); }
 .note { font-size: 14.5px; color: var(--muted); }
 
+.cast { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--surface-2); }
+.cast > header { padding: 12px 16px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; border-bottom: 1px solid var(--line); }
+.cast > header b { font: 600 12px/1 var(--font-mono); letter-spacing: .06em; color: var(--mut); }
+.cast > header h4 { font-size: 17px; }
+.cast > header p { flex-basis: 100%; font-size: 14.5px; color: var(--muted); }
+.cast-body { padding: 14px 16px; display: grid; gap: 10px; }
+.cast-body video { width: 100%; height: auto; border-radius: 10px; background: #0d1411; display: block; }
+.cast-ch-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+
 .sim { border: 2px solid var(--accent); border-radius: 14px; overflow: hidden; background: var(--surface); }
 .sim > header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; padding: 12px 16px; background: var(--accent-soft); }
 .sim > header b { font: 600 12px/1 var(--font-mono); letter-spacing: .06em; color: var(--accent); }

@@ -1,0 +1,285 @@
+{
+ "id": "blast",
+ "no": 2,
+ "title": "DNA 탐정: 이 서열의 주인은?",
+ "question": "정체를 모르는 DNA 조각의 주인을 어떻게 알아낼까?",
+ "meta": {
+  "duration": "50분 × 1차시",
+  "level": 1,
+  "account": "필요 없음",
+  "prep": [
+   "PC·태블릿(크롬 권장)",
+   "인터넷",
+   "결과 기록표"
+  ]
+ },
+ "use": [
+  {
+   "t": "식품 원료 판별",
+   "d": "가공 식품 속 DNA를 검색해 표시된 원료가 맞는지 확인합니다(#06)."
+  },
+  {
+   "t": "병원체 확인",
+   "d": "환자 시료에서 읽은 서열을 검색해 어떤 세균·바이러스인지 알아냅니다."
+  },
+  {
+   "t": "연구의 첫 검색",
+   "d": "새로 얻은 서열이 이미 알려진 유전자인지 확인할 때 연구자가 가장 먼저 쓰는 도구입니다."
+  }
+ ],
+ "learn": [
+  "BLAST가 ‘서열의 검색 엔진’이라는 것",
+  "결과표의 <b>Query Cover · E value · Per. Ident</b> 세 숫자로 결과를 믿을지 판단하는 법",
+  "일치율 100%가 아니어도 가까운 종을 추정할 수 있다는 것",
+  "검색 결과를 근거와 함께 표로 정리하는 법"
+ ],
+ "concept": {
+  "title": "먼저 알고 가기",
+  "html": "<p>BLAST는 내가 가진 서열을 수억 개의 공개 서열과 비교해 가장 비슷한 것을 찾아 줍니다. 결과를 볼 때는 세 가지를 확인합니다. <b>Query Cover</b>: 내 서열의 몇 %가 맞춰졌나. <b>E value</b>: 이만큼 비슷한 서열이 우연히 나올 기댓값(0에 가까울수록 믿을 만함). <b>Per. Ident</b>: 맞춰진 부분에서 같은 글자의 비율.</p>"
+ },
+ "parts": [
+  {
+   "title": "1차시 · 다섯 개의 DNA 시료 감정하기",
+   "short": "1차시",
+   "time": "50분",
+   "steps": [
+    {
+     "id": "first",
+     "title": "첫 번째 시료 함께 검색하기",
+     "time": "12분",
+     "goal": "BLAST 화면 구성과 결과표 읽는 법을 익힌다.",
+     "link": {
+      "label": "BLAST 열기",
+      "url": "https://blast.ncbi.nlm.nih.gov/Blast.cgi?PROGRAM=blastn&PAGE_TYPE=BlastSearch&LINK_LOC=blasthome"
+     },
+     "demo": "시료 1을 교사가 시연합니다. 결과 첫 화면의 그래픽(빨간 막대)과 Descriptions 표 두 부분을 짚어 주세요.",
+     "do": [
+      "<span class=\"ui\">시료 1</span>의 <span class=\"ui\">복사</span>를 누릅니다.",
+      "<span class=\"ui\">BLAST 열기</span>를 누릅니다(Nucleotide BLAST 화면).",
+      "<b>Enter Query Sequence</b> 큰 칸에 서열을 붙여 넣습니다.",
+      "<b>Choose Search Set</b>의 Database는 기본값(<b>core_nt</b>)을 그대로 둡니다.",
+      "<b>Program Selection</b>은 기본값(<b>Highly similar sequences, megablast</b>)을 그대로 둡니다.",
+      "맨 아래 파란 <span class=\"ui\">BLAST</span> 버튼을 누르고 결과를 기다립니다(10초~1분).",
+      "결과의 <span class=\"ui\">Descriptions</span> 탭에서 맨 위 결과의 이름, <b>Query Cover</b>, <b>E value</b>, <b>Per. Ident</b>를 적습니다."
+     ],
+     "copy": [
+      {
+       "label": "시료 1",
+       "note": "정체를 모르는 DNA 조각 300염기",
+       "text": ">sample_1\nATGGTGCATCTGACTCCTGAGGAGAAGTCTGCCGTTACTGCCCTGTGGGGCAAGGTGAAC\nGTGGATGAAGTTGGTGGTGAGGCCCTGGGCAGGCTGCTGGTGGTCTACCCTTGGACCCAG\nAGGTTCTTTGAGTCCTTTGGGGATCTGTCCACTCCTGATGCTGTTATGGGCAACCCTAAG\nGTGAAGGCTCATGGCAAGAAAGTGCTCGGTGCCTTTAGTGATGGCCTGGCTCACCTGGAC\nAACCTCAAGGGCACCTTTGCCACACTGAGTGAGCTGCACTGTGACAAGCTGCACGTGGAT"
+      }
+     ],
+     "see": "맨 위 결과가 <b>Homo sapiens hemoglobin subunit beta (HBB)</b>이고 Query Cover 100%, E value 0(또는 매우 작은 값), Per. Ident 100%입니다.",
+     "trouble": [
+      "결과 페이지가 ‘Searching’에서 오래 멈추면 새로고침하지 말고 기다리세요. 1분 넘으면 다시 제출합니다.",
+      "결과에 같은 유전자가 여러 줄 나오는 것은 여러 사람·여러 연구에서 등록한 서열이기 때문입니다."
+     ],
+     "record": [
+      {
+       "q": "시료 1의 주인과 근거(세 숫자)를 쓰세요.",
+       "a": "사람 HBB. Query Cover 100%, E value 0에 가까움, Per. Ident 100%."
+      }
+     ]
+    },
+    {
+     "id": "groups",
+     "title": "나머지 네 시료 조별로 감정하기",
+     "time": "18분",
+     "goal": "같은 방법을 혼자 반복하며 결과를 표로 정리한다.",
+     "link": {
+      "label": "BLAST 열기",
+      "url": "https://blast.ncbi.nlm.nih.gov/Blast.cgi?PROGRAM=blastn&PAGE_TYPE=BlastSearch&LINK_LOC=blasthome"
+     },
+     "do": [
+      "조마다 시료 2~5 중 하나를 맡습니다(시간이 되면 모두).",
+      "같은 순서로 BLAST를 실행합니다.",
+      "결과표 위 3줄의 생물 이름과 세 숫자를 기록표에 적습니다.",
+      "Scientific Name 열을 보고 무슨 생물인지 한국어로 찾아 적습니다."
+     ],
+     "copy": [
+      {
+       "label": "시료 2",
+       "note": "300염기",
+       "text": ">sample_2\nATGAGTAAAGGAGAAGAACTTTTCACTGGAGTTGTCCCAATTCTTGTTGAATTAGATGGT\nGATGTTAATGGGCACAAATTTTCTGTCAGTGGAGAGGGTGAAGGTGATGCAACATACGGA\nAAACTTACCCTTAAATTTATTTGCACTACTGGAAAACTACCTGTTCCATGGCCAACACTT\nGTCACTACTTTCTCTTATGGTGTTCAATGCTTTTCAAGATACCCAGATCATATGAAACAG\nCATGACTTTTTCAAGAGTGCCATGCCCGAAGGTTATGTACAGGAAAGAACTATATTTTTC"
+      },
+      {
+       "label": "시료 3",
+       "note": "300염기",
+       "text": ">sample_3\nATGTTTGTTTTTCTTGTTTTATTGCCACTAGTCTCTAGTCAGTGTGTTAATCTTACAACC\nAGAACTCAATTACCCCCTGCATACACTAATTCTTTCACACGTGGTGTTTATTACCCTGAC\nAAAGTTTTCAGATCCTCAGTTTTACATTCAACTCAGGACTTGTTCTTACCTTTCTTTTCC\nAATGTTACTTGGTTCCATGCTATACATGTCTCTGGGACCAATGGTACTAAGAGGTTTGAT\nAACCCTGTCCTACCATTTAATGATGGTGTTTATTTTGCTTCCACTGAGAAGTCTAACATA"
+      },
+      {
+       "label": "시료 4",
+       "note": "400염기",
+       "text": ">sample_4\nAGTTTGATCATGGCTCAGATTGAACGCTGGCGGCAGGCCTAACACATGCAAGTCGAACGG\nTAACAGGAAGCAGCTTGCTGCTTTGCTGACGAGTGGCGGACGGGTGAGTAATGTCTGGGA\nAACTGCCTGATGGAGGGGGATAACTACTGGAAACGGTAGCTAATACCGCATAACGTCGCA\nAGCACAAAGAGGGGGACCTTAGGGCCTCTTGCCATCGGATGTGCCCAGATGGGATTAGCT\nAGTAGGTGGGGTAACGGCTCACCTAGGCGACGATCCCTAGCTGGTCTGAGAGGATGACCA\nGCAACACTGGAACTGAGACACGGTCCAGACTCCTACGGGAGGCAGCAGTGGGGAATATTG\nCACAATGGGCGCAAGCCTGATGCAGCCATGCNGCGTGTAT"
+      },
+      {
+       "label": "시료 5",
+       "note": "400염기",
+       "text": ">sample_5\nATGACCCCGACACGCAAAATTAACCCACTAATAAAATTAATTAATCACTCATTTATCGAC\nCTCCCCACCCCATCCAACATTTCCGCATGATGGAACTTCGGCTCACTTCTCGGCGCCTGC\nCTAATCCTTCAAATTACCACAGGATTATTCCTAGCTATACACTACTCACCAGACGCCTCA\nACCGCCTTCTCGTCGATCGCCCACATCACCCGAGACGTAAACTATGGTTGGATCATCCGC\nTACCTCCACGCTAACGGCGCCTCAATATTTTTTATCTGCCTCTTCCTACACATCGGCCGA\nGGTCTATATTACGGCTCATTTCTCTACCTAGAAACCTGAAACATTGGCATTATCCTCTTG\nCTCACAACCATAGCAACAGCCTTTATGGGCTATGTCCTCC"
+      }
+     ],
+     "see": "시료마다 맨 위 결과의 Per. Ident가 99~100%로 나옵니다. 시료 5는 1위와 2·3위의 일치율 차이가 눈에 띕니다.",
+     "record": [
+      {
+       "q": "시료 2~5의 주인은?",
+       "a": "2: 해파리 GFP(실험용 벡터로도 많이 나옴) · 3: SARS-CoV-2 스파이크 유전자 · 4: 대장균 16S rRNA · 5: 침팬지 미토콘드리아 cytb"
+      }
+     ]
+    },
+    {
+     "id": "read",
+     "title": "애매한 결과 해석하기",
+     "time": "12분",
+     "goal": "1위가 아닌 결과의 숫자로 가까운 종과 먼 종을 구별한다.",
+     "do": [
+      "시료 5의 결과에서 보노보와 사람 줄을 찾아 Per. Ident를 비교합니다.",
+      "아래 시뮬레이터 표에서 각 줄을 눌러 해석을 읽습니다.",
+      "열 제목(E value, Per. Ident)을 눌러 정렬해 봅니다."
+     ],
+     "sim": {
+      "id": "blast-reader",
+      "title": "결과표 해석 연습 (시료 5)",
+      "hint": "일치율은 실제 서열로 계산한 값입니다. 점수와 E value는 예시입니다.",
+      "opts": {
+       "hits": [
+        {
+         "desc": "Pan troglodytes mitochondrion, complete genome",
+         "score": 739,
+         "cover": 100,
+         "evalue": "0",
+         "ident": 100.0,
+         "good": true,
+         "why": "1위: 침팬지와 완전히 같음 → 시료의 주인은 침팬지"
+        },
+        {
+         "desc": "Pan paniscus mitochondrion, complete genome",
+         "score": 630,
+         "cover": 100,
+         "evalue": "1e-178",
+         "ident": 95.8,
+         "why": "보노보: 같은 속(Pan)이라 매우 비슷하지만 100%는 아님"
+        },
+        {
+         "desc": "Homo sapiens mitochondrion, complete genome",
+         "score": 540,
+         "cover": 100,
+         "evalue": "4e-151",
+         "ident": 90.2,
+         "why": "사람: 가까운 친척이지만 다른 종"
+        },
+        {
+         "desc": "Gorilla gorilla gorilla mitochondrion, complete genome",
+         "score": 510,
+         "cover": 100,
+         "evalue": "2e-142",
+         "ident": 88.8
+        },
+        {
+         "desc": "Macaca mulatta mitochondrion, complete genome",
+         "score": 340,
+         "cover": 98,
+         "evalue": "8e-91",
+         "ident": 79.2,
+         "bad": true,
+         "why": "E value는 작지만 일치율이 낮음 → 먼 친척"
+        }
+       ]
+      }
+     },
+     "see": "E value가 모두 매우 작아도(=우연이 아님) 일치율 차이로 ‘같은 종’과 ‘친척 종’을 구별할 수 있습니다.",
+     "record": [
+      {
+       "q": "E value가 작다는 것만으로 같은 종이라고 할 수 있나요?",
+       "a": "아닙니다. E value는 ‘우연이 아니다’만 알려 줍니다. 같은 종인지는 일치율(대개 98~99% 이상)과 Query Cover를 함께 봐야 합니다."
+      }
+     ]
+    },
+    {
+     "id": "report",
+     "title": "감정서 쓰기",
+     "time": "8분",
+     "goal": "결과를 근거와 함께 보고서 형식으로 정리한다.",
+     "do": [
+      "시료 하나를 골라 ‘감정서’를 씁니다: 시료 번호, 판정한 생물, 근거 숫자 3개, 확신 정도(높음/보통/낮음).",
+      "확신이 낮은 경우 무엇을 더 하면 좋을지 씁니다(더 긴 서열, 다른 유전자)."
+     ],
+     "see": "숫자 근거가 들어간 감정서가 완성됩니다."
+    }
+   ]
+  }
+ ],
+ "wrapup": {
+  "table": {
+   "head": [
+    "숫자",
+    "뜻",
+    "믿을 만한 기준(대략)"
+   ],
+   "rows": [
+    [
+     "Query Cover",
+     "내 서열 중 맞춰진 비율",
+     "90% 이상"
+    ],
+    [
+     "E value",
+     "우연히 이만큼 비슷할 기댓값",
+     "1e-50보다 작음"
+    ],
+    [
+     "Per. Ident",
+     "맞춰진 부분의 같은 글자 비율",
+     "같은 종 판정에 98~99% 이상"
+    ]
+   ]
+  },
+  "think": [
+   {
+    "q": "시료 2(GFP)를 검색하면 해파리보다 ‘cloning vector’가 많이 나옵니다. 왜일까요?",
+    "a": "GFP 유전자는 실험용 벡터(플라스미드)에 넣어 전 세계에서 쓰기 때문에, 해파리 자체보다 벡터 서열이 데이터베이스에 훨씬 많이 등록되어 있습니다."
+   }
+  ]
+ },
+ "teacher": {
+  "timeline": [
+   {
+    "part": "1차시",
+    "rows": [
+     [
+      "0–12분",
+      "STEP 01 시연"
+     ],
+     [
+      "12–30분",
+      "STEP 02 조별 검색"
+     ],
+     [
+      "30–42분",
+      "STEP 03 해석 시뮬레이터"
+     ],
+     [
+      "42–50분",
+      "STEP 04 감정서"
+     ]
+    ]
+   }
+  ],
+  "pitfalls": [
+   "여러 반이 동시에 검색하면 NCBI가 느려질 수 있습니다. 조별로 시료를 나누면 요청이 줄어듭니다.",
+   "학생들이 첫 줄만 보고 끝내기 쉽습니다. 2·3위와 비교하게 하세요."
+  ],
+  "sources": [
+   {
+    "label": "NCBI BLAST",
+    "url": "https://blast.ncbi.nlm.nih.gov/"
+   },
+   {
+    "label": "시료 서열",
+    "note": "NM_000518(HBB), M62653(GFP), NC_045512.2(SARS-CoV-2 S), NR_024570(대장균 16S), NC_001643(침팬지 cytb)의 앞부분"
+   }
+  ]
+ },
+ "scripts": [
+  "assets/sims/common.js"
+ ]
+}

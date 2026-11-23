@@ -1,0 +1,34 @@
+{
+ "file": "data/screencasts/abo-clustal.mp4",
+ "duration": 116.7,
+ "chapters": [
+  {
+   "t": 11.5,
+   "label": "STEP 05 시작"
+  },
+  {
+   "t": 14.3,
+   "label": "1 · DNA 고르기"
+  },
+  {
+   "t": 20.2,
+   "label": "2 · 서열 붙여 넣기"
+  },
+  {
+   "t": 27.7,
+   "label": "3 · Submit"
+  },
+  {
+   "t": 33.6,
+   "label": "4 · 기다리기"
+  },
+  {
+   "t": 40.2,
+   "label": "5 · Alignments 탭"
+  },
+  {
+   "t": 106.0,
+   "label": "6 · 다른 자리 찾기"
+  }
+ ]
+}

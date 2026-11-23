@@ -1,0 +1,490 @@
+{
+ "id": "sickle",
+ "no": 4,
+ "title": "겸형적혈구 빈혈증: 염기 하나가 바꾼 단백질",
+ "question": "A 하나가 T로 바뀌었을 뿐인데 왜 적혈구가 낫 모양이 될까?",
+ "meta": {
+  "duration": "50분 × 2차시",
+  "level": 2,
+  "account": "필요 없음",
+  "prep": [
+   "PC·태블릿(크롬 권장)",
+   "인터넷",
+   "활동지"
+  ]
+ },
+ "use": [
+  {
+   "t": "유전병 진단",
+   "d": "신생아 선별 검사와 유전자 검사로 HBB 유전자의 이 변이(rs334)를 확인합니다."
+  },
+  {
+   "t": "유전자 치료",
+   "d": "겸형적혈구 빈혈증은 CRISPR 유전자 편집 치료제가 처음 승인된 질병입니다(2023년)."
+  },
+  {
+   "t": "진화와 말라리아",
+   "d": "변이 대립유전자를 하나만 가진 사람은 말라리아에 강해, 말라리아 지역에서 이 변이가 흔합니다."
+  }
+ ],
+ "learn": [
+  "HBB 유전자의 <b>c.20A&gt;T</b> 한 글자가 6번(또는 7번) 아미노산 Glu → Val로 바뀌는 과정",
+  "번호가 6번과 7번 두 가지로 불리는 이유(시작 메싸이오닌의 제거)",
+  "친수성 Glu가 소수성 Val로 바뀌면 단백질 <b>표면</b>에 ‘끈끈한 자리’가 생긴다는 것",
+  "실제 결정 구조(2HBS)에서 Val6이 다른 헤모글로빈의 소수성 주머니에 끼어드는 모습"
+ ],
+ "concept": {
+  "title": "먼저 알고 가기",
+  "html": "<p>헤모글로빈은 α사슬 2개와 β사슬 2개로 된 4차 구조 단백질입니다. 겸형적혈구 빈혈증은 β사슬 유전자(HBB)의 염기 하나가 바뀌어 생깁니다. 산소가 적을 때 변이 헤모글로빈(HbS)끼리 달라붙어 긴 섬유를 만들고, 적혈구가 낫 모양으로 찌그러집니다.</p>"
+ },
+ "parts": [
+  {
+   "title": "1차시 · 유전자에서 변이 찾기",
+   "short": "1차시",
+   "time": "50분",
+   "steps": [
+    {
+     "id": "gene",
+     "title": "HBB 기준 서열에서 CDS 찾기",
+     "time": "10분",
+     "goal": "HBB mRNA(NM_000518)에서 단백질 암호화 부분을 확인한다.",
+     "link": {
+      "label": "NM_000518 열기",
+      "url": "https://www.ncbi.nlm.nih.gov/nuccore/NM_000518"
+     },
+     "do": [
+      "<span class=\"ui\">NM_000518 열기</span>를 누릅니다.",
+      "DEFINITION이 <b>Homo sapiens hemoglobin subunit beta (HBB), mRNA</b>인지 확인합니다.",
+      "FEATURES의 <b>CDS</b> 줄에서 범위 <b>51..494</b>를 찾습니다.",
+      "/translation=\"MVHLTPEEKSAV…\"에서 앞 10글자를 적습니다.",
+      "ORIGIN에서 51번째 염기부터 세 글자씩 끊어 앞 7개 코돈을 적습니다."
+     ],
+     "see": "CDS = 444염기(147코돈, 마지막은 종결). 번역 앞부분은 <b>M V H L T P E E K</b>이고 7번째 코돈이 <b>GAG(Glu)</b>입니다.",
+     "trouble": [
+      "ORIGIN의 숫자는 그 줄 첫 글자의 번호입니다. 51번은 첫 줄(1)의 51번째 글자입니다.",
+      "띄어쓰기는 10글자마다 들어간 것이니 무시하세요."
+     ],
+     "record": [
+      {
+       "q": "HBB의 7번째 코돈과 아미노산은?",
+       "a": "GAG, 글루탐산(Glu, E)"
+      }
+     ]
+    },
+    {
+     "id": "mutate",
+     "title": "번역기로 HbS 만들기",
+     "time": "12분",
+     "goal": "c.20A>T가 아미노산을 어떻게 바꾸는지 확인한다.",
+     "do": [
+      "아래 번역기에 HBB CDS가 들어 있습니다.",
+      "<span class=\"ui\">HbS: 20번 A→T</span>를 누릅니다.",
+      "결과 문장의 코돈 변화와 아미노산 변화를 적습니다.",
+      "<span class=\"ui\">HbC: 19번 G→A</span>도 눌러 비교합니다.",
+      "두 경우 모두 ‘미스센스’인지 확인합니다."
+     ],
+     "sim": {
+      "id": "translator",
+      "title": "HBB 돌연변이 번역기",
+      "hint": "프리셋을 누르면 해당 염기가 바뀝니다. 위치와 염기를 직접 골라도 됩니다.",
+      "opts": {
+       "seq": "ATGGTGCATCTGACTCCTGAGGAGAAGTCTGCCGTTACTGCCCTGTGGGGCAAGGTGAACGTGGATGAAGTTGGTGGTGAGGCCCTGGGCAGGCTGCTGGTGGTCTACCCTTGGACCCAGAGGTTCTTTGAGTCCTTTGGGGATCTGTCCACTCCTGATGCTGTTATGGGCAACCCTAAGGTGAAGGCTCATGGCAAGAAAGTGCTCGGTGCCTTTAGTGATGGCCTGGCTCACCTGGACAACCTCAAGGGCACCTTTGCCACACTGAGTGAGCTGCACTGTGACAAGCTGCACGTGGATCCTGAGAACTTCAGGCTCCTGGGCAACGTGCTGGTCTGTGTGCTGGCCCATCACTTTGGCAAAGAATTCACCCCACCAGTGCAGGCTGCCTATCAGAAAGTGGTGGCTGGTGTGGCTAATGCCCTGGCCCACAAGTATCACTAA",
+       "reverse": false,
+       "mutate": true,
+       "presets": [
+        {
+         "label": "HbS: 20번 A→T",
+         "pos": 20,
+         "base": "T"
+        },
+        {
+         "label": "HbC: 19번 G→A",
+         "pos": 19,
+         "base": "A"
+        }
+       ]
+      }
+     },
+     "see": "HbS: 코돈 7 GAG(Glu) → GTG(Val). HbC: GAG(Glu) → AAG(Lys).",
+     "record": [
+      {
+       "q": "HbS 변이를 HGVS 방식으로 쓰면 c.20A>T, p.Glu7Val입니다. 교과서에서는 왜 ‘6번 Glu → Val’이라고 할까요?",
+       "a": "완성된 β사슬에서는 첫 메싸이오닌이 잘려 나가 번호가 하나씩 당겨지기 때문입니다. 단백질 구조(PDB)도 6번으로 표기합니다."
+      }
+     ]
+    },
+    {
+     "id": "dbsnp",
+     "title": "dbSNP에서 rs334 확인하기",
+     "time": "10분",
+     "goal": "실제 변이 데이터베이스에서 이 변이의 정보와 빈도를 찾는다.",
+     "link": {
+      "label": "dbSNP rs334 열기",
+      "url": "https://www.ncbi.nlm.nih.gov/snp/rs334"
+     },
+     "do": [
+      "<span class=\"ui\">dbSNP rs334 열기</span>를 누릅니다.",
+      "Gene: Consequence 칸에서 HBB와 <b>Missense Variant</b>를 확인합니다.",
+      "<span class=\"ui\">Frequency</span> 탭에서 집단별 빈도 표를 봅니다.",
+      "<span class=\"ui\">Clinical Significance</span> 탭에서 질병 이름을 찾습니다."
+     ],
+     "see": "HBB 유전자의 미스센스 변이로 표시되고, 아프리카계 집단에서 빈도가 높게 나타납니다.",
+     "trouble": [
+      "dbSNP는 유전체 기준(+가닥)으로 표기해 A>T가 T>A로 보일 수 있습니다. HBB는 반대 가닥에 있기 때문입니다."
+     ],
+     "record": [
+      {
+       "q": "이 변이가 아프리카 일부 지역에서 흔한 이유는?",
+       "a": "변이를 하나만 가진 이형접합자(보인자)는 말라리아에 저항성이 있어 말라리아 지역에서 자연선택으로 유지되었기 때문입니다."
+      }
+     ]
+    },
+    {
+     "id": "hydro",
+     "title": "Glu와 Val의 성질 비교",
+     "time": "10분",
+     "goal": "아미노산 하나의 성질 변화가 왜 중요한지 예측한다.",
+     "do": [
+      "교과서나 아미노산 표에서 Glu와 Val의 곁사슬을 그립니다.",
+      "각각 친수성인지 소수성인지, 전하가 있는지 적습니다.",
+      "β사슬 6번이 단백질의 안쪽인지 표면인지 예측합니다(2차시에 확인)."
+     ],
+     "see": "Glu = 음전하·친수성, Val = 전하 없음·소수성. 6번은 표면에 있어 물에 닿는 자리입니다.",
+     "record": [
+      {
+       "q": "표면의 친수성 아미노산이 소수성으로 바뀌면 어떤 일이 생길 수 있을까요?",
+       "a": "물을 피하려는 소수성 부분이 다른 단백질의 소수성 부분과 달라붙을 수 있습니다(소수성 상호작용)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "2차시 · 구조에서 원인 찾기",
+   "short": "2차시",
+   "time": "50분",
+   "steps": [
+    {
+     "id": "hba",
+     "title": "정상 헤모글로빈(4HHB) 둘러보기",
+     "time": "12분",
+     "goal": "4차 구조와 β사슬 6번 위치를 확인한다.",
+     "link": {
+      "label": "RCSB PDB 4HHB 열기",
+      "url": "https://www.rcsb.org/structure/4HHB"
+     },
+     "do": [
+      "<span class=\"ui\">RCSB PDB 4HHB 열기</span>를 누르고 <span class=\"ui\">3D View</span> → <span class=\"ui\">Structure</span>로 Mol*를 엽니다.",
+      "사슬 4개(A·C = α, B·D = β)가 색으로 구분되는지 봅니다.",
+      "위쪽 서열 막대에서 체인을 <b>B</b>로 바꾸고 6번 <b>E</b>를 누릅니다.",
+      "Glu6이 표면 쪽에 있는지 확인합니다.",
+      "헴(HEM) 4개의 위치도 찾습니다."
+     ],
+     "see": "β사슬(B)의 Glu6이 단백질 바깥 표면에 튀어나와 있습니다.",
+     "trouble": [
+      "서열 막대의 체인 선택 메뉴는 막대 왼쪽에 있습니다(Chain A ▾).",
+      "Mol*가 느리면 다음 단계의 시뮬레이터 3D를 쓰세요."
+     ],
+     "record": [
+      {
+       "q": "헤모글로빈 한 분자에 헴은 몇 개이고, 산소는 최대 몇 개 붙을까요?",
+       "a": "헴 4개, 산소 4분자"
+      }
+     ]
+    },
+    {
+     "id": "hbs",
+     "title": "HbS 결정 구조(2HBS)에서 달라붙는 자리 보기",
+     "time": "20분",
+     "goal": "Val6이 이웃 헤모글로빈의 주머니에 끼어드는 모습을 확인한다.",
+     "link": {
+      "label": "RCSB PDB 2HBS 열기",
+      "url": "https://www.rcsb.org/structure/2HBS"
+     },
+     "demo": "2HBS 결정 안에는 HbS 분자 2개가 들어 있습니다. 한 분자의 Val6이 옆 분자의 Phe85·Leu88 주머니에 꽂힌 장면이 섬유화의 출발점입니다. 시뮬레이터의 ‘달라붙는 자리’ 버튼으로 보여 주세요.",
+     "do": [
+      "2HBS 페이지에서 제목 <b>THE HIGH RESOLUTION CRYSTAL STRUCTURE OF DEOXYHEMOGLOBIN S</b>를 확인합니다.",
+      "아래 시뮬레이터에서 <span class=\"ui\">달라붙는 자리</span>를 누릅니다.",
+      "분홍 막대(Val6, H사슬)가 청록 막대(B사슬의 Phe85·Leu88)와 맞닿은 곳을 찾습니다.",
+      "<span class=\"ui\">표면 보기</span>를 눌러 두 분자가 맞물리는 모양을 봅니다.",
+      "Mol*에서도 H사슬 6번을 눌러 주변을 확인해 봅니다(선택)."
+     ],
+     "sim": {
+      "id": "mol3d",
+      "title": "HbS 두 분자의 접촉 (PDB 2HBS)",
+      "hint": "회색 계열 = 첫째 HbS 분자(A–D), 초록 계열 = 둘째 분자(E–H).",
+      "opts": {
+       "file": "data/structures/2HBS_HbS.txt",
+       "base": {
+        "cartoon": {
+         "color": "#b9c6c1"
+        }
+       },
+       "styles": [
+        {
+         "sel": {
+          "chain": [
+           "E",
+           "F",
+           "G",
+           "H"
+          ]
+         },
+         "style": {
+          "cartoon": {
+           "color": "#9fd8b0"
+          }
+         }
+        },
+        {
+         "sel": {
+          "resi": 6,
+          "chain": [
+           "B",
+           "D",
+           "F",
+           "H"
+          ]
+         },
+         "style": {
+          "cartoon": {
+           "color": "#9fd8b0"
+          },
+          "stick": {
+           "colorscheme": "magentaCarbon",
+           "radius": 0.35
+          }
+         }
+        },
+        {
+         "sel": {
+          "chain": "B",
+          "resi": [
+           85,
+           88
+          ]
+         },
+         "style": {
+          "cartoon": {
+           "color": "#b9c6c1"
+          },
+          "stick": {
+           "colorscheme": "cyanCarbon",
+           "radius": 0.3
+          }
+         }
+        },
+        {
+         "sel": {
+          "resn": "HEM"
+         },
+         "style": {
+          "stick": {
+           "colorscheme": "orangeCarbon",
+           "radius": 0.2
+          }
+         }
+        }
+       ],
+       "views": [
+        {
+         "label": "달라붙는 자리",
+         "sel": {
+          "chain": "B",
+          "resi": [
+           70,
+           73,
+           84,
+           85,
+           88
+          ]
+         },
+         "zoom": 0.7
+        }
+       ],
+       "labels": [
+        {
+         "sel": {
+          "chain": "H",
+          "resi": 6,
+          "atom": "CA"
+         },
+         "text": "Val6 (둘째 분자)",
+         "color": "#c2255c"
+        },
+        {
+         "sel": {
+          "chain": "B",
+          "resi": 85,
+          "atom": "CA"
+         },
+         "text": "Phe85"
+        },
+        {
+         "sel": {
+          "chain": "B",
+          "resi": 88,
+          "atom": "CA"
+         },
+         "text": "Leu88"
+        }
+       ],
+       "legend": [
+        {
+         "color": "#d6336c",
+         "text": "Val6 (β사슬)"
+        },
+        {
+         "color": "#1c9fd1",
+         "text": "Phe85·Leu88 (B사슬 주머니)"
+        },
+        {
+         "color": "#f08c00",
+         "text": "헴"
+        }
+       ],
+       "surface": {
+        "sel": {
+         "chain": [
+          "B",
+          "H"
+         ]
+        },
+        "opacity": 0.6
+       }
+      }
+     },
+     "see": "둘째 분자 H사슬의 Val6이 첫째 분자 B사슬의 Phe85·Leu88 근처(약 4 Å)에 끼어 있습니다.",
+     "record": [
+      {
+       "q": "정상 HbA에서는 이런 결합이 잘 일어나지 않는 이유는?",
+       "a": "6번이 음전하를 띤 친수성 Glu라 소수성 주머니(Phe85·Leu88)에 들어가지 않기 때문입니다."
+      }
+     ]
+    },
+    {
+     "id": "explain",
+     "title": "DNA에서 증상까지 연결하기",
+     "time": "18분",
+     "goal": "유전자 → 단백질 → 세포 → 개체로 이어지는 인과 사슬을 완성한다.",
+     "do": [
+      "조별로 아래 빈칸 사슬을 완성합니다: 염기 ___ → 코돈 ___ → 아미노산 ___ → 단백질 표면 ___ → 산소가 적을 때 ___ → 적혈구 ___ → 증상 ___.",
+      "말라리아 저항성과 연결해 ‘해로운 대립유전자가 사라지지 않은 이유’를 씁니다.",
+      "정리 표를 확인합니다."
+     ],
+     "see": "A→T → GAG→GTG → Glu→Val → 소수성 자리 → HbS 섬유 → 낫 모양 → 혈관 막힘·빈혈의 사슬이 완성되면 성공입니다."
+    }
+   ]
+  }
+ ],
+ "wrapup": {
+  "table": {
+   "head": [
+    "수준",
+    "정상 (HbA)",
+    "겸형 (HbS)"
+   ],
+   "rows": [
+    [
+     "DNA (c.20)",
+     "A",
+     "T"
+    ],
+    [
+     "코돈 7",
+     "GAG",
+     "GTG"
+    ],
+    [
+     "아미노산 (β6)",
+     "Glu (음전하, 친수성)",
+     "Val (소수성)"
+    ],
+    [
+     "분자",
+     "따로따로 녹아 있음",
+     "산소가 적으면 서로 붙어 섬유"
+    ],
+    [
+     "세포",
+     "원반 모양, 유연",
+     "낫 모양, 딱딱"
+    ]
+   ]
+  },
+  "think": [
+   {
+    "q": "HbC(Glu6Lys)는 HbS보다 증상이 가볍습니다. 성질로 설명해 보세요.",
+    "a": "Lys도 전하를 띤 친수성 아미노산이라 소수성 접착 자리가 생기지 않습니다. 대신 다른 방식으로 결정이 생겨 가벼운 증상을 냅니다."
+   }
+  ],
+  "next": "더 해 보기: #12 CRISPR 매뉴얼에서 HBB를 표적으로 가이드 RNA를 설계해 보세요."
+ },
+ "teacher": {
+  "timeline": [
+   {
+    "part": "1차시",
+    "rows": [
+     [
+      "0–10분",
+      "STEP 01 NM_000518"
+     ],
+     [
+      "10–22분",
+      "STEP 02 번역기"
+     ],
+     [
+      "22–32분",
+      "STEP 03 dbSNP rs334"
+     ],
+     [
+      "32–50분",
+      "STEP 04 성질 비교와 예측"
+     ]
+    ]
+   },
+   {
+    "part": "2차시",
+    "rows": [
+     [
+      "0–12분",
+      "STEP 05 4HHB"
+     ],
+     [
+      "12–32분",
+      "STEP 06 2HBS 접촉부"
+     ],
+     [
+      "32–50분",
+      "STEP 07 인과 사슬 정리"
+     ]
+    ]
+   }
+  ],
+  "pitfalls": [
+   "6번/7번 번호 혼동이 가장 많습니다. 시작 메싸이오닌 제거로 설명하세요.",
+   "2HBS에는 분자가 2개(A–D, E–H) 들어 있어 사슬이 8개입니다."
+  ],
+  "sources": [
+   {
+    "label": "NCBI NM_000518 (HBB mRNA)",
+    "url": "https://www.ncbi.nlm.nih.gov/nuccore/NM_000518"
+   },
+   {
+    "label": "dbSNP rs334",
+    "url": "https://www.ncbi.nlm.nih.gov/snp/rs334"
+   },
+   {
+    "label": "RCSB PDB 4HHB (HbA)",
+    "url": "https://www.rcsb.org/structure/4HHB"
+   },
+   {
+    "label": "RCSB PDB 2HBS (HbS)",
+    "url": "https://www.rcsb.org/structure/2HBS"
+   }
+  ]
+ },
+ "scripts": [
+  "assets/sims/common.js"
+ ]
+}

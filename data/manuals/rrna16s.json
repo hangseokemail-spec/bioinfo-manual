@@ -1,0 +1,288 @@
+{
+ "id": "rrna16s",
+ "no": 7,
+ "title": "16S rRNA로 세균 이름 찾기",
+ "question": "분리한 세균의 이름을 DNA로 알아낼 수 있을까? 어디까지 알 수 있을까?",
+ "meta": {
+  "duration": "50분 × 2차시",
+  "level": 2,
+  "account": "필요 없음",
+  "prep": [
+   "PC·태블릿(크롬 권장)",
+   "인터넷"
+  ]
+ },
+ "use": [
+  {
+   "t": "분리 균주 동정",
+   "d": "R&E에서 분리한 세균(예: 식물 내생세균)을 시퀀싱 업체에 16S 분석을 맡기면 이 서열이 옵니다. 오늘 그 해석법을 배웁니다."
+  },
+  {
+   "t": "미생물 군집 연구",
+   "d": "장내·토양 미생물이 어떤 무리로 이루어졌는지 16S로 조사합니다."
+  },
+  {
+   "t": "감염 진단",
+   "d": "배양이 어려운 병원균을 16S 서열로 확인합니다."
+  }
+ ],
+ "learn": [
+  "16S rRNA 유전자가 모든 세균에 있고 보존 구간과 변이 구간이 섞여 있어 ‘세균 바코드’로 쓰인다는 것",
+  "BLAST의 16S 전용 데이터베이스로 검색하는 법",
+  "16S로는 <b>속(genus)</b>까지는 잘 알 수 있지만 가까운 <b>종</b>은 구별이 어려울 수 있다는 한계",
+  "BLAST 결과로 간이 계통수를 그리는 법"
+ ],
+ "concept": {
+  "title": "먼저 알고 가기",
+  "html": "<p>16S rRNA는 리보솜을 이루는 RNA입니다. 그 유전자(약 1,500염기)는 모든 세균에 있고, 아주 천천히 변하는 구간과 빨리 변하는 구간(V1~V9)이 번갈아 있어 세균을 분류하는 표준 유전자로 씁니다. 흔히 일치율 <b>98.7% 이상이면 같은 종 후보</b>로 봅니다.</p>"
+ },
+ "parts": [
+  {
+   "title": "1차시 · 미지 균주 검색하기",
+   "short": "1차시",
+   "time": "50분",
+   "steps": [
+    {
+     "id": "sample",
+     "title": "미지 균주 서열 받기",
+     "time": "5분",
+     "goal": "분석할 16S 서열을 준비한다.",
+     "do": [
+      "상황: 콩 뿌리에서 분리한 세균 한 균주의 16S 서열을 받았습니다(1550염기).",
+      "<span class=\"ui\">복사</span>를 눌러 서열을 준비합니다."
+     ],
+     "copy": [
+      {
+       "label": "미지 균주 16S rRNA",
+       "note": "1550염기",
+       "text": ">isolate_R1_16S\nTTATCGGAGAGTTTGATCCTGGCTCAGGACGAACGCTGGCGGCGTGCCTAATACATGCAA\nGTCGAGCGGACAGATGGGAGCTTGCTCCCTGATGTTAGCGGCGGACGGGTGAGTAACACG\nTGGGTAACCTGCCTGTAAGACTGGGATAACTCCGGGAAACCGGGGCTAATACCGGATGGT\nTGTCTGGACCGCATGGTTCAGACATAAAAGGTGGCTTCGGCTACCACTTACAGATGGACC\nCGCGGCGCATTAGCTAGTTGGTGAGGTAACGGCTCACCAAGGCGACGATGCGTAGCCGAC\nCTGAGAGGGTGATCGGCCACACTGGGACTGAGACACGGCCCAGACTCCTACGGGAGGCAG\nCAGTAGGGAATCTTCCGCAATGGACGAAAGTCTGACGGAGCAACGCCGCGTGAGTGATGA\nAGGTTTTCGGATCGTAAAGCTCTGTTGTTAGGGAAGAACAAGTGCCGTTCAAATAGGGCG\nGCACCTTGACGGTACCTAACCAGAAAGCCACGGCTAACTACGTGCCAGCAGCCGCGGTAA\nTACGTAGGTGGCAAGCGTTGTCCGGAATTATTGGGCGTAAAGGGCTCGCAGGCGGTTTCT\nTAAGTCTGATGTGAAAGCCCCCGGCTCAACCGGGGAGGGTCATTGGAAACTGGGGAACTT\nGAGTGCAGAAGAGGAGAGTGGAATTCCACGTGTAGCGGTGAAATGCGTAGAGATGTGGAG\nGAACACCAGTGGCGAAGGCGACTCTCTGGTCTGTAACTGACGCTGAGGAGCGAAAGCGTG\nGGGAGCGAACAGGATTAGATACCCTGGTAGTCCACGCCGTAAACGATGAGTGCTAAGTGT\nTAGGGGGTTTCCGCCCCTTAGTGCTGCAGCTAACGCATTAAGCACTCCGCCTGGGGAGTA\nCGGTCGCAAGACTGAAACTCAAAGGAATTGACGGGGGCCCGCACAAGCGGTGGAGCATGT\nGGTTTAATTCGAAGCAACGCGAAGAACCTTACCAGGTCTTGACATCCTCTGACAATCCTA\nGAGATAGGACGTCCCCTTCGGGGGCAGAGTGACAGGTGGTGCATGGTTGTCGTCAGCTCG\nTGTCGTGAGATGTTGGGTTAAGTCCCGCAACGAGCGCAACCCTTGATCTTAGTTGCCAGC\nATTCAGTTGGGCACTCTAAGGTGACTGCCGGTGACAAACCGGAGGAAGGTGGGGATGACG\nTCAAATCATCATGCCCCTTATGACCTGGGCTACACACGTGCTACAATGGACAGAACAAAG\nGGCAGCGAAACCGCGAGGTTAAGCCAATCCCACAAATCTGTTCTCAGTTCGGATCGCAGT\nCTGCAACTCGACTGCGTGAAGCTGGAATCGCTAGTAATCGCGGATCAGCATGCCGCGGTG\nAATACGTTCCCGGGCCTTGTACACACCGCCCGTCACACCACGAGAGTTTGTAACACCCGA\nAGTCGGTGAGGTAACCTTTTAGGAGCCAGCCGCCGAAGGTGGGACAGATGATTGGGGTGA\nAGTCGTAACAAGGTAGCCGTATCGGAAGGTGCGGCTGGATCACCTCCTTT"
+      }
+     ]
+    },
+    {
+     "id": "blast16s",
+     "title": "16S 전용 데이터베이스로 BLAST",
+     "time": "15분",
+     "goal": "표준 균주의 16S만 모인 데이터베이스로 검색한다.",
+     "link": {
+      "label": "BLAST 열기",
+      "url": "https://blast.ncbi.nlm.nih.gov/Blast.cgi?PROGRAM=blastn&PAGE_TYPE=BlastSearch&LINK_LOC=blasthome"
+     },
+     "demo": "Database를 바꾸는 단계가 핵심입니다. 기본값(core_nt)으로 검색하면 이름이 정해지지 않은 균주가 많이 섞여 나옵니다.",
+     "do": [
+      "<span class=\"ui\">BLAST 열기</span>를 누르고 서열을 붙여 넣습니다.",
+      "<b>Choose Search Set</b>에서 <span class=\"ui\">rRNA/ITS databases</span>를 고릅니다.",
+      "그 아래 목록에서 <b>16S ribosomal RNA sequences (Bacteria and Archaea)</b>를 고릅니다.",
+      "<span class=\"ui\">BLAST</span>를 누릅니다.",
+      "Descriptions 위 10줄의 학명과 Per. Ident를 기록합니다."
+     ],
+     "see": "맨 위에 <b>Bacillus velezensis</b>가 나오고, 바로 아래에 <b>B. amyloliquefaciens, B. subtilis</b> 등 다른 Bacillus 종이 99% 이상으로 줄줄이 나옵니다.",
+     "trouble": [
+      "‘rRNA/ITS databases’ 선택지는 Database 칸 바로 위의 라디오 버튼입니다.",
+      "결과가 수백 개면 Per. Ident 열 제목을 눌러 정렬하세요."
+     ],
+     "record": [
+      {
+       "q": "1위와 2~5위의 일치율 차이는 얼마나 되나요?",
+       "a": "1% 미만입니다. 1위 B. velezensis 100%, B. subtilis 약 99.7% 등 여러 종이 거의 같은 점수입니다."
+      }
+     ]
+    },
+    {
+     "id": "limit",
+     "title": "‘속’은 확실, ‘종’은 애매",
+     "time": "15분",
+     "goal": "16S 동정의 한계를 숫자로 확인한다.",
+     "do": [
+      "아래 시뮬레이터 표의 각 줄을 눌러 해석을 읽습니다.",
+      "98.7% 기준을 넘는 종이 몇 개인지 셉니다.",
+      "‘이 균주는 무엇이라고 보고해야 할까?’를 조별로 정합니다."
+     ],
+     "sim": {
+      "id": "blast-reader",
+      "title": "미지 균주 결과 해석",
+      "hint": "일치율은 실제 16S 서열로 계산했습니다(B. velezensis NR_075005, B. subtilis NR_102783, P. fluorescens NR_115715, E. coli NR_024570). 점수·E value는 예시입니다.",
+      "opts": {
+       "hits": [
+        {
+         "desc": "Bacillus velezensis strain FZB42 16S ribosomal RNA",
+         "score": 2863,
+         "cover": 100,
+         "evalue": "0",
+         "ident": 100.0,
+         "good": true,
+         "why": "1위지만 혼자가 아닙니다"
+        },
+        {
+         "desc": "Bacillus subtilis subsp. subtilis strain 168 16S ribosomal RNA",
+         "score": 2846,
+         "cover": 100,
+         "evalue": "0",
+         "ident": 99.7,
+         "why": "98.7%를 훨씬 넘음 → 16S만으로는 B. velezensis와 구별 불가"
+        },
+        {
+         "desc": "Pseudomonas fluorescens strain CCM 2115 16S ribosomal RNA",
+         "score": 1600,
+         "cover": 99,
+         "evalue": "0",
+         "ident": 80.8,
+         "bad": true,
+         "why": "다른 문(phylum)의 세균"
+        },
+        {
+         "desc": "Escherichia coli strain U 5/41 16S ribosomal RNA",
+         "score": 1500,
+         "cover": 93,
+         "evalue": "0",
+         "ident": 78.7,
+         "bad": true
+        }
+       ]
+      }
+     },
+     "see": "결론: ‘<b>Bacillus 속</b>(B. subtilis 무리)’까지는 확실하지만 종은 16S만으로 단정할 수 없습니다.",
+     "record": [
+      {
+       "q": "이 균주를 보고서에 어떻게 쓰는 것이 정직한가요?",
+       "a": "‘Bacillus sp. (B. subtilis 무리, 16S 99.7~100%)’처럼 속 수준으로 쓰고, 종 확인을 위해 gyrB 같은 다른 유전자나 유전체 분석이 필요하다고 적습니다."
+      }
+     ]
+    },
+    {
+     "id": "next",
+     "title": "종까지 가려면?",
+     "time": "15분",
+     "goal": "추가 분석 방법을 조사한다.",
+     "do": [
+      "Bacillus 종 구별에 쓰는 유전자(gyrB, rpoB)를 검색해 봅니다.",
+      "R&E 실험에서 균주를 동정할 때의 계획(16S → 추가 유전자 → 생화학 검사)을 세웁니다."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "2차시 · 결과로 계통수 그리기",
+   "short": "2차시",
+   "time": "50분",
+   "steps": [
+    {
+     "id": "tree",
+     "title": "BLAST 결과로 계통수 보기",
+     "time": "25분",
+     "goal": "BLAST 결과 위쪽 균주들의 관계를 계통수로 본다.",
+     "link": {
+      "label": "BLAST 열기",
+      "url": "https://blast.ncbi.nlm.nih.gov/Blast.cgi?PROGRAM=blastn&PAGE_TYPE=BlastSearch&LINK_LOC=blasthome"
+     },
+     "do": [
+      "1차시 BLAST 결과 페이지로 돌아갑니다(또는 다시 검색).",
+      "Descriptions 표 위 <span class=\"ui\">Distance tree of results</span> 링크를 누릅니다.",
+      "새 창의 계통수에서 내 서열(노란색 표시, query)을 찾습니다.",
+      "내 서열과 같은 가지에 묶인 종들을 적습니다."
+     ],
+     "see": "query가 Bacillus 종들과 촘촘한 가지에 묶이고, 다른 속은 먼 가지에 있습니다.",
+     "trouble": [
+      "링크가 안 보이면 표 위의 ‘Download’ 옆 메뉴를 찾아보세요. 결과 순서는 그대로입니다."
+     ]
+    },
+    {
+     "id": "present",
+     "title": "동정 보고서 발표",
+     "time": "25분",
+     "goal": "근거와 한계가 들어간 동정 결과를 발표한다.",
+     "do": [
+      "항목: 시료 출처, 서열 길이, 데이터베이스, 상위 결과 3개와 일치율, 결론(속 수준), 다음 실험 계획.",
+      "조별 2분 발표."
+     ]
+    }
+   ]
+  }
+ ],
+ "wrapup": {
+  "table": {
+   "head": [
+    "일치율",
+    "흔한 해석"
+   ],
+   "rows": [
+    [
+     "98.7% 이상",
+     "같은 종 후보(다른 근거로 확인 필요)"
+    ],
+    [
+     "94.5~98.7%",
+     "같은 속, 다른 종"
+    ],
+    [
+     "86.5~94.5%",
+     "같은 과"
+    ],
+    [
+     "86.5% 미만",
+     "더 먼 무리"
+    ]
+   ]
+  },
+  "think": [
+   {
+    "q": "왜 사람 같은 진핵생물에는 16S 대신 18S rRNA를 쓸까요?",
+    "a": "진핵생물의 리보솜 작은 소단위 RNA는 18S이기 때문입니다. 원핵생물(세균·고균)은 16S입니다."
+   }
+  ]
+ },
+ "teacher": {
+  "timeline": [
+   {
+    "part": "1차시",
+    "rows": [
+     [
+      "0–5분",
+      "균주 소개"
+     ],
+     [
+      "5–20분",
+      "16S BLAST"
+     ],
+     [
+      "20–35분",
+      "한계 해석"
+     ],
+     [
+      "35–50분",
+      "추가 분석 조사"
+     ]
+    ]
+   },
+   {
+    "part": "2차시",
+    "rows": [
+     [
+      "0–25분",
+      "Distance tree"
+     ],
+     [
+      "25–50분",
+      "보고서 발표"
+     ]
+    ]
+   }
+  ],
+  "pitfalls": [
+   "Database를 기본값(core_nt)으로 두면 ‘uncultured bacterium’이 많이 나옵니다. 16S 전용 DB를 쓰게 하세요."
+  ],
+  "sources": [
+   {
+    "label": "NCBI RefSeq 16S",
+    "note": "NR_075005.2 (B. velezensis FZB42), NR_102783.2 (B. subtilis 168), NR_115715.1, NR_024570.1"
+   },
+   {
+    "label": "기준값",
+    "note": "종 경계 98.7%, 속 94.5%, 과 86.5% (Yarza 외 2014의 제안값)"
+   }
+  ]
+ },
+ "scripts": [
+  "assets/sims/common.js"
+ ]
+}

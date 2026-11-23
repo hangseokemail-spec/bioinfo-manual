@@ -1,0 +1,312 @@
+{
+ "id": "insulin",
+ "no": 1,
+ "title": "인슐린은 동물마다 얼마나 다를까?",
+ "question": "돼지 인슐린으로 사람의 당뇨병을 치료할 수 있었던 이유는 서열에 있을까?",
+ "meta": {
+  "duration": "50분 × 1차시",
+  "level": 1,
+  "account": "필요 없음",
+  "prep": [
+   "PC·태블릿(크롬 권장)",
+   "인터넷",
+   "활동지 또는 노트"
+  ]
+ },
+ "use": [
+  {
+   "t": "당뇨병 치료의 역사",
+   "d": "1920년대부터 수십 년 동안 소·돼지 췌장에서 뽑은 인슐린으로 당뇨병을 치료했습니다. 오늘 그 이유를 서열로 확인합니다."
+  },
+  {
+   "t": "유전자 재조합 의약품",
+   "d": "사람 인슐린 유전자를 대장균에 넣어 만든 인슐린(1982년 승인)은 최초의 재조합 의약품입니다."
+  },
+  {
+   "t": "보존된 부분 = 중요한 부분",
+   "d": "종이 달라도 변하지 않은 부분은 기능에 꼭 필요한 곳입니다. 신약 표적이나 백신 부위를 고를 때 쓰는 생각법입니다."
+  }
+ ],
+ "learn": [
+  "NCBI Protein에서 단백질 서열을 찾고 FASTA 형식을 읽는 법",
+  "Clustal Omega로 여러 서열을 정렬하고 * : . 기호를 해석하는 법",
+  "인슐린 전구체에서 <b>잘려 나가는 부분(C-펩타이드)</b>은 많이 다르고, <b>호르몬으로 일하는 부분(A·B사슬)</b>은 거의 같다는 것",
+  "사람과 돼지 인슐린은 <b>51개 중 1개</b>, 소는 <b>3개</b>만 다르다는 것"
+ ],
+ "concept": {
+  "title": "먼저 알고 가기",
+  "html": "<p>인슐린 유전자는 처음에 <b>110개 아미노산</b>짜리 긴 단백질(프리프로인슐린)을 만듭니다. 이것이 잘리고 접혀서 <b>B사슬 30개 + A사슬 21개 = 51개</b>짜리 인슐린이 됩니다. 오늘은 세 동물의 110개 서열을 나란히 놓고 어느 구간이 같고 어느 구간이 다른지 찾습니다.</p>",
+  "figure": "<svg viewBox=\"0 0 760 150\" role=\"img\" aria-label=\"프리프로인슐린 110개 아미노산의 구간: 신호 펩타이드 1-24, B사슬 25-54, C-펩타이드 57-87, A사슬 90-110\">\n<style>.l{font:600 13px sans-serif;fill:#fff}.s{font:12px monospace;fill:var(--muted)}.t{font:13px sans-serif;fill:var(--ink)}</style>\n<rect x=\"20\" y=\"30\" width=\"155\" height=\"40\" rx=\"6\" fill=\"#8a9690\"/><text class=\"l\" x=\"97\" y=\"55\" text-anchor=\"middle\">신호 펩타이드</text>\n<rect x=\"175\" y=\"30\" width=\"195\" height=\"40\" rx=\"0\" fill=\"#1c6fd1\"/><text class=\"l\" x=\"272\" y=\"55\" text-anchor=\"middle\">B사슬 (30개)</text>\n<rect x=\"370\" y=\"30\" width=\"220\" height=\"40\" fill=\"#c9a227\"/><text class=\"l\" x=\"480\" y=\"55\" text-anchor=\"middle\">C-펩타이드 (31개)</text>\n<rect x=\"590\" y=\"30\" width=\"150\" height=\"40\" rx=\"6\" fill=\"#2b8a3e\"/><text class=\"l\" x=\"665\" y=\"55\" text-anchor=\"middle\">A사슬 (21개)</text>\n<text class=\"s\" x=\"20\" y=\"88\">1</text><text class=\"s\" x=\"168\" y=\"88\">25</text><text class=\"s\" x=\"348\" y=\"88\">54</text><text class=\"s\" x=\"572\" y=\"88\">87·90</text><text class=\"s\" x=\"718\" y=\"88\">110</text>\n<text class=\"t\" x=\"20\" y=\"120\">세포 안에서 신호 펩타이드와 C-펩타이드가 잘려 나가고, B사슬과 A사슬이 이황화 결합(S–S)으로 이어진 51개짜리 인슐린이 됩니다.</text>\n</svg>"
+ },
+ "parts": [
+  {
+   "title": "1차시 · 세 동물의 인슐린 나란히 놓기",
+   "short": "1차시",
+   "time": "50분",
+   "steps": [
+    {
+     "id": "search",
+     "title": "NCBI Protein에서 사람 인슐린 찾기",
+     "time": "8분",
+     "goal": "사람 인슐린 전구체 서열(NP_000198)을 찾고 길이와 구간을 확인한다.",
+     "link": {
+      "label": "NCBI Protein 열기",
+      "url": "https://www.ncbi.nlm.nih.gov/protein/"
+     },
+     "demo": "검색 결과에 비슷한 이름이 많습니다. 이름 끝 대괄호 속 생물 이름과 ‘NP_’로 시작하는 기준 서열(RefSeq)을 고르는 습관을 보여 주세요.",
+     "do": [
+      "<span class=\"ui\">NCBI Protein 열기</span>를 누릅니다.",
+      "검색창에 <kbd>insulin preproprotein homo sapiens</kbd>을 입력하고 <span class=\"ui\">Search</span>를 누릅니다.",
+      "결과에서 <b>insulin preproprotein [Homo sapiens]</b>, 번호 <b>NP_000198</b>을 누릅니다.",
+      "맨 위 LOCUS 줄에서 길이 <b>110 aa</b>를 확인합니다.",
+      "FEATURES에서 <kbd>sig_peptide</kbd>(신호 펩타이드)와 <kbd>mat_peptide</kbd>(성숙 펩타이드) 줄의 숫자 범위를 찾아 노트에 적습니다.",
+      "페이지 위쪽 <span class=\"ui\">FASTA</span> 링크를 눌러 서열만 보이는 화면도 확인합니다."
+     ],
+     "see": "FASTA 화면 첫 줄이 <b>&gt;NP_000198.1 insulin preproprotein [Homo sapiens]</b>이고, 아래에 MALWMRLLPL…로 시작하는 서열이 보이면 성공입니다.",
+     "trouble": [
+      "결과가 너무 많으면 주소창에 <kbd>ncbi.nlm.nih.gov/protein/NP_000198</kbd>을 입력하세요.",
+      "FEATURES의 영어가 어려우면 B chain, C peptide, A chain 세 단어만 찾으세요."
+     ],
+     "record": [
+      {
+       "q": "사람 인슐린 전구체는 아미노산 몇 개인가요? B사슬과 A사슬은 몇 번부터 몇 번인가요?",
+       "a": "110개. B사슬 25~54번, A사슬 90~110번(C-펩타이드 57~87번, 신호 펩타이드 1~24번)."
+      }
+     ]
+    },
+    {
+     "id": "seqs",
+     "title": "소·돼지 인슐린 서열 준비하기",
+     "time": "5분",
+     "goal": "비교할 세 동물의 서열을 FASTA 형식으로 모은다.",
+     "intro": "같은 방법으로 소(NP_776351, 105개)와 돼지(NP_001103242, 108개)를 찾을 수 있습니다. 시간을 아끼려면 아래 상자를 복사하세요.",
+     "do": [
+      "(선택) NCBI Protein에서 <kbd>NP_776351</kbd>과 <kbd>NP_001103242</kbd>를 검색해 FASTA를 직접 확인합니다.",
+      "<span class=\"ui\">세 동물 한꺼번에</span> 상자의 <span class=\"ui\">복사</span>를 누릅니다.",
+      "메모장에 붙여 넣고 <b>&gt;</b> 줄이 3개인지 확인합니다."
+     ],
+     "copy": [
+      {
+       "label": "세 동물 한꺼번에 (정렬용)",
+       "note": "NCBI RefSeq 단백질 서열",
+       "text": ">Human NP_000198.1\nMALWMRLLPLLALLALWGPDPAAAFVNQHLCGSHLVEALYLVCGERGFFYTPKTRREAED\nLQVGQVELGGGPGAGSLQPLALEGSLQKRGIVEQCCTSICSLYQLENYCN\n>Cow NP_776351.2\nMALWTRLAPLLALLALWAPAPARAFVNQHLCGSHLVEALYLVCGERGFFYTPKARREVEG\nPQVGALELAGGPGAGGLEGPPQKRGIVEQCCASVCSLYQLENYCN\n>Pig NP_001103242.1\nMALWTRLLPLLALLALWAPAPAQAFVNQHLCGSHLVEALYLVCGERGFFYTPKARREAEN\nPQAGAVELGGGLGGLQALALEGPPQKRGIVEQCCTSICSLYQLENYCN"
+      }
+     ],
+     "see": "세 서열의 길이가 110, 105, 108로 서로 다릅니다. 어디가 짧은지는 정렬하면 보입니다.",
+     "record": [
+      {
+       "q": "세 동물의 서열 길이가 서로 다른데, 그래도 비교할 수 있을까요?",
+       "a": "정렬 프로그램이 빈칸(-)을 넣어 비슷한 부분끼리 줄을 맞춰 주므로 비교할 수 있습니다."
+      }
+     ]
+    },
+    {
+     "id": "align",
+     "title": "Clustal Omega로 정렬하기",
+     "time": "12분",
+     "goal": "세 서열을 정렬하고 같은 곳과 다른 곳을 기호로 읽는다.",
+     "link": {
+      "label": "Clustal Omega 열기",
+      "url": "https://www.ebi.ac.uk/jdispatcher/msa/clustalo"
+     },
+     "demo": "결과를 기다리는 동안 아래 시뮬레이터로 기호 읽는 법을 먼저 보여 줍니다.",
+     "do": [
+      "<span class=\"ui\">Clustal Omega 열기</span>를 누릅니다.",
+      "sequence type에서 <span class=\"ui\">PROTEIN</span>을 고릅니다.",
+      "입력창에 세 서열을 붙여 넣고 <span class=\"ui\">Submit</span>을 누릅니다.",
+      "결과의 <span class=\"ui\">Alignments</span> 탭을 봅니다.",
+      "맨 아래 기호 줄을 읽습니다: <b>*</b> 모두 같음, <b>:</b> 성질이 매우 비슷한 아미노산, <b>.</b> 조금 비슷함, 빈칸 = 다름.",
+      "빈칸(-)이 들어간 곳이 어느 구간인지 확인합니다."
+     ],
+     "see": "소에는 5칸, 돼지에는 2칸의 빈칸(-)이 들어가며, 모두 <b>C-펩타이드 구간(57~87번)</b> 안에 있습니다.",
+     "sim": {
+      "id": "seq-align",
+      "title": "인슐린 정렬 읽기 연습",
+      "hint": "노란 칸은 호르몬으로 일하는 A·B사슬 안에서 다른 자리, 분홍 칸은 그 밖에서 다른 자리입니다. 글자를 눌러 보세요.",
+      "opts": {
+       "type": "protein",
+       "seqs": [
+        {
+         "name": "Human",
+         "seq": "MALWMRLLPLLALLALWGPDPAAAFVNQHLCGSHLVEALYLVCGERGFFYTPKTRREAEDLQVGQVELGGGPGAGSLQPLALEGSLQKRGIVEQCCTSICSLYQLENYCN"
+        },
+        {
+         "name": "Cow",
+         "seq": "MALWTRLAPLLALLALWAPAPARAFVNQHLCGSHLVEALYLVCGERGFFYTPKARREVEGPQVGALELAGGPGAG-----GLEGPPQKRGIVEQCCASVCSLYQLENYCN"
+        },
+        {
+         "name": "Pig",
+         "seq": "MALWTRLLPLLALLALWAPAPAQAFVNQHLCGSHLVEALYLVCGERGFFYTPKARREAENPQAGAVELGG--GLGGLQALALEGPPQKRGIVEQCCTSICSLYQLENYCN"
+        }
+       ],
+       "highlight": [
+        54,
+        97,
+        99
+       ],
+       "notes": {
+        "54": "B사슬 30번(B30): 사람 Thr, 소·돼지 Ala. 돼지와 사람의 유일한 차이입니다.",
+        "97": "A사슬 8번(A8): 소만 Ala (사람·돼지 Thr)",
+        "99": "A사슬 10번(A10): 소만 Val (사람·돼지 Ile)"
+       },
+       "intro": "1~24번 신호 펩타이드, 25~54번 B사슬, 57~87번 C-펩타이드, 90~110번 A사슬입니다(사람 번호)."
+      }
+     },
+     "trouble": [
+      "결과 순서가 입력 순서와 다를 수 있습니다. 줄 앞의 이름(Human, Cow, Pig)으로 구분하세요.",
+      "‘Invalid sequence’가 나오면 sequence type이 PROTEIN인지 확인하세요."
+     ],
+     "record": [
+      {
+       "q": "빈칸(-)과 차이가 가장 많이 몰린 구간은 어디인가요?",
+       "a": "C-펩타이드 구간(57~87번)입니다. 신호 펩타이드에도 차이가 몇 개 있습니다."
+      }
+     ]
+    },
+    {
+     "id": "mature",
+     "title": "호르몬으로 일하는 부분만 비교하기",
+     "time": "15분",
+     "goal": "A사슬(21개)과 B사슬(30개)에서 다른 아미노산 수를 센다.",
+     "do": [
+      "정렬 결과에서 25~54번(B사슬)과 90~110번(A사슬) 구간만 봅니다. 한 줄이 60글자이므로 B사슬은 첫 줄 25번째 칸부터, A사슬은 둘째 줄 30번째 칸부터입니다.",
+      "그 구간에서 기호가 <b>*</b>가 아닌 자리를 모두 찾습니다.",
+      "찾은 자리마다 사람·소·돼지의 아미노산을 표로 적습니다.",
+      "시뮬레이터의 노란 칸을 눌러 답을 확인합니다."
+     ],
+     "see": "성숙 인슐린 51개 중 <b>돼지는 1곳(B30), 소는 3곳(A8, A10, B30)</b>만 사람과 다릅니다.",
+     "record": [
+      {
+       "q": "사람과 돼지의 성숙 인슐린은 몇 곳이 다른가요? 같은 비율은?",
+       "a": "1곳(B30 Thr↔Ala). 51개 중 50개가 같아 약 98%가 같습니다."
+      },
+      {
+       "q": "C-펩타이드는 많이 다른데 A·B사슬은 거의 같은 이유는?",
+       "a": "A·B사슬은 인슐린 수용체에 붙어 일하는 부분이라 바뀌면 기능을 잃어 자연선택에서 제거됩니다. C-펩타이드는 잘려 나가는 부분이라 바뀌어도 영향이 적어 변이가 쌓였습니다."
+      }
+     ]
+    },
+    {
+     "id": "conclude",
+     "title": "결론: 돼지 인슐린이 약이 된 이유",
+     "time": "10분",
+     "goal": "서열 비교 결과를 의학의 역사와 연결해 설명한다.",
+     "do": [
+      "조별로 ‘돼지 인슐린이 사람에게 효과가 있었던 이유’를 서열 근거로 한 문장 씁니다.",
+      "‘그래도 왜 사람 인슐린을 따로 만들게 되었을까?’를 토의합니다(면역 반응, 공급량).",
+      "정리 표를 완성합니다."
+     ],
+     "see": "‘일하는 부분(A·B사슬)이 거의 같아서 사람 수용체에도 붙는다’는 설명이 나오면 성공입니다.",
+     "record": [
+      {
+       "q": "유전자 재조합으로 사람 인슐린을 만들게 된 이유를 두 가지 쓰세요.",
+       "a": "동물 인슐린은 서열이 조금 달라 일부 환자에게 항체(면역 반응)가 생길 수 있었고, 동물 췌장에서 얻는 양에 한계가 있었습니다. 재조합 인슐린은 사람과 서열이 같고 대량 생산이 가능합니다."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "wrapup": {
+  "table": {
+   "head": [
+    "구간",
+    "길이(사람)",
+    "사람과 다른 수 (소 / 돼지)",
+    "해석"
+   ],
+   "rows": [
+    [
+     "신호 펩타이드",
+     "24",
+     "여러 곳",
+     "세포 밖으로 보내는 꼬리표, 잘려 나감"
+    ],
+    [
+     "B사슬",
+     "30",
+     "1 / 1",
+     "수용체 결합, 매우 보존"
+    ],
+    [
+     "C-펩타이드",
+     "31",
+     "많음 + 빈칸",
+     "잘려 나감, 변이가 쌓임"
+    ],
+    [
+     "A사슬",
+     "21",
+     "2 / 0",
+     "수용체 결합, 매우 보존"
+    ]
+   ]
+  },
+  "think": [
+   {
+    "q": "물고기나 닭의 인슐린은 사람과 어떨까요? 예상해 보고 NCBI에서 확인해 보세요.",
+    "a": "진화적으로 멀수록 차이가 커지지만 A·B사슬의 시스테인(이황화 결합) 위치는 대부분 보존됩니다."
+   }
+  ],
+  "next": "더 해 보기: 같은 방법으로 사람·침팬지·생쥐의 헤모글로빈 β를 비교해 보세요(#04, #08과 연결)."
+ },
+ "teacher": {
+  "timeline": [
+   {
+    "part": "1차시 (50분)",
+    "rows": [
+     [
+      "0–5분",
+      "도입: 동물 인슐린으로 치료하던 시절 이야기"
+     ],
+     [
+      "5–13분",
+      "STEP 01 NCBI Protein"
+     ],
+     [
+      "13–18분",
+      "STEP 02 서열 준비"
+     ],
+     [
+      "18–30분",
+      "STEP 03 Clustal Omega + 시뮬레이터"
+     ],
+     [
+      "30–45분",
+      "STEP 04 성숙 인슐린 비교"
+     ],
+     [
+      "45–50분",
+      "STEP 05 결론, 정리 표"
+     ]
+    ]
+   }
+  ],
+  "pitfalls": [
+   "Clustal Omega sequence type을 DNA로 두면 오류가 납니다.",
+   "학생들이 전구체 110개 전체 차이를 세어 ‘많이 다르다’고 결론 내리기 쉽습니다. 성숙 인슐린 구간만 따로 보게 하세요."
+  ],
+  "assess": "성숙 인슐린 차이 수(돼지 1, 소 3)와 ‘보존 = 기능’ 논리를 서술하게 합니다.",
+  "sources": [
+   {
+    "label": "NCBI Protein NP_000198.1 (사람)",
+    "url": "https://www.ncbi.nlm.nih.gov/protein/NP_000198"
+   },
+   {
+    "label": "NCBI Protein NP_776351.2 (소)",
+    "url": "https://www.ncbi.nlm.nih.gov/protein/NP_776351"
+   },
+   {
+    "label": "NCBI Protein NP_001103242.1 (돼지)",
+    "url": "https://www.ncbi.nlm.nih.gov/protein/NP_001103242"
+   },
+   {
+    "label": "정렬",
+    "note": "시뮬레이터 정렬은 BLOSUM62 전역 정렬로 미리 계산(Clustal Omega 결과와 빈칸 위치가 조금 다를 수 있음)"
+   }
+  ]
+ },
+ "scripts": [
+  "assets/sims/common.js"
+ ]
+}

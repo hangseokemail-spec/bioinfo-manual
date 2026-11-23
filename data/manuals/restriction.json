@@ -1,0 +1,267 @@
+{
+ "id": "restriction",
+ "no": 11,
+ "title": "제한효소 지도와 가상 전기영동",
+ "question": "플라스미드를 잘랐을 때 겔에 띠가 몇 개, 어디에 생길까?",
+ "meta": {
+  "duration": "50분 × 1차시",
+  "level": 1,
+  "account": "필요 없음",
+  "prep": [
+   "PC·태블릿(크롬 권장)",
+   "인터넷"
+  ]
+ },
+ "use": [
+  {
+   "t": "재조합 확인",
+   "d": "유전자를 넣은 플라스미드를 잘라 띠 크기로 제대로 들어갔는지 확인합니다."
+  },
+  {
+   "t": "실험 설계",
+   "d": "어떤 효소로 자를지 미리 계산해 실험을 줄입니다."
+  },
+  {
+   "t": "학교 실험 연계",
+   "d": "전기영동 실험 결과를 예측하고 실제와 비교합니다."
+  }
+ ],
+ "learn": [
+  "제한효소가 특정 서열(예: EcoRI = GAATTC)을 자른다는 것",
+  "원형 DNA는 n번 자르면 n조각, 선형 DNA는 n+1조각이 된다는 것",
+  "조각 크기로 겔 띠 위치를 예측하는 법(작을수록 멀리 이동)",
+  "NEBcutter 사용법"
+ ],
+ "concept": {
+  "title": "먼저 알고 가기",
+  "html": "<p>오늘의 재료는 실험실에서 가장 많이 쓰는 플라스미드 <b>pUC19</b>(2,686 bp, 원형)입니다. 제한효소마다 자르는 위치가 정해져 있어, 서열만 알면 조각 크기를 계산할 수 있습니다.</p>"
+ },
+ "parts": [
+  {
+   "title": "1차시 · 자르고 예측하고 확인하기",
+   "short": "1차시",
+   "time": "50분",
+   "steps": [
+    {
+     "id": "nebcutter",
+     "title": "NEBcutter로 절단 지도 그리기",
+     "time": "15분",
+     "goal": "플라스미드에서 효소별 절단 위치를 찾는다.",
+     "link": {
+      "label": "NEBcutter 열기",
+      "url": "https://nc3.neb.com/NEBcutter/"
+     },
+     "do": [
+      "<span class=\"ui\">NEBcutter 열기</span>를 누릅니다.",
+      "아래 pUC19 서열을 복사해 입력 칸에 붙여 넣습니다(또는 GenBank 번호 <kbd>L09137</kbd>).",
+      "모양(topology)을 <b>Circular</b>로 고릅니다.",
+      "<span class=\"ui\">Submit</span>을 누릅니다.",
+      "지도에서 <b>EcoRI, HindIII, PvuII, ScaI</b>의 위치 숫자를 찾아 적습니다."
+     ],
+     "copy": [
+      {
+       "label": "pUC19 전체 서열 (2,686 bp)",
+       "note": "GenBank L09137",
+       "text": ">pUC19\nTCGCGCGTTTCGGTGATGACGGTGAAAACCTCTGACACATGCAGCTCCCGGAGACGGTCA\nCAGCTTGTCTGTAAGCGGATGCCGGGAGCAGACAAGCCCGTCAGGGCGCGTCAGCGGGTG\nTTGGCGGGTGTCGGGGCTGGCTTAACTATGCGGCATCAGAGCAGATTGTACTGAGAGTGC\nACCATATGCGGTGTGAAATACCGCACAGATGCGTAAGGAGAAAATACCGCATCAGGCGCC\nATTCGCCATTCAGGCTGCGCAACTGTTGGGAAGGGCGATCGGTGCGGGCCTCTTCGCTAT\nTACGCCAGCTGGCGAAAGGGGGATGTGCTGCAAGGCGATTAAGTTGGGTAACGCCAGGGT\nTTTCCCAGTCACGACGTTGTAAAACGACGGCCAGTGAATTCGAGCTCGGTACCCGGGGAT\nCCTCTAGAGTCGACCTGCAGGCATGCAAGCTTGGCGTAATCATGGTCATAGCTGTTTCCT\nGTGTGAAATTGTTATCCGCTCACAATTCCACACAACATACGAGCCGGAAGCATAAAGTGT\nAAAGCCTGGGGTGCCTAATGAGTGAGCTAACTCACATTAATTGCGTTGCGCTCACTGCCC\nGCTTTCCAGTCGGGAAACCTGTCGTGCCAGCTGCATTAATGAATCGGCCAACGCGCGGGG\nAGAGGCGGTTTGCGTATTGGGCGCTCTTCCGCTTCCTCGCTCACTGACTCGCTGCGCTCG\nGTCGTTCGGCTGCGGCGAGCGGTATCAGCTCACTCAAAGGCGGTAATACGGTTATCCACA\nGAATCAGGGGATAACGCAGGAAAGAACATGTGAGCAAAAGGCCAGCAAAAGGCCAGGAAC\nCGTAAAAAGGCCGCGTTGCTGGCGTTTTTCCATAGGCTCCGCCCCCCTGACGAGCATCAC\nAAAAATCGACGCTCAAGTCAGAGGTGGCGAAACCCGACAGGACTATAAAGATACCAGGCG\nTTTCCCCCTGGAAGCTCCCTCGTGCGCTCTCCTGTTCCGACCCTGCCGCTTACCGGATAC\nCTGTCCGCCTTTCTCCCTTCGGGAAGCGTGGCGCTTTCTCATAGCTCACGCTGTAGGTAT\nCTCAGTTCGGTGTAGGTCGTTCGCTCCAAGCTGGGCTGTGTGCACGAACCCCCCGTTCAG\nCCCGACCGCTGCGCCTTATCCGGTAACTATCGTCTTGAGTCCAACCCGGTAAGACACGAC\nTTATCGCCACTGGCAGCAGCCACTGGTAACAGGATTAGCAGAGCGAGGTATGTAGGCGGT\nGCTACAGAGTTCTTGAAGTGGTGGCCTAACTACGGCTACACTAGAAGAACAGTATTTGGT\nATCTGCGCTCTGCTGAAGCCAGTTACCTTCGGAAAAAGAGTTGGTAGCTCTTGATCCGGC\nAAACAAACCACCGCTGGTAGCGGTGGTTTTTTTGTTTGCAAGCAGCAGATTACGCGCAGA\nAAAAAAGGATCTCAAGAAGATCCTTTGATCTTTTCTACGGGGTCTGACGCTCAGTGGAAC\nGAAAACTCACGTTAAGGGATTTTGGTCATGAGATTATCAAAAAGGATCTTCACCTAGATC\nCTTTTAAATTAAAAATGAAGTTTTAAATCAATCTAAAGTATATATGAGTAAACTTGGTCT\nGACAGTTACCAATGCTTAATCAGTGAGGCACCTATCTCAGCGATCTGTCTATTTCGTTCA\nTCCATAGTTGCCTGACTCCCCGTCGTGTAGATAACTACGATACGGGAGGGCTTACCATCT\nGGCCCCAGTGCTGCAATGATACCGCGAGACCCACGCTCACCGGCTCCAGATTTATCAGCA\nATAAACCAGCCAGCCGGAAGGGCCGAGCGCAGAAGTGGTCCTGCAACTTTATCCGCCTCC\nATCCAGTCTATTAATTGTTGCCGGGAAGCTAGAGTAAGTAGTTCGCCAGTTAATAGTTTG\nCGCAACGTTGTTGCCATTGCTACAGGCATCGTGGTGTCACGCTCGTCGTTTGGTATGGCT\nTCATTCAGCTCCGGTTCCCAACGATCAAGGCGAGTTACATGATCCCCCATGTTGTGCAAA\nAAAGCGGTTAGCTCCTTCGGTCCTCCGATCGTTGTCAGAAGTAAGTTGGCCGCAGTGTTA\nTCACTCATGGTTATGGCAGCACTGCATAATTCTCTTACTGTCATGCCATCCGTAAGATGC\nTTTTCTGTGACTGGTGAGTACTCAACCAAGTCATTCTGAGAATAGTGTATGCGGCGACCG\nAGTTGCTCTTGCCCGGCGTCAATACGGGATAATACCGCGCCACATAGCAGAACTTTAAAA\nGTGCTCATCATTGGAAAACGTTCTTCGGGGCGAAAACTCTCAAGGATCTTACCGCTGTTG\nAGATCCAGTTCGATGTAACCCACTCGTGCACCCAACTGATCTTCAGCATCTTTTACTTTC\nACCAGCGTTTCTGGGTGAGCAAAAACAGGAAGGCAAAATGCCGCAAAAAAGGGAATAAGG\nGCGACACGGAAATGTTGAATACTCATACTCTTCCTTTTTCAATATTATTGAAGCATTTAT\nCAGGGTTATTGTCTCATGAGCGGATACATATTTGAATGTATTTAGAAAAATAAACAAATA\nGGGGTTCCGCGCACATTTCCCCGAAAAGTGCCACCTGACGTCTAAGAAACCATTATTATC\nATGACATTAACCTATAAAAATAGGCGTATCACGAGGCCCTTTCGTC"
+      }
+     ],
+     "see": "EcoRI 396, HindIII 447 근처(다중 클로닝 자리), PvuII 두 곳(306, 628 근처), ScaI 2177 근처가 표시됩니다.",
+     "trouble": [
+      "위치 숫자는 도구마다 1~5 정도 다를 수 있습니다(자르는 지점 기준 차이).",
+      "‘1 cutter’만 보이게 되어 있으면 표시 옵션에서 2 cutters도 켜세요."
+     ],
+     "record": [
+      {
+       "q": "다중 클로닝 자리(MCS)란?",
+       "a": "여러 제한효소 자리가 좁은 구간(396~454번)에 모여 있어 원하는 효소로 유전자를 끼워 넣을 수 있게 만든 곳입니다."
+      }
+     ]
+    },
+    {
+     "id": "predict",
+     "title": "띠 위치 예측하기",
+     "time": "20분",
+     "goal": "조각 크기를 계산하고 가상 겔로 확인한다.",
+     "do": [
+      "EcoRI만 넣으면 원형 DNA가 몇 조각이 될지 예측합니다.",
+      "PvuII(두 곳)로 자른 조각 크기를 직접 계산합니다: 628 − 306 = ?, 2686 − ? = ?",
+      "EcoRI + ScaI 조각 크기를 계산합니다.",
+      "시뮬레이터에서 레인마다 효소를 고르고 결과를 비교합니다."
+     ],
+     "sim": {
+      "id": "gel",
+      "title": "가상 전기영동 (pUC19)",
+      "hint": "레인을 고르고 효소를 체크하세요. 절단 위치는 실제 pUC19 서열에서 찾은 것입니다.",
+      "opts": {
+       "plasmid": {
+        "name": "pUC19",
+        "length": 2686
+       },
+       "sites": [
+        {
+         "enzyme": "EcoRI",
+         "pos": 396
+        },
+        {
+         "enzyme": "HindIII",
+         "pos": 447
+        },
+        {
+         "enzyme": "BamHI",
+         "pos": 417
+        },
+        {
+         "enzyme": "PvuII",
+         "pos": 308
+        },
+        {
+         "enzyme": "PvuII",
+         "pos": 630
+        },
+        {
+         "enzyme": "ScaI",
+         "pos": 2179
+        },
+        {
+         "enzyme": "NdeI",
+         "pos": 184
+        },
+        {
+         "enzyme": "SspI",
+         "pos": 2503
+        },
+        {
+         "enzyme": "PvuI",
+         "pos": 279
+        },
+        {
+         "enzyme": "PvuI",
+         "pos": 2069
+        }
+       ],
+       "ladder": [
+        10000,
+        5000,
+        3000,
+        2000,
+        1500,
+        1000,
+        700,
+        500,
+        300,
+        200,
+        100
+       ],
+       "presets": [
+        [],
+        [
+         "EcoRI"
+        ],
+        [
+         "PvuII"
+        ],
+        [
+         "EcoRI",
+         "ScaI"
+        ]
+       ]
+      }
+     },
+     "see": "EcoRI = 2,686 bp 한 띠, PvuII = 2,364 + 322 bp, EcoRI + ScaI = 1,781 + 905 bp.",
+     "record": [
+      {
+       "q": "원형 DNA를 두 곳에서 자르면 몇 조각인가요? 선형이면?",
+       "a": "원형 2조각, 선형 3조각"
+      }
+     ]
+    },
+    {
+     "id": "design",
+     "title": "실험 설계 문제",
+     "time": "15분",
+     "goal": "원하는 띠 패턴을 만드는 효소 조합을 찾는다.",
+     "do": [
+      "문제: ‘1,000 bp보다 작은 조각이 꼭 하나 생기는 조합’을 찾습니다.",
+      "문제: ‘조각이 3개 생기는 조합’을 찾습니다.",
+      "찾은 조합을 시뮬레이터로 확인합니다."
+     ],
+     "record": [
+      {
+       "q": "조각이 3개 생기는 조합의 예는?",
+       "a": "PvuII + ScaI, EcoRI + PvuII 등 서로 다른 위치를 세 곳 자르는 조합"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "wrapup": {
+  "table": {
+   "head": [
+    "레인",
+    "효소",
+    "예상 조각(bp)"
+   ],
+   "rows": [
+    [
+     "1",
+     "자르지 않음",
+     "꼬인 원형 (크기와 다른 위치)"
+    ],
+    [
+     "2",
+     "EcoRI",
+     "2,686"
+    ],
+    [
+     "3",
+     "PvuII",
+     "2,364 + 322"
+    ],
+    [
+     "4",
+     "EcoRI + ScaI",
+     "1,781 + 905"
+    ]
+   ]
+  }
+ },
+ "teacher": {
+  "timeline": [
+   {
+    "part": "1차시",
+    "rows": [
+     [
+      "0–15분",
+      "NEBcutter"
+     ],
+     [
+      "15–35분",
+      "예측과 가상 겔"
+     ],
+     [
+      "35–50분",
+      "설계 문제"
+     ]
+    ]
+   }
+  ],
+  "pitfalls": [
+   "원형/선형 조각 수 혼동이 가장 많습니다.",
+   "자르지 않은 원형 플라스미드는 초나선 때문에 실제 겔에서 더 빨리 이동합니다."
+  ],
+  "sources": [
+   {
+    "label": "GenBank L09137 (pUC19)",
+    "url": "https://www.ncbi.nlm.nih.gov/nuccore/L09137"
+   },
+   {
+    "label": "NEBcutter",
+    "url": "https://nc3.neb.com/NEBcutter/"
+   }
+  ]
+ },
+ "scripts": [
+  "assets/sims/common.js"
+ ]
+}

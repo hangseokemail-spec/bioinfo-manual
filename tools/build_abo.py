@@ -7,6 +7,7 @@ B·O 서열은 국제수혈학회(ISBT) 표준 대립유전자 정의에 따라 
 실행: python3 tools/build_abo.py  →  data/manuals/abo.json
 """
 import json, pathlib
+from mk import ui, kbd
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 seqs = json.load(open(ROOT / 'tools' / 'abo_seqs.json'))
@@ -89,7 +90,7 @@ manual = {
     ],
     "concept": {
         "title": "먼저 알고 가기",
-        "html": "<p>적혈구 표면에는 짧은 당 사슬이 붙어 있습니다. 모든 사람에게 있는 기본 사슬을 <b>H 항원</b>이라고 합니다. ABO 유전자가 만드는 효소(당 전이효소)는 이 H 항원 끝에 당 하나를 더 붙입니다.</p><p><b>A형 효소</b>는 GalNAc(N-아세틸갈락토사민)를, <b>B형 효소</b>는 Gal(갈락토스)을 붙입니다. <b>O 대립유전자</b>는 효소를 만들지 못해 H 항원이 그대로 남습니다. 그림의 당 기호는 국제 표준(SNFG)을 따랐습니다.</p>",
+        "html": "<p>적혈구 표면에는 짧은 당 사슬이 붙어 있습니다. 모든 사람에게 있는 기본 사슬을 <b>H 항원</b>이라고 합니다. ABO 유전자가 만드는 효소(당 전이효소)는 이 H 항원 끝에 당 하나를 더 붙입니다.</p><p><b>A형 효소</b>는 GalNAc(N-아세틸갈락토사민)를, <b>B형 효소</b>는 Gal(갈락토스)을 붙입니다. <b>O 대립유전자</b>는 효소를 만들지 못해 H 항원이 그대로 남습니다. 그림의 당 기호는 국제 표준(SNFG)을 따랐습니다.</p><p>그런데 그 <b>H 항원 자체를 만드는 유전자는 ABO가 아닙니다.</b> 9번 염색체의 ABO와는 따로, 19번 염색체의 <b>FUT1</b>(H 유전자)이 만든 효소가 당 사슬 끝에 푸코스(Fuc, 빨간 세모)를 붙여 H 항원을 완성합니다. 즉 받침대(H 항원)를 만드는 유전자와 그 위에 장식(A·B 항원)을 붙이는 유전자가 서로 다릅니다. 이 받침대가 없으면 ABO 유전자가 멀쩡해도 A·B 항원이 생기지 않습니다 — 2차시 마지막 단계에서 그런 사람을 만납니다.</p>",
         "figure": FIG,
         "sim": {"id": "abo-genotype", "title": "도입: 대립유전자 2개로 혈액형 정하기", "hint": "두 대립유전자를 바꿔 가며 적혈구 표면이 어떻게 달라지는지 보세요. AO와 OO를 비교하면 오늘의 질문이 나옵니다."}
     },
@@ -197,6 +198,7 @@ manual = {
                     "time": "15분",
                     "goal": "정렬 결과에서 A·B·O가 서로 다른 자리를 찾는다.",
                     "link": {"label": "Clustal Omega 열기", "url": "https://www.ebi.ac.uk/jdispatcher/msa/clustalo"},
+                    "video": {"name": "abo-clustal", "title": "Clustal Omega 정렬, 처음부터 끝까지", "note": "실제로 세 서열을 넣고 정렬한 화면입니다. 결과가 나오기까지 30초쯤 걸리는 것까지 그대로 담았습니다."},
                     "demo": "Submit 후 결과가 나오기까지 수십 초 걸립니다. 그 사이에 아래 시뮬레이터로 기호(*)와 줄 번호 읽는 법을 먼저 보여 주세요.",
                     "do": [
                         "<span class=\"ui\">Clustal Omega 열기</span>를 누릅니다.",
@@ -234,14 +236,16 @@ manual = {
                     "time": "15분",
                     "goal": "염기 1개 결실이 단백질에 어떤 일을 일으키는지 번역으로 확인한다.",
                     "link": {"label": "ExPASy Translate 열기", "url": "https://web.expasy.org/translate/"},
+                    "video": {"name": "abo-expasy", "title": "A1과 O를 차례로 번역하는 화면", "note": "같은 입력창에 A1을 넣어 번역한 뒤, 바로 O로 바꿔 번역합니다."},
                     "demo": "ExPASy 화면에서 빨간 부분(ORF)을 가리키며 ‘A는 끝까지 길게, O는 중간에 끊긴다’를 먼저 보여 주고, 시뮬레이터로 왜 끊기는지 설명합니다.",
                     "do": [
                         "<span class=\"ui\">ExPASy Translate 열기</span>를 누릅니다.",
                         "아래 <span class=\"ui\">A1 염기만</span>의 <span class=\"ui\">복사</span>를 눌러 입력창에 붙여 넣습니다.",
-                        "<b>Output format</b>에서 <span class=\"ui\">Compact: M, -, no spaces</span>를 고릅니다. 종결 코돈이 <b>-</b>로 표시됩니다.",
+                        "<b>Output format</b>이 <span class=\"ui\">Compact: M, -, no spaces</span>에 찍혀 있는지 확인합니다(기본값). 종결 코돈이 <b>-</b>로 표시됩니다.",
+                        "<b>Genetic codes</b>는 <span class=\"ui\">Standard, only A,C,G,T</span> 그대로 둡니다.",
                         "<span class=\"ui\">TRANSLATE!</span>를 누릅니다.",
                         "결과에서 <b>5'3' Frame 1</b>을 봅니다. 빨간색으로 칠해진 부분이 M(시작)부터 종결(-)까지의 ORF입니다.",
-                        "브라우저 <span class=\"ui\">뒤로 가기</span>로 돌아가 <span class=\"ui\">O 염기만</span>을 붙여 넣고 같은 과정을 반복합니다.",
+                        "결과를 확인했으면 <b>같은 입력창</b>의 내용을 지우고 <span class=\"ui\">O 염기만</span>을 붙여 넣은 뒤 다시 <span class=\"ui\">TRANSLATE!</span>를 누릅니다.",
                         "두 결과의 Frame 1을 비교합니다. 아래 시뮬레이터에서 같은 일을 직접 일으켜 봅니다."
                     ],
                     "copy": [
@@ -295,6 +299,7 @@ manual = {
                     "time": "15분",
                     "goal": "아미노산 4곳 중 어느 것이 효소의 활성 부위에 있는지 구조로 확인한다.",
                     "link": {"label": "RCSB PDB 1LZI 열기", "url": "https://www.rcsb.org/structure/1LZI"},
+                    "video": {"name": "abo-pdb", "title": "1LZI 구조를 열고 Mol*로 돌려 보기", "note": "3D View 탭을 눌러 뷰어가 뜨고 구조를 회전시키는 과정입니다."},
                     "demo": "Mol*가 학교 PC에서 무겁다면 이 단계는 아래 시뮬레이터의 3D 화면으로 대신해도 됩니다. 같은 구조(1LZI)입니다.",
                     "do": [
                         "<span class=\"ui\">RCSB PDB 1LZI 열기</span>를 누릅니다. 제목이 <b>Glycosyltransferase A + UDP + H antigen acceptor</b>인지 확인합니다(A형 효소, 2002년 결정 구조).",
@@ -316,6 +321,33 @@ manual = {
                         {"q": "네 아미노산 중 UDP(기증자 당 자리)에 가장 가까운 두 개는?", "a": "266번과 268번입니다. 논문(Patenaude 외, 2002)에 따르면 네 자리 중 기질에 직접 닿는 위치는 이 두 곳뿐입니다."},
                         {"q": "266·268번이 B형 아미노산(Met·Ala)이면 왜 GalNAc를 붙이지 못하나요?", "a": "Met와 Ala의 곁사슬이 Leu·Gly보다 커서 주머니가 좁아지고, GalNAc의 N-아세틸기가 들어갈 공간이 없어지기 때문입니다. 그래서 N-아세틸기가 없는 Gal만 붙여 B 항원을 만듭니다."}
                     ]
+                },
+                {
+                    "id": "fut1",
+                    "title": "H 유전자(FUT1): 혈액형의 숨은 조건",
+                    "time": "10분",
+                    "goal": "A·B 항원이 붙을 받침대를 만드는 다른 유전자를 찾고, ABO 유전자형만으로 혈액형이 정해지지 않는 경우를 설명한다.",
+                    "intro": "지금까지는 ABO 유전자만 봤습니다. 그런데 ABO 효소가 당을 붙이려면 <b>붙일 자리(H 항원)</b>가 먼저 있어야 합니다. 그 H 항원을 만드는 유전자가 FUT1입니다.",
+                    "link": {"label": "NCBI Gene 열기", "url": "https://www.ncbi.nlm.nih.gov/gene/"},
+                    "demo": "1차시에서 ABO를 찾던 것과 똑같은 방법입니다. 염색체 번호가 다르다는 점만 짚어 주면 ‘독립적으로 유전된다’로 자연스럽게 이어집니다.",
+                    "do": [
+                        ui("NCBI Gene 열기") + "를 누르고 검색창에 " + kbd("FUT1 human") + "을 입력합니다.",
+                        "결과에서 <b>FUT1</b>, <b>Homo sapiens</b>, Gene ID <b>2523</b>인 줄을 누릅니다.",
+                        "<b>Official Full Name</b>과 <b>Location</b>을 적고, 1차시에 적어 둔 ABO의 위치(9q34.2)와 비교합니다.",
+                        "Summary에서 이 유전자가 만드는 효소가 어떤 당을 붙이는지 찾습니다(fucose).",
+                        "아래 시뮬레이터로 돌아가 H 항원(노란 동그라미 + 빨간 세모)이 없으면 A·B 항원이 어떻게 되는지 생각해 봅니다."
+                    ],
+                    "see": "FUT1의 공식 이름은 <b>fucosyltransferase 1 (H blood group)</b>, 위치는 <b>19q13.33</b>입니다. ABO(9번 염색체)와 <b>다른 염색체</b>에 있습니다.",
+                    "trouble": [
+                        "검색 결과가 많으면 주소창에 " + kbd("ncbi.nlm.nih.gov/gene/2523") + "을 입력하세요.",
+                        "FUT2라는 비슷한 유전자도 나옵니다. FUT2는 침·점액의 분비형(Secretor)을 정하는 유전자로, 적혈구의 H 항원은 FUT1이 만듭니다."
+                    ],
+                    "record": [
+                        {"q": "FUT1은 몇 번 염색체에 있나요? 이것이 왜 중요한가요?", "a": "19번 염색체(19q13.33)입니다. 9번 염색체의 ABO와 다른 염색체에 있으므로 두 유전자는 서로 독립적으로 유전됩니다."},
+                        {"q": "FUT1이 양쪽 다 고장 난 사람(hh)은 ABO 유전자형이 AB여도 혈액형 검사에서 어떻게 나올까요?", "a": "H 항원이 없어 A·B 효소가 당을 붙일 자리가 없으므로 A·B 항원이 만들어지지 않습니다. 검사에서는 O형처럼 보입니다. 이것을 <b>봄베이 O형(Oh)</b>이라고 합니다."},
+                        {"q": "봄베이 O형인 사람에게 보통의 O형 혈액을 수혈하면 안 되는 이유는?", "a": "보통 O형 적혈구에는 H 항원이 있는데, 봄베이 O형인 사람은 H 항원이 없어 항-H 항체를 가지고 있습니다. 그래서 수혈받은 적혈구를 공격합니다. 봄베이 O형끼리만 수혈이 가능합니다."},
+                        {"q": "부모가 각각 A형과 B형인데 자녀가 O형으로 판정됐습니다. 가능한 설명을 두 가지 쓰세요.", "a": "① 부모가 각각 AO, BO여서 자녀가 OO를 물려받은 평범한 경우 ② 자녀가 봄베이 O형(hh)이라 ABO 유전자형은 A나 B나 AB인데도 O형으로 보이는 경우."}
+                    ]
                 }
             ]
         }
@@ -326,12 +358,13 @@ manual = {
             "rows": [
                 ["A1", "기준", "354개 (Leu266·Gly268)", "GalNAc를 붙임", "A 항원"],
                 ["B", "치환 7곳 (아미노산 4곳)", "354개 (Met266·Ala268)", "Gal을 붙임", "B 항원"],
-                ["O", "c.261delG (결실 1곳)", "117개에서 멈춤", "없음", "H 항원만"]
+                ["O", "c.261delG (결실 1곳)", "117개에서 멈춤", "없음", "H 항원만"],
+                ["봄베이 Oh<br><span class=\"note\">(ABO가 아니라 19번 염색체 FUT1이 고장)</span>", "FUT1 양쪽 모두 기능 상실", "H 항원을 못 만듦", "ABO 효소는 정상일 수 있음", "H 항원조차 없음 → O형으로 보임"]
             ]
         },
         "think": [
             {"q": "AB형 사람의 적혈구 표면에는 무엇이 있을까요?", "a": "A형 효소와 B형 효소가 모두 만들어져 A 항원과 B 항원이 함께 있습니다."},
-            {"q": "봄베이형(hh)은 ABO 유전자가 정상인데도 O형처럼 판정됩니다. 왜일까요?", "a": "H 항원을 만드는 다른 유전자(FUT1)가 작동하지 않아 받개(H 항원)가 없기 때문입니다. A·B형 효소가 있어도 당을 붙일 곳이 없습니다."},
+            {"q": "혈액형을 정하는 데 유전자가 최소 두 개(ABO, FUT1) 필요합니다. 이런 관계를 유전학 용어로 무엇이라고 할까요?", "a": "한 유전자가 다른 유전자의 발현(표현형)을 가리는 <b>상위성(epistasis)</b>입니다. hh 유전자형이 ABO 유전자형을 가립니다."},
             {"q": "A2형은 A1 서열에서 c.1061delC가 있습니다. 결실인데도 A 항원을 (약하게) 만드는 이유를 추리해 보세요.", "a": "결실 위치가 단백질 맨 끝부분(354번 근처)이라 활성 부위는 이미 다 만들어진 뒤에 틀이동이 일어납니다. 그래서 효소는 만들어지지만 끝이 달라져 활성이 약해집니다. 위치가 중요합니다!"}
         ],
         "next": "더 해 보기: 침팬지·고릴라의 ABO 서열을 NCBI에서 찾아 사람 A·B와 정렬해 보세요(#08 분자 계통수와 연결). 266·268번이 어떤 아미노산인지 보면 그 동물이 어떤 혈액형을 가질 수 있는지 예측할 수 있습니다."
@@ -349,8 +382,9 @@ manual = {
             {"part": "2차시 (50분)", "rows": [
                 ["0–15분", "STEP 06 ExPASy 번역 + 틀이동 시뮬레이터 (1개 vs 3개 지우기)"],
                 ["15–25분", "STEP 07 단백질 정렬: 염기 7곳 vs 아미노산 4곳, 침묵 돌연변이"],
-                ["25–40분", "STEP 08 1LZI 구조, 266·268번 위치, 주머니 스위치"],
-                ["40–50분", "정리 표 완성 + 생각해 보기(봄베이형, A2형)"]
+                ["25–38분", "STEP 08 1LZI 구조, 266·268번 위치, 주머니 스위치"],
+                ["38–48분", "STEP 09 FUT1과 봄베이 O형 (상위성)"],
+                ["48–50분", "정리 표 완성, 생각해 보기는 과제로"]
             ]}
         ],
         "pitfalls": [
@@ -366,6 +400,7 @@ manual = {
             {"label": "NCBI RefSeq NM_020469.4", "url": "https://www.ncbi.nlm.nih.gov/nuccore/NM_020469", "note": "ABO transcript variant A1.01, MANE Select. CDS 13..1077"},
             {"label": "B·O 대립유전자 정의", "note": "ISBT 표준: ABO*B.01 = c.297A>G, c.526C>G, c.657C>T, c.703G>A, c.796C>A, c.803G>C, c.930G>A / ABO*O.01.01 = c.261delG"},
             {"label": "RCSB PDB 1LZI", "url": "https://www.rcsb.org/structure/1LZI", "note": "Patenaude et al. (2002) Nat Struct Biol 9:685–690"},
+            {"label": "NCBI Gene 2523 (FUT1)", "url": "https://www.ncbi.nlm.nih.gov/gene/2523", "note": "fucosyltransferase 1 (H blood group), 19q13.33"},
             {"label": "dbSNP rs8176719", "url": "https://www.ncbi.nlm.nih.gov/snp/rs8176719", "note": "c.261delG"},
             {"label": "Clustal Omega (EMBL-EBI)", "url": "https://www.ebi.ac.uk/jdispatcher/msa/clustalo"},
             {"label": "ExPASy Translate (SIB)", "url": "https://web.expasy.org/translate/"}

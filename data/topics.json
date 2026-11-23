@@ -2,31 +2,357 @@
   "version": 1,
   "updated": "2026-11-23",
   "categories": [
-    { "id": "seq", "name": "서열·유전자" },
-    { "id": "tool", "name": "생명공학 도구" },
-    { "id": "struct", "name": "단백질 구조·AI" },
-    { "id": "genome", "name": "유전체·시스템" }
+    {
+      "id": "seq",
+      "name": "서열·유전자"
+    },
+    {
+      "id": "tool",
+      "name": "생명공학 도구"
+    },
+    {
+      "id": "struct",
+      "name": "단백질 구조·AI"
+    },
+    {
+      "id": "genome",
+      "name": "유전체·시스템"
+    }
   ],
   "topics": [
-    { "id": "insulin", "no": 1, "cat": "seq", "title": "인슐린은 동물마다 얼마나 다를까?", "use": "당뇨병 치료제의 역사(동물 인슐린에서 재조합 인슐린으로)", "learn": "종 사이 서열 보존 정도와 정렬 결과 읽는 법", "plan": "NCBI에서 사람·소·돼지 인슐린 서열을 받아 Clustal Omega로 정렬하고 차이 나는 아미노산을 센다.", "sessions": 1, "level": 1, "tools": ["NCBI Protein", "Clustal Omega"], "status": "soon", "manual": "data/manuals/insulin.json" },
-    { "id": "blast", "no": 2, "cat": "seq", "title": "DNA 탐정: 이 서열의 주인은?", "use": "식품 원료 판별, 병원체 확인, 미지 시료 동정", "learn": "BLAST 결과의 일치율·E-value 해석", "plan": "정체불명 서열 5개를 BLASTn으로 검색해 종을 판정하고 근거를 표로 정리한다.", "sessions": 1, "level": 1, "tools": ["NCBI BLAST"], "status": "soon", "manual": "data/manuals/blast.json" },
-    { "id": "central-dogma", "no": 3, "cat": "seq", "title": "센트럴 도그마를 컴퓨터로", "use": "새 유전체에서 단백질을 만드는 부분 찾기(유전체 주석)", "learn": "읽기틀 6개, ORF, 코돈 번역", "plan": "ORFfinder로 읽기틀과 ORF를 찾고 ExPASy로 번역해 손 번역 결과와 대조한다.", "sessions": 1, "level": 1, "tools": ["ORFfinder", "ExPASy Translate"], "status": "soon", "manual": "data/manuals/central-dogma.json" },
-    { "id": "sickle", "no": 4, "cat": "seq", "title": "겸형적혈구 빈혈증: 염기 하나가 바꾼 단백질", "use": "유전병 진단, 유전자 치료제의 표적", "learn": "점돌연변이 하나가 단백질 표면을 바꾸는 과정", "plan": "HBB의 GAG→GTG 변이를 찾고 PDB 4HHB·2HBS에서 6번 잔기 위치를 비교한다.", "sessions": 2, "level": 2, "tools": ["NCBI", "RCSB PDB"], "status": "soon", "manual": "data/manuals/sickle.json" },
-    { "id": "abo", "no": 5, "cat": "seq", "title": "ABO 혈액형의 분자적 정체", "use": "분자 혈액형 검사, 수혈·이식 적합성 판정", "learn": "염기 결실·치환이 효소 기능을 바꾸는 과정", "sessions": 2, "level": 2, "tools": ["NCBI", "Clustal Omega", "ExPASy", "RCSB PDB"], "status": "ready", "manual": "data/manuals/abo.json" },
-    { "id": "barcode", "no": 6, "cat": "seq", "title": "수산물 위장 판매 적발: DNA 바코딩", "use": "식품 표시 단속, 생물 다양성 조사", "learn": "COI 바코드로 종을 동정하는 원리", "plan": "'참치'로 팔린 생선의 COI 서열을 BOLD ID Engine으로 동정해 표시 종과 비교한다.", "sessions": 1, "level": 1, "tools": ["BOLD Systems"], "status": "soon", "manual": "data/manuals/barcode.json" },
-    { "id": "rrna16s", "no": 7, "cat": "seq", "title": "16S rRNA로 세균 이름 찾기", "use": "분리 균주 동정, 장내·토양 미생물 연구", "learn": "16S 서열 검색과 유사도로 속·종 추정", "plan": "16S 서열을 NCBI BLAST 16S 데이터베이스로 검색해 속·종을 추정하고 간이 계통수를 그린다.", "sessions": 2, "level": 2, "tools": ["NCBI BLAST"], "status": "soon", "manual": "data/manuals/rrna16s.json" },
-    { "id": "phylo", "no": 8, "cat": "seq", "title": "분자 계통수: 사람과 가장 가까운 동물은?", "use": "진화 관계 규명, 새로운 종의 분류", "learn": "정렬에서 계통수까지, 부트스트랩 읽기", "plan": "영장류 미토콘드리아 서열을 모아 MEGA 12로 계통수를 그리고 형태 분류와 비교한다.", "sessions": 2, "level": 2, "tools": ["NCBI", "MEGA 12"], "status": "soon", "manual": "data/manuals/phylo.json" },
-    { "id": "covid", "no": 9, "cat": "seq", "title": "코로나19 변이 추적", "use": "감염병 감시, 백신 업데이트 결정", "learn": "변이주 계보와 스파이크 돌연변이의 위치", "plan": "Nextstrain에서 변이주 계보를 보고 스파이크 돌연변이를 6M0J 구조 위에 표시한다.", "sessions": 2, "level": 2, "tools": ["Nextstrain", "RCSB PDB"], "status": "soon", "manual": "data/manuals/covid.json" },
-    { "id": "primer", "no": 10, "cat": "tool", "title": "PCR 프라이머 설계", "use": "진단 PCR, 유전자 클로닝", "learn": "Tm·GC%·특이성으로 좋은 프라이머 고르기", "plan": "Primer-BLAST로 GFP 프라이머를 설계하고 산물 크기와 비특이 증폭을 확인한다.", "sessions": 2, "level": 2, "tools": ["Primer-BLAST"], "status": "soon", "manual": "data/manuals/primer.json" },
-    { "id": "restriction", "no": 11, "cat": "tool", "title": "제한효소 지도와 가상 전기영동", "use": "재조합 플라스미드 확인", "learn": "절단 위치 → 단편 크기 → 겔 띠 예측", "plan": "NEBcutter로 pGLO를 자를 위치를 찾고 단편 크기로 가상 겔을 그린다.", "sessions": 1, "level": 1, "tools": ["NEBcutter"], "status": "soon", "manual": "data/manuals/restriction.json" },
-    { "id": "crispr", "no": 12, "cat": "tool", "title": "CRISPR 가이드 RNA 설계", "use": "유전자 편집 실험·치료제 설계", "learn": "PAM, 편집 효율, 표적 이탈(off-target) 판단", "plan": "CHOPCHOP으로 CCR5 표적 가이드 RNA를 설계하고 윤리 쟁점을 토론한다.", "sessions": 2, "level": 2, "tools": ["CHOPCHOP"], "status": "soon", "manual": "data/manuals/crispr.json" },
-    { "id": "pdb", "no": 13, "cat": "struct", "title": "단백질 구조 첫걸음: PDB와 Mol*", "use": "구조 기반 신약 연구의 출발점", "learn": "1~4차 구조를 3D로 읽는 법", "plan": "헤모글로빈 4HHB로 1~4차 구조, 헴, α나선·β병풍을 색칠하며 살펴본다.", "sessions": 1, "level": 1, "tools": ["RCSB PDB", "Mol*"], "status": "soon", "manual": "data/manuals/pdb.json" },
-    { "id": "afdb", "no": 14, "cat": "struct", "title": "AlphaFold DB 예측 구조 읽는 법", "use": "실험 구조가 없는 단백질 연구", "learn": "pLDDT·PAE로 예측 신뢰도 판단", "plan": "AlphaFold DB에서 예측 구조를 열고 신뢰도 색과 PAE를 해석한 뒤 실험 구조와 겹쳐 본다.", "sessions": 1, "level": 2, "tools": ["AlphaFold DB", "RCSB PDB"], "status": "soon", "manual": "data/manuals/afdb.json" },
-    { "id": "afserver", "no": 15, "cat": "struct", "title": "AlphaFold Server로 직접 예측하기", "use": "단백질 복합체·상호작용 예측", "learn": "사슬 사이 결합 예측과 신뢰도(ipTM)", "plan": "인슐린 A·B 사슬을 따로, 또 함께 예측해 복합체 신뢰도를 비교한다.", "sessions": 2, "level": 3, "tools": ["AlphaFold Server"], "status": "soon", "manual": "data/manuals/afserver.json" },
-    { "id": "clinvar", "no": 16, "cat": "struct", "title": "유전병 변이 판정하기", "use": "유전자 검사 결과 해석", "learn": "병원성 분류와 AI 위험도 예측(AlphaMissense)", "plan": "ClinVar에서 HBB·CFTR 변이를 조회하고 AlphaMissense 위험도 지도와 대조한다.", "sessions": 2, "level": 2, "tools": ["ClinVar", "AlphaFold DB"], "status": "soon", "manual": "data/manuals/clinvar.json" },
-    { "id": "docking", "no": 17, "cat": "struct", "title": "분자 도킹: 약은 어떻게 효소를 막나", "use": "신약 후보의 가상 선별", "learn": "결합 위치·결합 에너지, 경쟁적 저해", "plan": "SwissDock으로 COX-2와 이부프로펜을 도킹하고 실제 결합 구조와 비교한다.", "sessions": 2, "level": 3, "tools": ["SwissDock", "RCSB PDB"], "status": "soon", "manual": "data/manuals/docking.json" },
-    { "id": "lactase", "no": 18, "cat": "genome", "title": "우유를 소화하는 유전자", "use": "집단 유전 연구, 인류 진화 연구", "learn": "SNP 빈도로 하디-바인베르크 계산과 자연선택", "plan": "rs4988235의 집단별 빈도를 조회해 하디-바인베르크로 계산하고 낙농 문화와 연결한다.", "sessions": 2, "level": 2, "tools": ["Ensembl", "dbSNP"], "status": "soon", "manual": "data/manuals/lactase.json" },
-    { "id": "string", "no": 19, "cat": "genome", "title": "단백질 네트워크와 암", "use": "질병과 관련된 유전자 묶음 찾기", "learn": "상호작용 네트워크와 경로 농축 분석", "plan": "STRING에 TP53을 넣어 상호작용 네트워크와 KEGG 경로를 해석한다.", "sessions": 1, "level": 1, "tools": ["STRING"], "status": "soon", "manual": "data/manuals/string.json" },
-    { "id": "hiv-dock", "no": 20, "cat": "struct", "title": "AI로 만든 HIV 단백질분해효소에 약 붙이기", "use": "구조가 밝혀지지 않은 표적의 신약 설계", "learn": "구조 모델링 → 도킹 → 실제 구조로 검증하는 흐름", "plan": "서열로 HIV 단백질분해효소 3D 모델을 만들고 SwissDock으로 억제제를 도킹한 뒤 실제 결합 구조와 비교한다.", "sessions": 2, "level": 3, "tools": ["SWISS-MODEL", "AlphaFold", "SwissDock"], "status": "soon", "manual": "data/manuals/hiv-dock.json" }
+    {
+      "id": "insulin",
+      "no": 1,
+      "cat": "seq",
+      "title": "인슐린은 동물마다 얼마나 다를까?",
+      "use": "당뇨병 치료제의 역사(동물 인슐린에서 재조합 인슐린으로)",
+      "learn": "종 사이 서열 보존 정도와 정렬 결과 읽는 법",
+      "plan": "NCBI에서 사람·소·돼지 인슐린 서열을 받아 Clustal Omega로 정렬하고 차이 나는 아미노산을 센다.",
+      "sessions": 1,
+      "level": 1,
+      "tools": [
+        "NCBI Protein",
+        "Clustal Omega"
+      ],
+      "status": "ready",
+      "manual": "data/manuals/insulin.json"
+    },
+    {
+      "id": "blast",
+      "no": 2,
+      "cat": "seq",
+      "title": "DNA 탐정: 이 서열의 주인은?",
+      "use": "식품 원료 판별, 병원체 확인, 미지 시료 동정",
+      "learn": "BLAST 결과의 일치율·E-value 해석",
+      "plan": "정체불명 서열 5개를 BLASTn으로 검색해 종을 판정하고 근거를 표로 정리한다.",
+      "sessions": 1,
+      "level": 1,
+      "tools": [
+        "NCBI BLAST"
+      ],
+      "status": "ready",
+      "manual": "data/manuals/blast.json"
+    },
+    {
+      "id": "central-dogma",
+      "no": 3,
+      "cat": "seq",
+      "title": "센트럴 도그마를 컴퓨터로",
+      "use": "새 유전체에서 단백질을 만드는 부분 찾기(유전체 주석)",
+      "learn": "읽기틀 6개, ORF, 코돈 번역",
+      "plan": "ORFfinder로 읽기틀과 ORF를 찾고 ExPASy로 번역해 손 번역 결과와 대조한다.",
+      "sessions": 1,
+      "level": 1,
+      "tools": [
+        "ORFfinder",
+        "ExPASy Translate"
+      ],
+      "status": "ready",
+      "manual": "data/manuals/central-dogma.json"
+    },
+    {
+      "id": "sickle",
+      "no": 4,
+      "cat": "seq",
+      "title": "겸형적혈구 빈혈증: 염기 하나가 바꾼 단백질",
+      "use": "유전병 진단, 유전자 치료제의 표적",
+      "learn": "점돌연변이 하나가 단백질 표면을 바꾸는 과정",
+      "plan": "HBB의 GAG→GTG 변이를 찾고 PDB 4HHB·2HBS에서 6번 잔기 위치를 비교한다.",
+      "sessions": 2,
+      "level": 2,
+      "tools": [
+        "NCBI",
+        "RCSB PDB"
+      ],
+      "status": "ready",
+      "manual": "data/manuals/sickle.json"
+    },
+    {
+      "id": "abo",
+      "no": 5,
+      "cat": "seq",
+      "title": "ABO 혈액형의 분자적 정체",
+      "use": "분자 혈액형 검사, 수혈·이식 적합성 판정",
+      "learn": "염기 결실·치환이 효소 기능을 바꾸는 과정",
+      "sessions": 2,
+      "level": 2,
+      "tools": [
+        "NCBI",
+        "Clustal Omega",
+        "ExPASy",
+        "RCSB PDB"
+      ],
+      "status": "ready",
+      "manual": "data/manuals/abo.json"
+    },
+    {
+      "id": "barcode",
+      "no": 6,
+      "cat": "seq",
+      "title": "수산물 위장 판매 적발: DNA 바코딩",
+      "use": "식품 표시 단속, 생물 다양성 조사",
+      "learn": "COI 바코드로 종을 동정하는 원리",
+      "plan": "'참치'로 팔린 생선의 COI 서열을 BOLD ID Engine으로 동정해 표시 종과 비교한다.",
+      "sessions": 1,
+      "level": 1,
+      "tools": [
+        "BOLD Systems"
+      ],
+      "status": "ready",
+      "manual": "data/manuals/barcode.json"
+    },
+    {
+      "id": "rrna16s",
+      "no": 7,
+      "cat": "seq",
+      "title": "16S rRNA로 세균 이름 찾기",
+      "use": "분리 균주 동정, 장내·토양 미생물 연구",
+      "learn": "16S 서열 검색과 유사도로 속·종 추정",
+      "plan": "16S 서열을 NCBI BLAST 16S 데이터베이스로 검색해 속·종을 추정하고 간이 계통수를 그린다.",
+      "sessions": 2,
+      "level": 2,
+      "tools": [
+        "NCBI BLAST"
+      ],
+      "status": "ready",
+      "manual": "data/manuals/rrna16s.json"
+    },
+    {
+      "id": "phylo",
+      "no": 8,
+      "cat": "seq",
+      "title": "분자 계통수: 사람과 가장 가까운 동물은?",
+      "use": "진화 관계 규명, 새로운 종의 분류",
+      "learn": "정렬에서 계통수까지, 부트스트랩 읽기",
+      "plan": "영장류 미토콘드리아 서열을 모아 MEGA 12로 계통수를 그리고 형태 분류와 비교한다.",
+      "sessions": 2,
+      "level": 2,
+      "tools": [
+        "NCBI",
+        "MEGA 12"
+      ],
+      "status": "ready",
+      "manual": "data/manuals/phylo.json"
+    },
+    {
+      "id": "covid",
+      "no": 9,
+      "cat": "seq",
+      "title": "코로나19 변이 추적",
+      "use": "감염병 감시, 백신 업데이트 결정",
+      "learn": "변이주 계보와 스파이크 돌연변이의 위치",
+      "plan": "Nextstrain에서 변이주 계보를 보고 스파이크 돌연변이를 6M0J 구조 위에 표시한다.",
+      "sessions": 2,
+      "level": 2,
+      "tools": [
+        "Nextstrain",
+        "RCSB PDB"
+      ],
+      "status": "ready",
+      "manual": "data/manuals/covid.json"
+    },
+    {
+      "id": "primer",
+      "no": 10,
+      "cat": "tool",
+      "title": "PCR 프라이머 설계",
+      "use": "진단 PCR, 유전자 클로닝",
+      "learn": "Tm·GC%·특이성으로 좋은 프라이머 고르기",
+      "plan": "Primer-BLAST로 GFP 프라이머를 설계하고 산물 크기와 비특이 증폭을 확인한다.",
+      "sessions": 2,
+      "level": 2,
+      "tools": [
+        "Primer-BLAST"
+      ],
+      "status": "ready",
+      "manual": "data/manuals/primer.json"
+    },
+    {
+      "id": "restriction",
+      "no": 11,
+      "cat": "tool",
+      "title": "제한효소 지도와 가상 전기영동",
+      "use": "재조합 플라스미드 확인",
+      "learn": "절단 위치 → 단편 크기 → 겔 띠 예측",
+      "plan": "NEBcutter로 pGLO를 자를 위치를 찾고 단편 크기로 가상 겔을 그린다.",
+      "sessions": 1,
+      "level": 1,
+      "tools": [
+        "NEBcutter"
+      ],
+      "status": "ready",
+      "manual": "data/manuals/restriction.json"
+    },
+    {
+      "id": "crispr",
+      "no": 12,
+      "cat": "tool",
+      "title": "CRISPR 가이드 RNA 설계",
+      "use": "유전자 편집 실험·치료제 설계",
+      "learn": "PAM, 편집 효율, 표적 이탈(off-target) 판단",
+      "plan": "CHOPCHOP으로 CCR5 표적 가이드 RNA를 설계하고 윤리 쟁점을 토론한다.",
+      "sessions": 2,
+      "level": 2,
+      "tools": [
+        "CHOPCHOP"
+      ],
+      "status": "soon",
+      "manual": "data/manuals/crispr.json"
+    },
+    {
+      "id": "pdb",
+      "no": 13,
+      "cat": "struct",
+      "title": "단백질 구조 첫걸음: PDB와 Mol*",
+      "use": "구조 기반 신약 연구의 출발점",
+      "learn": "1~4차 구조를 3D로 읽는 법",
+      "plan": "헤모글로빈 4HHB로 1~4차 구조, 헴, α나선·β병풍을 색칠하며 살펴본다.",
+      "sessions": 1,
+      "level": 1,
+      "tools": [
+        "RCSB PDB",
+        "Mol*"
+      ],
+      "status": "soon",
+      "manual": "data/manuals/pdb.json"
+    },
+    {
+      "id": "afdb",
+      "no": 14,
+      "cat": "struct",
+      "title": "AlphaFold DB 예측 구조 읽는 법",
+      "use": "실험 구조가 없는 단백질 연구",
+      "learn": "pLDDT·PAE로 예측 신뢰도 판단",
+      "plan": "AlphaFold DB에서 예측 구조를 열고 신뢰도 색과 PAE를 해석한 뒤 실험 구조와 겹쳐 본다.",
+      "sessions": 1,
+      "level": 2,
+      "tools": [
+        "AlphaFold DB",
+        "RCSB PDB"
+      ],
+      "status": "soon",
+      "manual": "data/manuals/afdb.json"
+    },
+    {
+      "id": "afserver",
+      "no": 15,
+      "cat": "struct",
+      "title": "AlphaFold Server로 직접 예측하기",
+      "use": "단백질 복합체·상호작용 예측",
+      "learn": "사슬 사이 결합 예측과 신뢰도(ipTM)",
+      "plan": "인슐린 A·B 사슬을 따로, 또 함께 예측해 복합체 신뢰도를 비교한다.",
+      "sessions": 2,
+      "level": 3,
+      "tools": [
+        "AlphaFold Server"
+      ],
+      "status": "soon",
+      "manual": "data/manuals/afserver.json"
+    },
+    {
+      "id": "clinvar",
+      "no": 16,
+      "cat": "struct",
+      "title": "유전병 변이 판정하기",
+      "use": "유전자 검사 결과 해석",
+      "learn": "병원성 분류와 AI 위험도 예측(AlphaMissense)",
+      "plan": "ClinVar에서 HBB·CFTR 변이를 조회하고 AlphaMissense 위험도 지도와 대조한다.",
+      "sessions": 2,
+      "level": 2,
+      "tools": [
+        "ClinVar",
+        "AlphaFold DB"
+      ],
+      "status": "soon",
+      "manual": "data/manuals/clinvar.json"
+    },
+    {
+      "id": "docking",
+      "no": 17,
+      "cat": "struct",
+      "title": "분자 도킹: 약은 어떻게 효소를 막나",
+      "use": "신약 후보의 가상 선별",
+      "learn": "결합 위치·결합 에너지, 경쟁적 저해",
+      "plan": "SwissDock으로 COX-2와 이부프로펜을 도킹하고 실제 결합 구조와 비교한다.",
+      "sessions": 2,
+      "level": 3,
+      "tools": [
+        "SwissDock",
+        "RCSB PDB"
+      ],
+      "status": "soon",
+      "manual": "data/manuals/docking.json"
+    },
+    {
+      "id": "lactase",
+      "no": 18,
+      "cat": "genome",
+      "title": "우유를 소화하는 유전자",
+      "use": "집단 유전 연구, 인류 진화 연구",
+      "learn": "SNP 빈도로 하디-바인베르크 계산과 자연선택",
+      "plan": "rs4988235의 집단별 빈도를 조회해 하디-바인베르크로 계산하고 낙농 문화와 연결한다.",
+      "sessions": 2,
+      "level": 2,
+      "tools": [
+        "Ensembl",
+        "dbSNP"
+      ],
+      "status": "soon",
+      "manual": "data/manuals/lactase.json"
+    },
+    {
+      "id": "string",
+      "no": 19,
+      "cat": "genome",
+      "title": "단백질 네트워크와 암",
+      "use": "질병과 관련된 유전자 묶음 찾기",
+      "learn": "상호작용 네트워크와 경로 농축 분석",
+      "plan": "STRING에 TP53을 넣어 상호작용 네트워크와 KEGG 경로를 해석한다.",
+      "sessions": 1,
+      "level": 1,
+      "tools": [
+        "STRING"
+      ],
+      "status": "soon",
+      "manual": "data/manuals/string.json"
+    },
+    {
+      "id": "hiv-dock",
+      "no": 20,
+      "cat": "struct",
+      "title": "AI로 만든 HIV 단백질분해효소에 약 붙이기",
+      "use": "구조가 밝혀지지 않은 표적의 신약 설계",
+      "learn": "구조 모델링 → 도킹 → 실제 구조로 검증하는 흐름",
+      "plan": "서열로 HIV 단백질분해효소 3D 모델을 만들고 SwissDock으로 억제제를 도킹한 뒤 실제 결합 구조와 비교한다.",
+      "sessions": 2,
+      "level": 3,
+      "tools": [
+        "SWISS-MODEL",
+        "AlphaFold",
+        "SwissDock"
+      ],
+      "status": "soon",
+      "manual": "data/manuals/hiv-dock.json"
+    }
   ]
 }
