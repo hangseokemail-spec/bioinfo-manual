@@ -331,7 +331,7 @@
     }
     function draw() {
       find();
-      el.querySelector('.cs-info').innerHTML = '염기 ' + seq.length + '개에서 PAM(NGG)을 찾았습니다: <b>+가닥 ' + guides.filter((x) => x.strand === '+').length + '개, −가닥 ' + guides.filter((x) => x.strand === '−').length + '개</b>. 표의 줄을 누르면 위 서열에 표시됩니다(청록 = 가이드, 주황 = PAM, 빨간 선 = 자르는 곳).';
+      el.querySelector('.cs-info').innerHTML = '염기 ' + seq.length + '개에서 PAM(NGG)을 찾았습니다: <b>+가닥 ' + guides.filter((x) => x.strand === '+').length + '개, −가닥 ' + guides.filter((x) => x.strand === '−').length + '개</b> &middot; 표의 줄을 누르면 위 서열에 표시됩니다(청록 = 가이드, 주황 = PAM, 빨간 선 = 자르는 곳).';
       el.querySelector('tbody').innerHTML = guides.map((x, i) => '<tr data-i="' + i + '" class="' + (i === sel ? 'pick' : '') + '"><td class="num">' + (i + 1) + '</td><td>' + x.strand + '</td><td class="num">' + x.g + '</td><td class="num">' + x.pam + '</td><td class="num">' + x.gc + '</td><td>' + (x.warn || '–') + '</td></tr>').join('');
       const g = guides[sel];
       let h = '';

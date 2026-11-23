@@ -216,7 +216,7 @@
       "tools": [
         "CHOPCHOP"
       ],
-      "status": "soon",
+      "status": "ready",
       "manual": "data/manuals/crispr.json"
     },
     {
@@ -233,7 +233,7 @@
         "RCSB PDB",
         "Mol*"
       ],
-      "status": "soon",
+      "status": "ready",
       "manual": "data/manuals/pdb.json"
     },
     {
@@ -250,7 +250,7 @@
         "AlphaFold DB",
         "RCSB PDB"
       ],
-      "status": "soon",
+      "status": "ready",
       "manual": "data/manuals/afdb.json"
     },
     {
@@ -266,7 +266,7 @@
       "tools": [
         "AlphaFold Server"
       ],
-      "status": "soon",
+      "status": "ready",
       "manual": "data/manuals/afserver.json"
     },
     {
@@ -283,7 +283,7 @@
         "ClinVar",
         "AlphaFold DB"
       ],
-      "status": "soon",
+      "status": "ready",
       "manual": "data/manuals/clinvar.json"
     },
     {
@@ -300,7 +300,7 @@
         "SwissDock",
         "RCSB PDB"
       ],
-      "status": "soon",
+      "status": "ready",
       "manual": "data/manuals/docking.json"
     },
     {
@@ -317,7 +317,7 @@
         "Ensembl",
         "dbSNP"
       ],
-      "status": "soon",
+      "status": "ready",
       "manual": "data/manuals/lactase.json"
     },
     {
@@ -333,7 +333,7 @@
       "tools": [
         "STRING"
       ],
-      "status": "soon",
+      "status": "ready",
       "manual": "data/manuals/string.json"
     },
     {
@@ -351,7 +351,7 @@
         "AlphaFold",
         "SwissDock"
       ],
-      "status": "soon",
+      "status": "ready",
       "manual": "data/manuals/hiv-dock.json"
     }
   ]
