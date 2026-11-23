@@ -1,0 +1,101 @@
+# 바이오인포매틱스 실습 매뉴얼
+
+과학고 생명과학 수업용 바이오인포매틱스 실습 매뉴얼 웹앱. 20가지 주제, 일반생물학 수준.
+
+## 쓰는 법
+
+- 정적 사이트입니다. GitHub Pages에 그대로 올리면 됩니다(서버 불필요).
+- 로컬에서 보려면 **웹 서버로** 열어야 합니다(JSON을 fetch하므로 `file://`로는 안 됩니다).
+  ```
+  python3 -m http.server 8000
+  # 브라우저에서 http://localhost:8000
+  ```
+
+## 구조
+
+```
+index.html              앱 껍데기
+assets/app.css          스타일 (라이트·다크 테마)
+assets/app.js           카드·탭·매뉴얼 렌더러, 수업 모드, 영상 플레이어
+assets/sims/common.js   공용 시뮬레이터 12종
+assets/sims/abo.js      ABO 전용 시뮬레이터 4종
+data/topics.json        주제 20개 목록 (카드에 보이는 내용)
+data/manuals/<id>.json  매뉴얼 1개 = 파일 1개
+data/structures/*.txt   3D 구조 파일 (PDB 형식, 확장자만 .txt)
+data/screencasts/*      화면 녹화 mp4 + 챕터 json
+tools/                  매뉴얼 JSON 생성 스크립트와 녹화 스크립트
+```
+
+## 매뉴얼 JSON 형식
+
+```jsonc
+{
+  "id": "abo", "no": 5,
+  "title": "...", "question": "한 줄 탐구 질문",
+  "meta": { "duration": "50분 × 2차시", "level": 2, "account": "필요 없음", "prep": [...] },
+  "use":   [ { "t": "어디에 쓰나", "d": "설명" } ],
+  "learn": [ "무엇을 알 수 있나 (HTML 가능)" ],
+  "concept": { "title": "먼저 알고 가기", "html": "...", "figure": "<svg>...", "sim": {...} },
+  "parts": [ { "title": "1차시 · ...", "short": "1차시", "time": "50분", "steps": [
+    { "id": "...", "title": "...", "time": "10분", "goal": "...",
+      "intro": "...",                      // 선택: 단계 앞 설명
+      "demo": "...",                       // 교사용 보기에서만 표시
+      "link": { "label": "...", "url": "..." },   // 또는 배열
+      "video": { "name": "abo-expasy", "title": "...", "note": "..." },
+      "do":   [ "따라하기 1", "따라하기 2" ],
+      "copy": [ { "label": "...", "note": "...", "text": "복사될 내용" } ],
+      "see":  "이렇게 보이면 성공",
+      "sim":  { "id": "translator", "title": "...", "hint": "...", "opts": {...} },
+      "trouble": [ "막히면 이렇게" ],
+      "record":  [ { "q": "질문", "a": "정답(버튼을 눌러야 보임)" } ] }
+  ] } ],
+  "wrapup":  { "table": {...}, "think": [{q,a}], "next": "..." },
+  "teacher": { "timeline": [...], "pitfalls": [...], "assess": "...", "sources": [...] },
+  "scripts": [ "assets/sims/common.js" ],   // 이 매뉴얼이 쓰는 시뮬레이터 파일
+  "data":    { }                            // 시뮬레이터에 넘길 서열 등
+}
+```
+
+## 시뮬레이터
+
+`window.BIM_SIMS[이름] = function(el, ctx)` 로 등록합니다. `ctx.opts`가 매뉴얼 JSON의 `sim.opts`입니다.
+
+| id | 하는 일 |
+|---|---|
+| `seq-align` | 정렬 결과 읽기 (차이 자리 찾기) |
+| `translator` | 6개 읽기틀 번역 + 점돌연변이 |
+| `blast-reader` | BLAST 결과표 해석 |
+| `gel` | 제한효소 절단 → 가상 전기영동 |
+| `primer-check` | 프라이머 Tm·GC·특이성 검사 |
+| `pam-finder` | PAM 찾기 → 가이드 RNA |
+| `mol3d` | 3D 구조 보기 (3Dmol.js) |
+| `upgma` | 거리 행렬 → 계통수 단계별 |
+| `hw` | 하디-바인베르크 계산 |
+| `sorter` | 분류 퀴즈 |
+| `poses` | 도킹 결과 해석 |
+| `network` | 단백질 상호작용 네트워크 |
+| `abo-*` | ABO 전용 4종 |
+
+## 매뉴얼 추가·수정
+
+```
+cd tools
+python3 build_abo.py       # data/manuals/abo.json 생성
+```
+`tools/mk.py`의 `save()`가 JSON을 쓰고 `set_ready()`가 topics.json의 상태를 바꿉니다.
+새 주제는 `data/topics.json`에 항목을 추가하고 `status`를 `soon` → `ready`로 바꾸면 카드가 활성화됩니다.
+
+## 화면 녹화
+
+```
+cd tools
+python3 record.py abo-expasy
+```
+`tools/scripts_abo.py`에 대본을 쓰면 실제 사이트를 조작하며 녹화하고
+`data/screencasts/<이름>.mp4`와 챕터 `.json`을 만듭니다.
+NCBI는 자동 접속을 차단하므로 녹화 대상에서 제외했습니다.
+
+## 출처
+
+각 매뉴얼의 **교사용 운영 안내 → 데이터와 출처**에 서열 accession, PDB ID, 도구 논문을 적어 두었습니다.
+서열과 구조는 모두 NCBI·RCSB PDB·EMBL-EBI의 공개 데이터에서 받아 수치를 검증했습니다.
