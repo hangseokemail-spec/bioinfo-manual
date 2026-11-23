@@ -103,7 +103,8 @@
         "RCSB PDB"
       ],
       "status": "ready",
-      "manual": "data/manuals/abo.json"
+      "manual": "data/manuals/abo.json",
+      "videos": 3
     },
     {
       "id": "barcode",

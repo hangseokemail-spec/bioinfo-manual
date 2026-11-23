@@ -152,7 +152,8 @@
       '<span class="pill ' + (ready ? 'ready' : 'soon') + '">' + (ready ? '매뉴얼 있음' : '제작 예정') + '</span></div>' +
       '<h3>' + esc(x.title) + '</h3>' +
       '<dl><div><dt>어디에 쓰나</dt><dd>' + esc(x.use) + '</dd></div><div><dt>무엇을 알 수 있나</dt><dd>' + esc(x.learn) + '</dd></div></dl>' +
-      '<div class="chips"><span class="chip">' + x.sessions + '차시</span><span class="chip"><span class="level" aria-hidden="true">' + levelDots(x.level) + '</span> ' + levelName(x.level) + '</span>' +
+      '<div class="chips">' + (x.videos ? '<span class="chip vid">▶ 영상 ' + x.videos + '편</span>' : '') +
+      '<span class="chip">' + x.sessions + '차시</span><span class="chip"><span class="level" aria-hidden="true">' + levelDots(x.level) + '</span> ' + levelName(x.level) + '</span>' +
       (x.tools || []).slice(0, 3).map((tl) => '<span class="chip">' + esc(tl) + '</span>').join('') + '</div>';
     b.addEventListener('click', () => {
       if (ready) { location.hash = x.id; return; }
@@ -217,7 +218,11 @@
       let n = 0;
       m.parts.forEach((p) => {
         html += '<p class="part">' + esc(p.short || p.title) + '</p><ol>';
-        p.steps.forEach((s) => { n++; html += '<li class="' + (done.has(s.id) ? 'done' : '') + '"><button data-go="step-' + s.id + '"><span class="no">' + String(n).padStart(2, '0') + '</span>' + esc(s.title) + '</button></li>'; });
+        p.steps.forEach((s) => {
+          n++;
+          html += '<li class="' + (done.has(s.id) ? 'done' : '') + '"><button data-go="step-' + s.id + '"><span class="no">' + String(n).padStart(2, '0') + '</span><span class="ttl">' + esc(s.title) +
+            (s.video ? ' <span class="vid-dot" title="화면 녹화 영상 있음">▶</span>' : '') + '</span></button></li>';
+        });
         html += '</ol>';
       });
       html += '<ol><li><button data-go="sec-wrap"><span class="no">·</span>정리와 확장</button></li><li><button data-go="sec-teacher"><span class="no">·</span>교사용 운영 안내</button></li></ol>';
@@ -317,11 +322,13 @@
     const no = 'STEP ' + String(n).padStart(2, '0');
     if (big) {
       el.appendChild(h('span', { class: 'step-no' }, no + (s.time ? ' · ' + esc(s.time) : '')));
-      el.appendChild(h('h2', null, esc(s.title)));
+      el.appendChild(h('h2', null, esc(s.title) + (s.video ? ' <span class="vid-badge">▶ 영상 포함</span>' : '')));
       if (s.goal) el.appendChild(h('p', { class: 'goal' }, s.goal));
     } else {
       el.appendChild(h('div', { class: 'step-head' },
-        '<span class="step-no">' + no + '</span><div><h3>' + esc(s.title) + '</h3>' + (s.goal ? '<p class="goal">' + s.goal + '</p>' : '') + '</div>' +
+        '<span class="step-no">' + no + '</span><div><h3>' + esc(s.title) +
+        (s.video ? '<a class="vid-badge" href="#step-' + esc(s.id) + '" title="이 단계에는 화면 녹화 영상이 있습니다">▶ 영상 포함</a>' : '') +
+        '</h3>' + (s.goal ? '<p class="goal">' + s.goal + '</p>' : '') + '</div>' +
         '<span class="step-time">' + esc(s.time || '') + '</span>'));
     }
     if (s.intro) el.appendChild(h('div', { class: 'note' }, s.intro));
@@ -380,7 +387,7 @@
     box.appendChild(body);
     loadJSON('data/screencasts/' + name + '.json').then((meta) => {
       body.replaceChildren();
-      const vid = h('video', { controls: true, preload: 'metadata', playsinline: true, src: meta.file, 'aria-label': '화면 녹화 영상' });
+      const vid = h('video', { controls: true, preload: 'metadata', playsinline: true, src: meta.file, poster: meta.poster || null, 'aria-label': '화면 녹화 영상' });
       body.appendChild(vid);
       if (meta.chapters && meta.chapters.length) {
         const row = h('div', { class: 'cast-ch' }, '<span class="box-label">장면 바로 가기</span>');

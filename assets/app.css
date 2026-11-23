@@ -96,12 +96,12 @@ kbd {
 .masthead h1 { font-size: clamp(30px, 5vw, 50px); font-weight: 700; letter-spacing: -.02em; }
 .masthead .lede { max-width: 62ch; color: var(--muted); font-size: 17px; }
 .ribbon {
-  display: flex; gap: 6px; overflow: hidden; padding: 12px 0 4px; border-top: 1px solid var(--line);
+  display: flex; gap: 6px; overflow: hidden; flex-wrap: nowrap; padding: 12px 0 4px; border-top: 1px solid var(--line);
   mask-image: linear-gradient(90deg, #000 75%, transparent);
   -webkit-mask-image: linear-gradient(90deg, #000 75%, transparent);
 }
-.codon { display: grid; justify-items: center; gap: 2px; padding: 4px 6px 6px; border-radius: 6px; font-family: var(--font-mono); }
-.codon b { font-weight: 600; font-size: 17px; letter-spacing: .04em; }
+.codon { flex: none; display: grid; justify-items: center; gap: 2px; padding: 4px 6px 6px; border-radius: 6px; font-family: var(--font-mono); }
+.codon b { font-weight: 600; font-size: 17px; letter-spacing: .04em; white-space: nowrap; }
 .codon i { font-style: normal; font-size: 12px; color: var(--muted); }
 .codon.on { background: var(--accent-soft); }
 .codon.on i { color: var(--accent); font-weight: 600; }
@@ -143,6 +143,17 @@ kbd {
 .card dt { font: 600 11.5px/1.3 var(--font-mono); color: var(--muted); letter-spacing: .04em; }
 .card dd { margin: 0; color: var(--ink); }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 4px; }
+.chip.vid { background: var(--mut-soft); border-color: var(--mut); color: var(--mut); font-weight: 600; }
+.card.soon .chip.vid { background: var(--mut-soft); }
+.toc li .vid-dot { color: var(--mut); font-size: 11px; }
+.toc li button > span.ttl { flex: 1; }
+.vid-badge {
+  display: inline-flex; align-items: center; gap: 3px; margin-left: 8px; padding: 2px 7px; border-radius: 999px;
+  background: var(--mut-soft); color: var(--mut); font: 600 11.5px/1.6 var(--font-body); vertical-align: 3px;
+  text-decoration: none; white-space: nowrap;
+}
+a.vid-badge:hover { filter: brightness(.94); }
+.cm-slide .vid-badge { font-size: 15px; padding: 3px 11px; vertical-align: 7px; }
 .chip { font-size: 12.5px; padding: 3px 8px; border-radius: 6px; background: var(--surface-2); border: 1px solid var(--line); color: var(--muted); }
 .card.soon .chip { background: var(--surface); }
 .level { letter-spacing: 1px; }

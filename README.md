@@ -22,7 +22,7 @@ assets/sims/abo.js      ABO 전용 시뮬레이터 4종
 data/topics.json        주제 20개 목록 (카드에 보이는 내용)
 data/manuals/<id>.json  매뉴얼 1개 = 파일 1개
 data/structures/*.txt   3D 구조 파일 (PDB 형식, 확장자만 .txt)
-data/screencasts/*      화면 녹화 mp4 + 챕터 json
+data/screencasts/*      화면 녹화 mp4 + 썸네일 jpg + 챕터 json
 tools/                  매뉴얼 JSON 생성 스크립트와 녹화 스크립트
 ```
 
@@ -92,7 +92,9 @@ cd tools
 python3 record.py abo-expasy
 ```
 `tools/scripts_abo.py`에 대본을 쓰면 실제 사이트를 조작하며 녹화하고
-`data/screencasts/<이름>.mp4`와 챕터 `.json`을 만듭니다.
+`data/screencasts/<이름>.mp4`, 썸네일 `.jpg`, 챕터 `.json`을 만듭니다.
+녹화를 추가·삭제한 뒤에는 `python3 tools/sync.py`를 실행해 카드의 영상 편수 표시를 맞춥니다.
+영상이 있는 단계는 주제 카드의 `▶ 영상 N편` 칩, 목차의 `▶` 표시, 단계 제목 옆 `▶ 영상 포함` 배지로 나타납니다.
 NCBI는 자동 접속을 차단하므로 녹화 대상에서 제외했습니다.
 
 ## 출처

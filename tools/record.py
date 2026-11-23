@@ -148,9 +148,13 @@ async def run(name, fn):
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', str(src), '-vf', 'scale=1120:-2',
                     '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '30', '-pix_fmt', 'yuv420p',
                     '-movflags', '+faststart', '-an', str(mp4)], check=True)
+    jpg = OUT / (name + '.jpg')
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-ss', '3', '-i', str(mp4),
+                    '-frames:v', '1', '-vf', 'scale=640:-2', '-q:v', '6', str(jpg)], check=True)
     dur = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', str(mp4)],
                          capture_output=True, text=True).stdout.strip()
-    meta = {"file": 'data/screencasts/' + name + '.mp4', "duration": round(float(dur), 1), "chapters": r.chapters}
+    meta = {"file": 'data/screencasts/' + name + '.mp4', "poster": 'data/screencasts/' + name + '.jpg',
+            "duration": round(float(dur), 1), "chapters": r.chapters}
     (OUT / (name + '.json')).write_text(json.dumps(meta, ensure_ascii=False, indent=1), encoding='utf-8')
     print(name, mp4.stat().st_size // 1024, 'KB', meta['duration'], 's', len(r.chapters), 'chapters')
     return meta
