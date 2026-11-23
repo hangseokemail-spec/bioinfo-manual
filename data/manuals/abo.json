@@ -379,7 +379,7 @@
       "title": "활성 부위 스위치 + 실제 3D 구조",
       "hint": "위: 266·268번을 바꾸면 주머니 크기와 들어가는 당이 달라집니다(모식도). 아래: 실제 A형 효소 구조(1LZI)에서 네 아미노산의 위치를 직접 돌려 보세요.",
       "opts": {
-       "structure": "data/structures/gta_1lzi.pdb"
+       "structure": "data/structures/1LZI_GTA.txt"
       }
      },
      "trouble": [

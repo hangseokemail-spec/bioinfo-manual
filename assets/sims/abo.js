@@ -410,7 +410,7 @@
     // ---- 3D (3Dmol.js, loaded when the viewer scrolls into view) ----
     const view = el.querySelector('.mol-view');
     let viewer = null, spinning = false, labels = [], showLabels = true;
-    const structUrl = ctx.opts.structure || 'data/structures/gta_1lzi.pdb';
+    const structUrl = ctx.opts.structure || 'data/structures/1LZI_GTA.txt';
     function load3Dmol() {
       if (window.$3Dmol) return Promise.resolve();
       if (window.__bim3dmol) return window.__bim3dmol;
