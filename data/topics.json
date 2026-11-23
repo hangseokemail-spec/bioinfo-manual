@@ -35,7 +35,8 @@
         "Clustal Omega"
       ],
       "status": "ready",
-      "manual": "data/manuals/insulin.json"
+      "manual": "data/manuals/insulin.json",
+      "videos": 1
     },
     {
       "id": "blast",
@@ -51,7 +52,8 @@
         "NCBI BLAST"
       ],
       "status": "ready",
-      "manual": "data/manuals/blast.json"
+      "manual": "data/manuals/blast.json",
+      "videos": 1
     },
     {
       "id": "central-dogma",
@@ -68,7 +70,8 @@
         "ExPASy Translate"
       ],
       "status": "ready",
-      "manual": "data/manuals/central-dogma.json"
+      "manual": "data/manuals/central-dogma.json",
+      "videos": 1
     },
     {
       "id": "sickle",
@@ -85,7 +88,8 @@
         "RCSB PDB"
       ],
       "status": "ready",
-      "manual": "data/manuals/sickle.json"
+      "manual": "data/manuals/sickle.json",
+      "videos": 1
     },
     {
       "id": "abo",

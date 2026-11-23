@@ -79,7 +79,65 @@
        "q": "시료 1의 주인과 근거(세 숫자)를 쓰세요.",
        "a": "사람 HBB. Query Cover 100%, E value 0에 가까움, Per. Ident 100%."
       }
-     ]
+     ],
+     "sim": {
+      "id": "page-tour",
+      "title": "먼저 보기: BLAST 입력 화면",
+      "hint": "번호를 눌러 각 칸이 무엇인지 익히세요. 실제 화면에서 찾아야 할 영어 단어가 그대로 적혀 있습니다.",
+      "opts": {
+       "w": 640,
+       "h": 390,
+       "title": "BLAST 입력 화면",
+       "bg": "<style>.mk{font:12px sans-serif;fill:#5a6a64}.mkb{font:600 12.5px sans-serif;fill:#13201b}.mkw{font:600 12px sans-serif;fill:#fff}.mkm{font:11px monospace;fill:#5a6a64}</style><rect x=\"0\" y=\"0\" width=\"640\" height=\"390\" fill=\"#fbfcfc\"/><rect x=\"0\" y=\"0\" width=\"640\" height=\"34\" fill=\"#0b6e69\"/><text class=\"mkw\" x=\"10\" y=\"21.0\">BLAST   Nucleotide BLAST</text><rect x=\"16\" y=\"46\" width=\"608\" height=\"120\" rx=\"4\" fill=\"#fff\" stroke=\"#d3dcd8\"/><text class=\"mkb\" x=\"25\" y=\"63\">Enter Query Sequence</text><rect x=\"26\" y=\"68\" width=\"588\" height=\"86\" rx=\"4\" fill=\"#fff\" stroke=\"#9fb0aa\"/><text class=\"mkm\" x=\"34\" y=\"84\">&gt;sample_1\nATGGTGCATCTGACTCCTGAGGAGAAGTCTGCCGTTACTGCC…</text><rect x=\"16\" y=\"178\" width=\"608\" height=\"74\" rx=\"4\" fill=\"#fff\" stroke=\"#d3dcd8\"/><text class=\"mkb\" x=\"25\" y=\"195\">Choose Search Set</text><rect x=\"26\" y=\"200\" width=\"320\" height=\"26\" rx=\"4\" fill=\"#fff\" stroke=\"#9fb0aa\"/><text class=\"mkm\" x=\"34\" y=\"216\">Database:  Core nucleotide database (core_nt)</text><rect x=\"16\" y=\"264\" width=\"608\" height=\"66\" rx=\"4\" fill=\"#fff\" stroke=\"#d3dcd8\"/><text class=\"mkb\" x=\"25\" y=\"281\">Program Selection</text><rect x=\"26\" y=\"288\" width=\"320\" height=\"24\" fill=\"#f6f8f7\" stroke=\"#e5eae8\"/><text class=\"mkm\" x=\"34\" y=\"304.0\">◉ Highly similar sequences (megablast)</text><rect x=\"16\" y=\"344\" width=\"110\" height=\"32\" rx=\"5\" fill=\"#1c6fd1\"/><text class=\"mkw\" x=\"71.0\" y=\"364.0\" text-anchor=\"middle\">BLAST</text>",
+       "steps": [
+        {
+         "box": [
+          26,
+          68,
+          588,
+          86
+         ],
+         "t": "서열을 넣는 큰 칸",
+         "d": "여기에 서열을 붙여 넣습니다. <b>&gt;</b>로 시작하는 이름표 줄이 있어도 되고 없어도 됩니다. 등록번호(NM_000518 같은)를 넣어도 됩니다."
+        },
+        {
+         "box": [
+          26,
+          200,
+          320,
+          26
+         ],
+         "t": "Database — 어디서 찾을까",
+         "d": "기본값 <b>core_nt</b>는 전체 염기 서열 모음입니다. 세균 동정(#07)에서는 이 자리를 <b>16S rRNA 전용</b>으로 바꿉니다."
+        },
+        {
+         "box": [
+          26,
+          288,
+          320,
+          24
+         ],
+         "t": "Program — 얼마나 비슷한 것을 찾을까",
+         "d": "기본값 <b>megablast</b>는 ‘아주 비슷한 서열’을 빠르게 찾습니다. 먼 친척까지 찾으려면 blastn을 고르지만, 수업에서는 기본값으로 충분합니다."
+        },
+        {
+         "box": [
+          16,
+          344,
+          110,
+          32
+         ],
+         "t": "BLAST 버튼",
+         "d": "맨 아래에 있습니다. 누르면 결과 페이지로 넘어가고 ‘Searching…’이 나옵니다. <b>새로고침하지 마세요</b> — 처음부터 다시 계산합니다."
+        }
+       ]
+      }
+     },
+     "video": {
+      "name": "blast-search",
+      "title": "BLAST 검색, 처음부터 결과까지",
+      "note": "시료 1을 실제로 검색한 화면입니다. 검색에 걸리는 시간은 영상에서 건너뛰었습니다."
+     }
     },
     {
      "id": "groups",
@@ -124,7 +182,80 @@
        "q": "시료 2~5의 주인은?",
        "a": "2: 해파리 GFP(실험용 벡터로도 많이 나옴) · 3: SARS-CoV-2 스파이크 유전자 · 4: 대장균 16S rRNA · 5: 침팬지 미토콘드리아 cytb"
       }
-     ]
+     ],
+     "sim": {
+      "id": "page-tour",
+      "title": "결과표의 각 열이 무슨 뜻인가",
+      "hint": "결과를 받고 나서 어디를 봐야 하는지 익히세요. 숫자는 사람 HBB를 검색한 예시입니다.",
+      "opts": {
+       "w": 660,
+       "h": 330,
+       "title": "BLAST 결과표",
+       "bg": "<style>.mk{font:12px sans-serif;fill:#5a6a64}.mkb{font:600 12.5px sans-serif;fill:#13201b}.mkw{font:600 12px sans-serif;fill:#fff}.mkm{font:11px monospace;fill:#5a6a64}</style><rect x=\"0\" y=\"0\" width=\"660\" height=\"330\" fill=\"#fbfcfc\"/><rect x=\"0\" y=\"0\" width=\"660\" height=\"34\" fill=\"#0b6e69\"/><text class=\"mkw\" x=\"10\" y=\"21.0\">BLAST   Results</text><rect x=\"16\" y=\"44\" width=\"120\" height=\"26\" rx=\"4\" fill=\"#eef2f0\" stroke=\"#d3dcd8\"/><text class=\"mkb\" x=\"76.0\" y=\"61.0\" text-anchor=\"middle\">Descriptions</text><rect x=\"140\" y=\"44\" width=\"100\" height=\"26\" rx=\"4\" fill=\"#eef2f0\" stroke=\"#d3dcd8\"/><text class=\"mkb\" x=\"190.0\" y=\"61.0\" text-anchor=\"middle\">Alignments</text><rect x=\"244\" y=\"44\" width=\"110\" height=\"26\" rx=\"4\" fill=\"#eef2f0\" stroke=\"#d3dcd8\"/><text class=\"mkb\" x=\"299.0\" y=\"61.0\" text-anchor=\"middle\">Taxonomy</text><rect x=\"16\" y=\"80\" width=\"628\" height=\"26\" fill=\"#f6f8f7\" stroke=\"#e5eae8\"/><text class=\"mkm\" x=\"24\" y=\"97.0\">Description | Scientific Name | Max Score | Query Cover | E value | Per. Ident | Accession</text><rect x=\"16\" y=\"108\" width=\"628\" height=\"26\" fill=\"#f6f8f7\" stroke=\"#e5eae8\"/><text class=\"mkm\" x=\"24\" y=\"125.0\">Homo sapiens hemoglobin subunit beta (HBB), mRNA   |  554  |  100%  |  1e-155  |  100.00%  |  NM_000518</text><rect x=\"16\" y=\"136\" width=\"628\" height=\"26\" fill=\"#f6f8f7\" stroke=\"#e5eae8\"/><text class=\"mkm\" x=\"24\" y=\"153.0\">Homo sapiens HBB gene, complete cds                |  554  |  100%  |  1e-155  |  100.00%  |  AH001475</text><rect x=\"16\" y=\"164\" width=\"628\" height=\"26\" fill=\"#f6f8f7\" stroke=\"#e5eae8\"/><text class=\"mkm\" x=\"24\" y=\"181.0\">Pan troglodytes HBB, mRNA                          |  520  |  100%  |  8e-145  |   98.33%  |  XM_508242</text><rect x=\"16\" y=\"200\" width=\"628\" height=\"26\" fill=\"#f6f8f7\" stroke=\"#e5eae8\"/><text class=\"mkm\" x=\"24\" y=\"217.0\">Mus musculus Hbb-b1, mRNA                          |  290  |   88%  |  2e-074  |   84.10%  |  NM_008220</text>",
+       "steps": [
+        {
+         "box": [
+          16,
+          44,
+          120,
+          26
+         ],
+         "t": "Descriptions 탭",
+         "d": "결과 목록이 나오는 기본 화면입니다. <b>Alignments</b> 탭으로 가면 실제로 어떻게 맞춰졌는지 글자 단위로 볼 수 있습니다."
+        },
+        {
+         "box": [
+          16,
+          108,
+          628,
+          26
+         ],
+         "t": "맨 윗줄 = 가장 비슷한 서열",
+         "d": "기본적으로 점수가 높은 순으로 정렬됩니다. 이름과 <b>Scientific Name</b>(학명)을 보고 무슨 생물인지 판단합니다."
+        },
+        {
+         "box": [
+          360,
+          80,
+          110,
+          26
+         ],
+         "t": "Query Cover",
+         "d": "<b>내가 넣은 서열 중 몇 %가 맞춰졌는가.</b> 90% 미만이면 일부만 비슷하다는 뜻이라 ‘같은 것’이라고 말하기 어렵습니다."
+        },
+        {
+         "box": [
+          470,
+          80,
+          80,
+          26
+         ],
+         "t": "E value",
+         "d": "<b>이만큼 비슷한 서열이 우연히 나올 기댓값.</b> 0에 가까울수록 우연이 아닙니다. 다만 ‘우연이 아니다’일 뿐, ‘같은 종이다’는 아닙니다."
+        },
+        {
+         "box": [
+          550,
+          80,
+          94,
+          26
+         ],
+         "t": "Per. Ident",
+         "d": "<b>맞춰진 부분에서 글자가 같은 비율.</b> 같은 종이라고 말하려면 보통 98~99% 이상이어야 합니다. 98%대면 가까운 친척 종일 수 있습니다."
+        },
+        {
+         "box": [
+          16,
+          200,
+          628,
+          26
+         ],
+         "t": "아래쪽 결과도 보세요",
+         "d": "1위만 보고 끝내면 안 됩니다. 2·3위와 일치율 차이가 크면 판정이 분명하고, 비슷하면 그 둘을 구별할 수 없다는 뜻입니다."
+        }
+       ]
+      }
+     }
     },
     {
      "id": "read",
@@ -203,7 +334,40 @@
       "시료 하나를 골라 ‘감정서’를 씁니다: 시료 번호, 판정한 생물, 근거 숫자 3개, 확신 정도(높음/보통/낮음).",
       "확신이 낮은 경우 무엇을 더 하면 좋을지 씁니다(더 긴 서열, 다른 유전자)."
      ],
-     "see": "숫자 근거가 들어간 감정서가 완성됩니다."
+     "see": "숫자 근거가 들어간 감정서가 완성됩니다.",
+     "sim": {
+      "id": "sorter",
+      "title": "감정서 쓰기 전 점검",
+      "hint": "각 판정이 근거로 충분한지 골라 보세요.",
+      "opts": {
+       "cats": [
+        "충분함",
+        "부족함"
+       ],
+       "items": [
+        {
+         "text": "일치율 100%, Query Cover 100%, E value 0 → 같은 종이라고 판정",
+         "answer": "충분함",
+         "why": "세 숫자가 모두 좋으면 같은 서열로 볼 수 있습니다."
+        },
+        {
+         "text": "E value가 1e-120으로 아주 작으니 같은 종이라고 판정",
+         "answer": "부족함",
+         "why": "E value는 ‘우연이 아니다’만 말합니다. 일치율을 함께 봐야 합니다."
+        },
+        {
+         "text": "일치율 99%지만 Query Cover가 35% → 같은 종이라고 판정",
+         "answer": "부족함",
+         "why": "서열의 3분의 1만 맞춰졌습니다. 일부 구간만 닮았을 수 있습니다."
+        },
+        {
+         "text": "1위와 2위의 일치율이 100%와 99.8%로 거의 같을 때, 1위 종으로 단정",
+         "answer": "부족함",
+         "why": "두 종을 구별할 수 없다는 뜻입니다. 속 수준으로 쓰거나 다른 유전자를 더 봐야 합니다."
+        }
+       ]
+      }
+     }
     }
    ]
   }
@@ -280,6 +444,7 @@
   ]
  },
  "scripts": [
-  "assets/sims/common.js"
+  "assets/sims/common.js",
+  "assets/sims/tour.js"
  ]
 }

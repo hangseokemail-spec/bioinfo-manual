@@ -205,14 +205,16 @@
       '<div class="meta">' + metaBits.map(([k, v]) => '<span><b>' + k + '</b>' + esc(v) + '</span>').join('') + '</div>'));
 
     const layout = h('div', { class: 'layout' });
-    const toc = h('nav', { class: 'toc', 'aria-label': '단계 목차' });
+    const toc = h('details', { class: 'toc', 'aria-label': '단계 목차', open: !store.get('toc-closed', false) });
+    toc.addEventListener('toggle', () => store.set('toc-closed', !toc.open));
     const body = h('div');
     layout.append(toc, body);
     main.appendChild(layout);
 
     // TOC
     function renderToc() {
-      let html = '<h2>진행 상황</h2><div class="progress"><i style="width:' + Math.round((done.size / allSteps.length) * 100) + '%"></i></div>' +
+      let html = '<summary><b>목차</b><span class="toc-sum">' + done.size + ' / ' + allSteps.length + '</span></summary>' +
+        '<div class="toc-body"><h2>진행 상황</h2><div class="progress"><i style="width:' + Math.round((done.size / allSteps.length) * 100) + '%"></i></div>' +
         '<p class="progress-label">' + done.size + ' / ' + allSteps.length + ' 단계 완료</p>';
       html += '<ol>' + (state.primer ? '<li><button data-go="sec-primer"><span class="no">?</span>처음이신가요?</button></li>' : '') +
         '<li><button data-go="sec-use"><span class="no">·</span>어디에 쓰나</button></li><li><button data-go="sec-learn"><span class="no">·</span>무엇을 알 수 있나</button></li><li><button data-go="sec-concept"><span class="no">·</span>먼저 알고 가기</button></li></ol>';
@@ -226,7 +228,7 @@
         });
         html += '</ol>';
       });
-      html += '<ol><li><button data-go="sec-wrap"><span class="no">·</span>정리와 확장</button></li><li><button data-go="sec-teacher"><span class="no">·</span>교사용 운영 안내</button></li></ol>';
+      html += '<ol><li><button data-go="sec-wrap"><span class="no">·</span>정리와 확장</button></li><li><button data-go="sec-teacher"><span class="no">·</span>교사용 운영 안내</button></li></ol></div>';
       toc.innerHTML = html;
     }
     toc.addEventListener('click', (e) => {
@@ -389,7 +391,7 @@
   function primerBlock() {
     const d = state.primer;
     if (!d) return null;
-    const openByDefault = !store.get('primer-seen', false);
+    const openByDefault = false;
     const box = h('details', { class: 'primer', id: 'sec-primer', open: openByDefault });
     box.innerHTML =
       '<summary><span class="p-icon" aria-hidden="true">?</span><span><b>' + esc(d.title) + '</b>' +

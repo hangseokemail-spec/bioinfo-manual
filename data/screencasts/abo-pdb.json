@@ -1,26 +1,26 @@
 {
  "file": "data/screencasts/abo-pdb.mp4",
  "poster": "data/screencasts/abo-pdb.jpg",
- "duration": 24.4,
+ "duration": 14.8,
  "chapters": [
   {
    "t": 1.6,
    "label": "시작"
   },
   {
-   "t": 4.4,
+   "t": 3.7,
    "label": "① 구조 확인"
   },
   {
-   "t": 6.8,
+   "t": 5.7,
    "label": "② 3D View"
   },
   {
-   "t": 12.8,
+   "t": 8.7,
    "label": "③ 돌려 보기"
   },
   {
-   "t": 18.8,
+   "t": 11.7,
    "label": "④ 266·268번"
   }
  ]

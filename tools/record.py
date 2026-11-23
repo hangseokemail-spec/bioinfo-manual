@@ -278,7 +278,7 @@ def _frozen_spans(path, min_len=1.8):
     return spans
 
 
-def _cap_freezes(src, dst, chapters, cap=2.4):
+def _cap_freezes(src, dst, chapters, cap=2.0):
     """멈춘 구간을 cap 초까지만 남기고 잘라낸다. 자막 읽을 시간은 지켜진다."""
     total = _duration(src)
     cuts = [(a + cap, b) for a, b in _frozen_spans(src) if b - a > cap + 0.5]
@@ -289,7 +289,7 @@ def _cap_freezes(src, dst, chapters, cap=2.4):
     return keep, [{"t": round(_shift(c["t"], keep), 1), "label": c["label"]} for c in chapters], total
 
 
-def _cap_gaps(src, dst, chapters, max_gap=6.0, tail=5.0):
+def _cap_gaps(src, dst, chapters, max_gap=3.0, tail=5.0):
     """장면 사이가 max_gap 보다 길면 가운데를 잘라낸다.
 
     페이지에 작은 애니메이션이 있으면 '멈춤'으로 잡히지 않아 지루한 구간이 남는다.
@@ -324,6 +324,10 @@ def script(name):
 if __name__ == '__main__':
     import importlib
     R = importlib.import_module('record')   # 대본은 이 모듈에 등록된다
-    importlib.import_module('scripts_abo')
+    for mod in ('scripts_abo', 'scripts_seq'):
+        try:
+            importlib.import_module(mod)
+        except ModuleNotFoundError:
+            pass
     for n in sys.argv[1:] or list(R.SCRIPTS):
         asyncio.run(run(n, R.SCRIPTS[n]))
