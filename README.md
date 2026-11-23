@@ -11,6 +11,12 @@
   # 브라우저에서 http://localhost:8000
   ```
 
+## 석스 가판대 단추
+
+`index.html` 맨 끝의 `home.js` 한 줄(`data-hide-over="#classmode"`, 수업 모드가 열려 있는 동안은 숨김)은
+석스 가판대(https://hangseokemail-spec.github.io/)로 돌아가는 떠 있는 단추입니다. 화면을 다시 만들어도 **이 한 줄은 지우지 마세요.**
+단추 모양은 가판대 저장소의 `home.js`에서 고칩니다.
+
 ## 구조
 
 ```
