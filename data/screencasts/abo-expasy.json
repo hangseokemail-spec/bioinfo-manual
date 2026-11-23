@@ -1,34 +1,34 @@
 {
  "file": "data/screencasts/abo-expasy.mp4",
  "poster": "data/screencasts/abo-expasy.jpg",
- "duration": 32.2,
+ "duration": 20.0,
  "chapters": [
   {
-   "t": 1.6,
+   "t": 1.7,
    "label": "시작"
   },
   {
-   "t": 4.2,
+   "t": 3.7,
    "label": "① A1 붙여 넣기"
   },
   {
-   "t": 10.1,
+   "t": 6.7,
    "label": "② Compact 확인"
   },
   {
-   "t": 15.3,
+   "t": 9.7,
    "label": "③ 번역"
   },
   {
-   "t": 21.2,
+   "t": 12.7,
    "label": "④ A1 결과"
   },
   {
-   "t": 23.6,
+   "t": 14.8,
    "label": "⑤ O 번역"
   },
   {
-   "t": 29.6,
+   "t": 17.8,
    "label": "⑥ O 결과"
   }
  ]

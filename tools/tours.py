@@ -122,10 +122,10 @@ BLAST_RESULT = {
         (140, 44, 100, 26, 'Alignments', 'tab'),
         (244, 44, 110, 26, 'Taxonomy', 'tab'),
         (16, 80, 628, 26, 'Description | Scientific Name | Max Score | Query Cover | E value | Per. Ident | Accession', 'row'),
-        (16, 108, 628, 26, 'Homo sapiens hemoglobin subunit beta (HBB), mRNA   |  554  |  100%  |  1e-155  |  100.00%  |  NM_000518', 'row'),
-        (16, 136, 628, 26, 'Homo sapiens HBB gene, complete cds                |  554  |  100%  |  1e-155  |  100.00%  |  AH001475', 'row'),
-        (16, 164, 628, 26, 'Pan troglodytes HBB, mRNA                          |  520  |  100%  |  8e-145  |   98.33%  |  XM_508242', 'row'),
-        (16, 200, 628, 26, 'Mus musculus Hbb-b1, mRNA                          |  290  |   88%  |  2e-074  |   84.10%  |  NM_008220', 'row'),
+        (16, 108, 628, 26, 'Homo sapiens hemoglobin subunit beta (HBB), mRNA   |  555  |  100%  |  2e-153  |  100.00%  |  NM_000518.5', 'row'),
+        (16, 136, 628, 26, 'Homo sapiens HBB gene, complete cds                |  555  |  100%  |  2e-153  |  100.00%  |  LT548096.1', 'row'),
+        (16, 164, 628, 26, 'Gorilla gorilla hemoglobin subunit beta, mRNA      |  549  |  100%  |  1e-151  |   99.67%  |  XM_019036164', 'row'),
+        (16, 200, 628, 26, 'Pan troglodytes hemoglobin subunit beta, mRNA      |  549  |  100%  |  1e-151  |   99.67%  |  XM_508242.6', 'row'),
     ]),
     "steps": [
         {"box": [16, 44, 120, 26], "t": "Descriptions 탭", "d": "결과 목록이 나오는 기본 화면입니다. <b>Alignments</b> 탭으로 가면 실제로 어떻게 맞춰졌는지 글자 단위로 볼 수 있습니다."},
@@ -133,7 +133,7 @@ BLAST_RESULT = {
         {"box": [360, 80, 110, 26], "t": "Query Cover", "d": "<b>내가 넣은 서열 중 몇 %가 맞춰졌는가.</b> 90% 미만이면 일부만 비슷하다는 뜻이라 ‘같은 것’이라고 말하기 어렵습니다."},
         {"box": [470, 80, 80, 26], "t": "E value", "d": "<b>이만큼 비슷한 서열이 우연히 나올 기댓값.</b> 0에 가까울수록 우연이 아닙니다. 다만 ‘우연이 아니다’일 뿐, ‘같은 종이다’는 아닙니다."},
         {"box": [550, 80, 94, 26], "t": "Per. Ident", "d": "<b>맞춰진 부분에서 글자가 같은 비율.</b> 같은 종이라고 말하려면 보통 98~99% 이상이어야 합니다. 98%대면 가까운 친척 종일 수 있습니다."},
-        {"box": [16, 200, 628, 26], "t": "아래쪽 결과도 보세요", "d": "1위만 보고 끝내면 안 됩니다. 2·3위와 일치율 차이가 크면 판정이 분명하고, 비슷하면 그 둘을 구별할 수 없다는 뜻입니다."},
+        {"box": [16, 200, 628, 26], "t": "아래쪽 결과도 보세요", "d": "1위만 보고 끝내면 안 됩니다. 여기 숫자는 사람 HBB를 실제로 검색한 결과인데, 고릴라·침팬지도 <b>99.67%</b>로 바싹 따라옵니다. 그만큼 가까운 친척이라는 뜻이고, 동시에 <b>100%와 99.67%의 차이가 종을 가른다</b>는 뜻이기도 합니다."},
     ],
 }
 

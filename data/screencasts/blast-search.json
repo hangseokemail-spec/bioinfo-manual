@@ -1,0 +1,27 @@
+{
+ "file": "data/screencasts/blast-search.mp4",
+ "poster": "data/screencasts/blast-search.jpg",
+ "duration": 15.8,
+ "chapters": [
+  {
+   "t": 1.6,
+   "label": "시작"
+  },
+  {
+   "t": 3.7,
+   "label": "① 서열 넣기"
+  },
+  {
+   "t": 6.7,
+   "label": "② 설정 확인"
+  },
+  {
+   "t": 9.7,
+   "label": "③ 검색 실행"
+  },
+  {
+   "t": 12.7,
+   "label": "④ 결과 읽기"
+  }
+ ]
+}

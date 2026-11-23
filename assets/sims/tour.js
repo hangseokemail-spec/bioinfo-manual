@@ -108,7 +108,7 @@
     const inp = el.querySelector('.ct-in'), out = el.querySelector('.ct-out');
     let cur = (o.start || 'ATG').toUpperCase();
     function grid() {
-      let h = '<table><tr><th>1번째</th>' + B.split('').map((c) => '<th colspan="4">2번째 ' + c + '</th>').join('') + '<th>3번째</th></tr>';
+      let h = '<table><tr><th>1번째</th>' + B.split('').map((c) => '<th>2번째 ' + c + '</th>').join('') + '<th>3번째</th></tr>';
       for (const a of B) {
         for (const c of B) {
           h += '<tr>' + (c === 'T' ? '<th rowspan="4">' + a + '</th>' : '');

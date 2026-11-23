@@ -1,0 +1,27 @@
+{
+ "file": "data/screencasts/insulin-clustal.mp4",
+ "poster": "data/screencasts/insulin-clustal.jpg",
+ "duration": 16.3,
+ "chapters": [
+  {
+   "t": 1.8,
+   "label": "시작"
+  },
+  {
+   "t": 4.2,
+   "label": "① PROTEIN 고르기"
+  },
+  {
+   "t": 7.2,
+   "label": "② 붙여 넣기"
+  },
+  {
+   "t": 10.2,
+   "label": "③ Submit"
+  },
+  {
+   "t": 13.2,
+   "label": "④ 결과 읽기"
+  }
+ ]
+}

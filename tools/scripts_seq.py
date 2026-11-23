@@ -20,7 +20,7 @@ async def insulin_clustal(page, r):
     fa = _copy('insulin', '세 동물 한꺼번에')
     await r.dead(page.goto('https://www.ebi.ac.uk/jdispatcher/msa/clustalo', wait_until='domcontentloaded'))
     await r.dead(2500)
-    for t in ('Accept all cookies', 'Accept'):
+    for t in ('I agree, dismiss this banner', 'Accept all cookies', 'Accept'):
         try:
             await page.get_by_role('button', name=t).click(timeout=2000)
             break

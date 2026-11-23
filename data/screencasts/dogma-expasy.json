@@ -1,0 +1,31 @@
+{
+ "file": "data/screencasts/dogma-expasy.mp4",
+ "poster": "data/screencasts/dogma-expasy.jpg",
+ "duration": 16.8,
+ "chapters": [
+  {
+   "t": 1.6,
+   "label": "시작"
+  },
+  {
+   "t": 3.6,
+   "label": "① 서열 넣기"
+  },
+  {
+   "t": 6.6,
+   "label": "② Compact"
+  },
+  {
+   "t": 9.6,
+   "label": "③ 번역"
+  },
+  {
+   "t": 12.6,
+   "label": "④ 결과 읽기"
+  },
+  {
+   "t": 14.6,
+   "label": "⑤ ORF 확인"
+  }
+ ]
+}

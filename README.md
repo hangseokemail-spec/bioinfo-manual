@@ -18,6 +18,9 @@ index.html              앱 껍데기
 assets/app.css          스타일 (라이트·다크 테마)
 assets/app.js           카드·탭·매뉴얼 렌더러, 수업 모드, 영상 플레이어
 assets/sims/common.js   공용 시뮬레이터 12종
+assets/sims/tour.js     화면 안내·유전 암호표·아미노산 성질 시뮬레이터
+tools/tours.py          NCBI 등 사이트 화면의 배치도 (page-tour 입력)
+tools/wire.py           #01~#05 모든 단계에 영상/시뮬레이터를 붙이는 스크립트
 assets/sims/abo.js      ABO 전용 시뮬레이터 4종
 data/topics.json        주제 20개 목록 (카드에 보이는 내용)
 data/primer.json        모든 매뉴얼 맨 위에 붙는 '처음이신가요?' 안내와 용어 사전
@@ -75,6 +78,9 @@ tools/                  매뉴얼 JSON 생성 스크립트와 녹화 스크립�
 | `sorter` | 분류 퀴즈 |
 | `poses` | 도킹 결과 해석 |
 | `network` | 단백질 상호작용 네트워크 |
+| `page-tour` | 사이트 화면 배치도. 번호를 눌러 어디를 봐야 하는지 익힘 |
+| `codon-table` | 유전 암호표 (코돈 ↔ 아미노산) |
+| `aa-props` | 아미노산 두 개의 곁사슬·전하·친수성 비교 |
 | `abo-*` | ABO 전용 4종 |
 
 ## 매뉴얼 추가·수정
@@ -92,10 +98,10 @@ python3 build_abo.py       # data/manuals/abo.json 생성
 cd tools
 python3 record.py abo-expasy
 ```
-완성 영상은 **90초 이내**가 되도록 세 단계로 다듬습니다.
+완성 영상은 **1분 이내**가 되도록 세 단계로 다듬습니다(실제로는 12~21초).
 1. 대본에서 `r.dead(...)`로 감싼 대기 구간을 통째로 잘라냅니다(서버 계산 대기 등).
-2. `freezedetect`로 화면이 실제로 멈춘 구간을 찾아 2.4초까지만 남깁니다.
-3. 장면(챕터) 사이가 6초를 넘으면 가운데를 잘라냅니다(작은 애니메이션 때문에 2단계를 피해 간 구간).
+2. `freezedetect`로 화면이 실제로 멈춘 구간을 찾아 2.0초까지만 남깁니다.
+3. 장면(챕터) 사이가 3초를 넘으면 가운데를 잘라냅니다(작은 애니메이션 때문에 2단계를 피해 간 구간).
 챕터 시각은 세 단계 모두에서 자동으로 당겨집니다.
 
 `tools/scripts_abo.py`에 대본을 쓰면 실제 사이트를 조작하며 녹화하고

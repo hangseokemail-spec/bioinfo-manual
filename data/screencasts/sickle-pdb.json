@@ -1,0 +1,23 @@
+{
+ "file": "data/screencasts/sickle-pdb.mp4",
+ "poster": "data/screencasts/sickle-pdb.jpg",
+ "duration": 12.8,
+ "chapters": [
+  {
+   "t": 1.6,
+   "label": "시작"
+  },
+  {
+   "t": 4.4,
+   "label": "① 구조 정보"
+  },
+  {
+   "t": 7.4,
+   "label": "② 돌려 보기"
+  },
+  {
+   "t": 10.4,
+   "label": "③ 4차 구조"
+  }
+ ]
+}
