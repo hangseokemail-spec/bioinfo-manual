@@ -20,6 +20,7 @@ assets/app.js           카드·탭·매뉴얼 렌더러, 수업 모드, 영상 
 assets/sims/common.js   공용 시뮬레이터 12종
 assets/sims/abo.js      ABO 전용 시뮬레이터 4종
 data/topics.json        주제 20개 목록 (카드에 보이는 내용)
+data/primer.json        모든 매뉴얼 맨 위에 붙는 '처음이신가요?' 안내와 용어 사전
 data/manuals/<id>.json  매뉴얼 1개 = 파일 1개
 data/structures/*.txt   3D 구조 파일 (PDB 형식, 확장자만 .txt)
 data/screencasts/*      화면 녹화 mp4 + 썸네일 jpg + 챕터 json
@@ -91,6 +92,12 @@ python3 build_abo.py       # data/manuals/abo.json 생성
 cd tools
 python3 record.py abo-expasy
 ```
+완성 영상은 **90초 이내**가 되도록 세 단계로 다듬습니다.
+1. 대본에서 `r.dead(...)`로 감싼 대기 구간을 통째로 잘라냅니다(서버 계산 대기 등).
+2. `freezedetect`로 화면이 실제로 멈춘 구간을 찾아 2.4초까지만 남깁니다.
+3. 장면(챕터) 사이가 6초를 넘으면 가운데를 잘라냅니다(작은 애니메이션 때문에 2단계를 피해 간 구간).
+챕터 시각은 세 단계 모두에서 자동으로 당겨집니다.
+
 `tools/scripts_abo.py`에 대본을 쓰면 실제 사이트를 조작하며 녹화하고
 `data/screencasts/<이름>.mp4`, 썸네일 `.jpg`, 챕터 `.json`을 만듭니다.
 녹화를 추가·삭제한 뒤에는 `python3 tools/sync.py`를 실행해 카드의 영상 편수 표시를 맞춥니다.

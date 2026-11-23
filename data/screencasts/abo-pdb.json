@@ -1,27 +1,27 @@
 {
  "file": "data/screencasts/abo-pdb.mp4",
- "duration": 141.3,
+ "poster": "data/screencasts/abo-pdb.jpg",
+ "duration": 24.4,
  "chapters": [
   {
-   "t": 4.5,
-   "label": "STEP 08 시작"
+   "t": 1.6,
+   "label": "시작"
   },
   {
-   "t": 7.3,
-   "label": "STEP 1 · 구조 확인"
+   "t": 4.4,
+   "label": "① 구조 확인"
   },
   {
-   "t": 14.1,
-   "label": "STEP 2 · 3D View 열기"
+   "t": 6.8,
+   "label": "② 3D View"
   },
   {
-   "t": 87.8,
-   "label": "STEP 3 · 구조 둘러보기"
+   "t": 12.8,
+   "label": "③ 돌려 보기"
   },
   {
-   "t": 135.1,
-   "label": "STEP 4 · 266·268번 찾기"
+   "t": 18.8,
+   "label": "④ 266·268번"
   }
- ],
- "poster": "data/screencasts/abo-pdb.jpg"
+ ]
 }

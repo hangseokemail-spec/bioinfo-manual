@@ -1,39 +1,35 @@
 {
  "file": "data/screencasts/abo-expasy.mp4",
- "duration": 65.4,
+ "poster": "data/screencasts/abo-expasy.jpg",
+ "duration": 32.2,
  "chapters": [
   {
-   "t": 4.9,
-   "label": "STEP 06 시작"
+   "t": 1.6,
+   "label": "시작"
   },
   {
-   "t": 7.7,
-   "label": "1 · A1 붙여 넣기"
+   "t": 4.2,
+   "label": "① A1 붙여 넣기"
   },
   {
-   "t": 14.6,
-   "label": "2 · Compact 확인"
+   "t": 10.1,
+   "label": "② Compact 확인"
   },
   {
-   "t": 21.0,
-   "label": "3 · 유전 암호 확인"
+   "t": 15.3,
+   "label": "③ 번역"
   },
   {
-   "t": 25.5,
-   "label": "4 · 번역 실행"
+   "t": 21.2,
+   "label": "④ A1 결과"
   },
   {
-   "t": 34.7,
-   "label": "5 · A1 결과"
+   "t": 23.6,
+   "label": "⑤ O 번역"
   },
   {
-   "t": 41.5,
-   "label": "6 · O 번역하기"
-  },
-  {
-   "t": 54.9,
-   "label": "7 · O 결과 비교"
+   "t": 29.6,
+   "label": "⑥ O 결과"
   }
- ],
- "poster": "data/screencasts/abo-expasy.jpg"
+ ]
 }

@@ -44,6 +44,45 @@
 .abo-result .flow div{display:grid;grid-template-columns:7.5em 1fr;gap:8px;padding:6px 10px;border-radius:8px;background:var(--surface-2)}
 .abo-result .flow b{font:600 12px/1.7 var(--font-mono);color:var(--muted)}
 .abo-legend{display:flex;flex-wrap:wrap;gap:10px;font-size:13px;color:var(--muted)}
+.gx-help{margin-bottom:4px}
+.gx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:18px;align-items:start}
+.gx-left{display:grid;gap:14px;align-content:start}
+.gx-picks{display:grid;gap:8px}
+.gx-head{font:600 12px/1.4 var(--font-mono);letter-spacing:.04em;color:var(--accent);margin:6px 0 0}
+.gx-row,.gx-presets{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.gx-lbl{display:grid;min-width:7.5em}
+.gx-lbl b{font-size:14.5px;font-weight:600}
+.gx-lbl i{font-style:normal;font-size:12px;color:var(--muted)}
+.gx-presets{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.gx-out{display:grid;gap:10px}
+.gx-out svg{width:100%;max-width:320px;height:auto;justify-self:center}
+.gx-type{font:700 27px/1 var(--font-body);fill:#5a1f1f}
+.gx-type.rare{font-size:21px;fill:#7a1030}
+.gx-sub{font:500 11px/1 var(--font-body);fill:#8a5a5a}
+.gx-geno{text-align:center;font-size:15px}
+.gx-flow{display:grid;gap:5px}
+.gx-flow div{display:grid;grid-template-columns:7.2em 1fr;gap:8px;padding:7px 10px;border-radius:8px;background:var(--surface-2);font-size:14.5px}
+.gx-flow b{font:600 11.5px/1.7 var(--font-mono);color:var(--muted)}
+.gx-warn{background:var(--mut-soft);border-radius:10px;padding:11px 13px;font-size:14.5px}
+.gx-chain{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--surface-2);display:grid;gap:6px}
+.gx-chain-t{font:600 12px/1.4 var(--font-mono);letter-spacing:.04em;color:var(--muted);margin-bottom:2px}
+.gx-unit{display:grid;grid-template-columns:40px 1fr;gap:10px;align-items:center;padding:8px 10px;border-radius:9px;background:var(--surface);position:relative}
+.gx-unit::after{content:"";position:absolute;left:30px;bottom:-6px;width:2px;height:6px;background:var(--line)}
+.gx-unit:last-of-type::after{display:none}
+.gx-unit.off{opacity:.6;background:transparent;border:1px dashed var(--line)}
+.gx-unit.base{background:var(--accent-soft)}
+.gx-ico{display:grid;place-items:center}
+.gx-gl{width:26px;height:26px;display:inline-block;vertical-align:-6px}
+.gx-unit .gx-ico svg+svg{margin-left:-8px}
+.gx-txt{display:grid;gap:1px}
+.gx-txt b{font-size:14.5px;font-weight:600}
+.gx-txt i{font-style:normal;font-size:13px;color:var(--muted);line-height:1.5}
+.gx-memb{margin-top:2px;padding:7px 10px;border-radius:9px;background:#e9a3a3;color:#5a1f1f;font:600 13px/1.3 var(--font-body);text-align:center}
+.gx-legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px;color:var(--muted);align-items:center}
+.gx-legend b{color:var(--ink)}
+.gx-legend .gx-src{flex-basis:100%}
+@media (max-width:760px){.gx{grid-template-columns:1fr}}
+
 .abo-legend span{display:inline-flex;align-items:center;gap:5px}
 .aln-wrap{display:grid;gap:10px}
 .aln-block{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface-2);padding:8px 10px}
@@ -134,56 +173,142 @@
   // 1. 혈액형 판정 시뮬레이터
   // =====================================================================
   SIMS['abo-genotype'] = function (el) {
-    let a1 = 'A', a2 = 'O';
-    el.innerHTML = '<div class="abo-geno"><div class="picks"></div><div class="abo-out"></div></div>' +
-      '<div class="abo-legend"><span><svg width="14" height="14">' + SNFG.galnac(7, 7, 6) + '</svg>GalNAc (A 항원 끝 당)</span>' +
-      '<span><svg width="14" height="14">' + SNFG.gal(7, 7, 6) + '</svg>Gal (B 항원 끝 당 · H 항원 바탕)</span>' +
-      '<span><svg width="14" height="14">' + SNFG.fuc(7, 8, 6) + '</svg>Fuc (H 항원 표시)</span></div>';
-    const picks = el.querySelector('.picks');
-    const out = el.querySelector('.abo-out');
-    [['엄마에게서 받은 것', 1], ['아빠에게서 받은 것', 2]].forEach(([lbl, slot]) => {
-      const row = document.createElement('div');
-      row.className = 'abo-row';
-      row.innerHTML = '<span class="abo-lbl">' + lbl + '</span>';
-      row.appendChild(seg(['A', 'B', 'O'], slot === 1 ? a1 : a2, (v) => { if (slot === 1) a1 = v; else a2 = v; draw(); }));
-      picks.appendChild(row);
+    const st = { mAbo: 'A', pAbo: 'O', mH: 'H', pH: 'H' };
+    el.innerHTML =
+      '<p class="note gx-help">엄마와 아빠에게서 각각 <b>대립유전자 2종류</b>를 하나씩 물려받습니다. ' +
+      '위 줄은 혈액형을 정하는 <b>ABO 유전자</b>(9번 염색체), 아래 줄은 받침대 위에 표시를 붙이는 <b>H 유전자 FUT1</b>(19번 염색체)입니다.</p>' +
+      '<div class="gx"><div class="gx-left"><div class="gx-picks"></div><div class="gx-chain-slot"></div></div><div class="gx-out"></div></div>' +
+      '<div class="gx-legend"></div>';
+    const picks = el.querySelector('.gx-picks');
+
+    function row(label, sub, vals, labels, key) {
+      const r = document.createElement('div');
+      r.className = 'gx-row';
+      r.innerHTML = '<span class="gx-lbl"><b>' + label + '</b><i>' + sub + '</i></span>';
+      r.appendChild(seg(vals, st[key], (v) => { st[key] = v; draw(); }, labels));
+      picks.appendChild(r);
+    }
+    picks.innerHTML = '<p class="gx-head">ABO 유전자 (9번 염색체)</p>';
+    row('엄마에게서', 'ABO 대립유전자', ['A', 'B', 'O'], ['A', 'B', 'O'], 'mAbo');
+    row('아빠에게서', 'ABO 대립유전자', ['A', 'B', 'O'], ['A', 'B', 'O'], 'pAbo');
+    picks.insertAdjacentHTML('beforeend', '<p class="gx-head">H 유전자 FUT1 (19번 염색체)</p>');
+    row('엄마에게서', 'H 대립유전자', ['H', 'h'], ['H (정상)', 'h (고장)'], 'mH');
+    row('아빠에게서', 'H 대립유전자', ['H', 'h'], ['H (정상)', 'h (고장)'], 'pH');
+    const preset = document.createElement('div');
+    preset.className = 'gx-presets';
+    preset.innerHTML = '<span class="gx-lbl"><b>바로 보기</b></span>';
+    [['흔한 A형', { mAbo: 'A', pAbo: 'O', mH: 'H', pH: 'H' }],
+     ['AB형', { mAbo: 'A', pAbo: 'B', mH: 'H', pH: 'H' }],
+     ['보통 O형', { mAbo: 'O', pAbo: 'O', mH: 'H', pH: 'H' }],
+     ['봄베이 O형', { mAbo: 'A', pAbo: 'B', mH: 'h', pH: 'h' }]].forEach(([t, v]) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'btn small'; b.textContent = t;
+      b.addEventListener('click', () => { Object.assign(st, v); rebuild(); });
+      preset.appendChild(b);
     });
-    function cellSVG(hasA, hasB) {
-      const n = 9, cx = 150, cy = 150, R = 78;
-      let s = '<svg viewBox="0 0 300 190" role="img" aria-label="적혈구 표면 항원 그림">';
-      s += `<ellipse cx="${cx}" cy="${cy + 40}" rx="${R + 40}" ry="${R}" fill="#e9a3a3" stroke="#b34d4d" stroke-width="2"/>`;
-      s += `<text x="${cx}" y="${cy + 72}" text-anchor="middle" font-size="13" fill="#5a1f1f" font-family="sans-serif">적혈구</text>`;
+    picks.appendChild(preset);
+
+    function rebuild() {
+      picks.querySelectorAll('.abo-seg').forEach((sg, i) => {
+        const key = ['mAbo', 'pAbo', 'mH', 'pH'][i];
+        const vals = i < 2 ? ['A', 'B', 'O'] : ['H', 'h'];
+        sg.querySelectorAll('button').forEach((b, j) => b.setAttribute('aria-pressed', vals[j] === st[key] ? 'true' : 'false'));
+      });
+      draw();
+    }
+
+    // --- 당 사슬을 위에서 아래로 쌓아 보여 준다 (HTML + 작은 SVG 기호) ---
+    const G = {
+      gal: '<svg viewBox="0 0 28 28" class="gx-gl"><circle cx="14" cy="14" r="11" fill="#FFD400" stroke="#333" stroke-width="1.5"/></svg>',
+      galnac: '<svg viewBox="0 0 28 28" class="gx-gl"><rect x="3" y="3" width="22" height="22" fill="#FFD400" stroke="#333" stroke-width="1.5"/></svg>',
+      fuc: '<svg viewBox="0 0 28 28" class="gx-gl"><polygon points="14,3 25,23 3,23" fill="#ED1C24" stroke="#333" stroke-width="1.5"/></svg>',
+      none: '<svg viewBox="0 0 28 28" class="gx-gl"><circle cx="14" cy="14" r="10" fill="none" stroke="var(--line)" stroke-width="2" stroke-dasharray="3 3"/></svg>'
+    };
+
+    function chainHTML(hasA, hasB, hasH) {
+      const rows = [];
+      // 1. 맨 끝에 붙는 당 (A/B 항원)
+      if (hasA && hasB) rows.push([G.galnac + G.gal, 'A 항원과 B 항원', '사슬에 따라 ■ GalNAc 또는 ● Gal이 붙습니다. 두 효소가 모두 일합니다.', 'on']);
+      else if (hasA) rows.push([G.galnac, 'A 항원', 'A형 효소가 <b>■ GalNAc</b>를 붙였습니다.', 'on']);
+      else if (hasB) rows.push([G.gal, 'B 항원', 'B형 효소가 <b>● Gal</b>을 붙였습니다.', 'on']);
+      else rows.push([G.none, '아무것도 안 붙음', hasH ? 'O 대립유전자는 효소를 만들지 못해 여기가 비어 있습니다.' : '붙일 자리(H 항원)부터 없습니다.', 'off']);
+      // 2. 푸코스 = H 항원 표시
+      if (hasH) rows.push([G.fuc, '푸코스 — 이것이 붙어야 <b>H 항원</b>', 'H 유전자(FUT1)가 만든 효소가 붙입니다. <b>A·B 항원이 올라설 발판</b>입니다.', 'on']);
+      else rows.push([G.none, '푸코스 없음 → <b>H 항원이 아님</b>', 'H 유전자가 양쪽 다 고장(hh)이라 FUT1 효소가 없습니다. 발판이 없으니 ABO 효소가 멀쩡해도 아무것도 못 붙입니다.', 'off']);
+      // 3. 받침대
+      rows.push([G.gal, '받침대 — 기본 당 사슬', '모든 사람의 적혈구에 있습니다. 여기까지는 혈액형과 상관없이 똑같습니다.', 'base']);
+      return '<div class="gx-chain"><p class="gx-chain-t">당 사슬 하나를 크게 본 모습 (위 = 바깥쪽)</p>' +
+        rows.map((r) => '<div class="gx-unit ' + r[3] + '"><span class="gx-ico">' + r[0] + '</span><span class="gx-txt"><b>' + r[1] + '</b><i>' + r[2] + '</i></span></div>').join('') +
+        '<div class="gx-memb">적혈구 막</div></div>';
+    }
+
+    function cellSVG(hasA, hasB, hasH, type, cls) {
+      const n = 7, cx = 150, cy = 150, R = 76;
+      let s = '<svg viewBox="0 0 300 215" role="img" aria-label="적혈구 표면 그림: ' + type + '">';
+      s += `<ellipse cx="${cx}" cy="${cy + 30}" rx="${R + 38}" ry="${R - 6}" fill="#e9a3a3" stroke="#b34d4d" stroke-width="2"/>`;
+      s += `<ellipse cx="${cx}" cy="${cy + 30}" rx="${R - 14}" ry="${R - 34}" fill="#dd8e8e"/>`;
       for (let i = 0; i < n; i++) {
-        const ang = Math.PI * (0.12 + 0.76 * i / (n - 1));
-        const bx = cx - Math.cos(ang) * (R + 34), by = cy + 40 - Math.sin(ang) * (R - 4);
-        const tx = cx - Math.cos(ang) * (R + 58), ty = cy + 40 - Math.sin(ang) * (R + 22);
-        s += `<line x1="${bx}" y1="${by}" x2="${tx}" y2="${ty}" stroke="var(--muted)" stroke-width="2"/>`;
-        s += SNFG.gal(tx, ty, 6);
-        s += SNFG.fuc(tx + 11, ty + 3, 5);
+        const ang = Math.PI * (0.1 + 0.8 * i / (n - 1));
+        const bx = cx - Math.cos(ang) * (R + 30), by = cy + 30 - Math.sin(ang) * (R - 8);
+        const tx = cx - Math.cos(ang) * (R + 50), ty = cy + 30 - Math.sin(ang) * (R + 16);
+        s += `<line x1="${bx}" y1="${by}" x2="${tx}" y2="${ty}" stroke="#8a9690" stroke-width="2"/>`;
+        s += `<circle cx="${tx}" cy="${ty}" r="6.5" fill="#FFD400" stroke="#333"/>`;   // 받침대
+        if (hasH) s += `<polygon points="${tx + 12},${ty - 4} ${tx + 18},${ty + 7} ${tx + 6},${ty + 7}" fill="#ED1C24" stroke="#333"/>`;
         let tip = null;
-        if (hasA && hasB) tip = i % 2 ? 'gal' : 'galnac';
-        else if (hasA) tip = 'galnac';
-        else if (hasB) tip = 'gal';
+        if (hasH) { if (hasA && hasB) tip = i % 2 ? 'gal' : 'galnac'; else if (hasA) tip = 'galnac'; else if (hasB) tip = 'gal'; }
         if (tip) {
-          const ex = tx - Math.cos(ang) * 14, ey = ty - Math.sin(ang) * 14;
-          s += `<line x1="${tx}" y1="${ty}" x2="${ex}" y2="${ey}" stroke="var(--muted)" stroke-width="1.5"/>`;
-          s += SNFG[tip](ex, ey, 6);
+          const ex = tx - Math.cos(ang) * 15, ey = ty - Math.sin(ang) * 15;
+          s += `<line x1="${tx}" y1="${ty}" x2="${ex}" y2="${ey}" stroke="#8a9690" stroke-width="1.6"/>`;
+          s += tip === 'gal' ? `<circle cx="${ex}" cy="${ey}" r="6.5" fill="#FFD400" stroke="#333"/>`
+            : `<rect x="${ex - 6}" y="${ey - 6}" width="12" height="12" fill="#FFD400" stroke="#333"/>`;
         }
       }
+      s += `<text x="${cx}" y="${cy + 38}" text-anchor="middle" class="gx-type ${cls}">${type}</text>`;
+      s += `<text x="${cx}" y="${cy + 58}" text-anchor="middle" class="gx-sub">혈액형 판정</text>`;
       return s + '</svg>';
     }
+
     function draw() {
-      const set = [a1, a2];
-      const hasA = set.includes('A'), hasB = set.includes('B');
-      const type = hasA && hasB ? 'AB형' : hasA ? 'A형' : hasB ? 'B형' : 'O형';
-      const enz = (x) => x === 'A' ? 'A형 효소 (GalNAc를 붙임)' : x === 'B' ? 'B형 효소 (Gal을 붙임)' : '효소 없음 (O 대립유전자)';
-      const ag = hasA && hasB ? 'A 항원 + B 항원' : hasA ? 'A 항원 (일부 H 항원 남음)' : hasB ? 'B 항원 (일부 H 항원 남음)' : 'H 항원만 (끝에 아무것도 안 붙음)';
-      out.innerHTML = '<div class="abo-result">' + cellSVG(hasA, hasB) +
-        '<div class="big">유전자형 ' + [a1, a2].sort().join('') + ' → ' + type + '</div>' +
-        '<div class="flow"><div><b>효소 ①</b><span>' + enz(a1) + '</span></div><div><b>효소 ②</b><span>' + enz(a2) + '</span></div>' +
-        '<div><b>적혈구 표면</b><span>' + ag + '</span></div></div>' +
-        (set.includes('O') && type !== 'O형' ? '<p class="note">O는 효소를 만들지 못하므로 다른 대립유전자의 효소만 일합니다. 그래서 O가 ‘열성’처럼 보입니다.</p>' : '') +
-        '</div>';
+      const abo = [st.mAbo, st.pAbo], fut = [st.mH, st.pH];
+      const hasH = fut.includes('H');
+      const hasA = abo.includes('A') && hasH, hasB = abo.includes('B') && hasH;
+      const bombay = !hasH;
+      const type = bombay ? '봄베이 O형' : (abo.includes('A') && abo.includes('B')) ? 'AB형' : abo.includes('A') ? 'A형' : abo.includes('B') ? 'B형' : 'O형';
+      const cls = bombay ? 'rare' : '';
+      const enz = (x) => x === 'A' ? 'A형 효소 (■ GalNAc를 붙임)' : x === 'B' ? 'B형 효소 (● Gal을 붙임)' : '효소 없음 (O 대립유전자)';
+      let surface;
+      if (bombay) surface = '받침대만 있음 — H 항원조차 없음';
+      else if (hasA && hasB) surface = 'A 항원 + B 항원';
+      else if (hasA) surface = 'A 항원 (H 항원도 일부 남음)';
+      else if (hasB) surface = 'B 항원 (H 항원도 일부 남음)';
+      else surface = 'H 항원만';
+
+      let note = '';
+      if (bombay) {
+        note = '<p class="gx-warn"><b>봄베이 O형(Oh)입니다.</b> ABO 유전자형은 <b>' + abo.slice().sort().join('') + '</b>인데도 ' +
+          (abo.includes('A') || abo.includes('B') ? '효소가 붙일 발판(H 항원)이 없어 ' : '') +
+          '검사에서는 O형으로 보입니다. 보통의 O형 피를 수혈받으면 안 됩니다 — 그 적혈구에는 H 항원이 있는데, 봄베이 O형인 사람은 항-H 항체를 가지고 있어 공격하기 때문입니다.</p>';
+      } else if (abo.includes('O') && type !== 'O형') {
+        note = '<p class="note">O는 효소를 만들지 못하므로 다른 대립유전자의 효소만 일합니다. 그래서 O가 ‘열성’처럼 보입니다.</p>';
+      } else if (fut.includes('h')) {
+        note = '<p class="note">H 대립유전자가 하나(Hh)만 정상이어도 효소는 충분히 만들어집니다. 그래서 h는 <b>둘 다 고장(hh)일 때만</b> 드러납니다.</p>';
+      }
+
+      el.querySelector('.gx-out').innerHTML =
+        cellSVG(hasA, hasB, hasH, type, cls) +
+        '<div class="gx-geno">유전자형 <b>ABO ' + abo.slice().sort().join('') + '</b> · <b>FUT1 ' + fut.slice().sort((a, b) => (a === 'H' ? -1 : 1)).join('') + '</b></div>' +
+        '<div class="gx-flow">' +
+        '<div><b>H 유전자</b><span>' + (hasH ? 'FUT1 효소가 있음 → 받침대에 푸코스를 붙여 <b>H 항원 완성</b>' : 'FUT1 효소 없음 → <b>H 항원이 만들어지지 않음</b>') + '</span></div>' +
+        '<div><b>ABO 효소 ①</b><span>' + enz(st.mAbo) + '</span></div>' +
+        '<div><b>ABO 효소 ②</b><span>' + enz(st.pAbo) + '</span></div>' +
+        '<div><b>적혈구 표면</b><span>' + surface + '</span></div></div>' + note;
+      el.querySelector('.gx-chain-slot').innerHTML = chainHTML(hasA, hasB, hasH);
+
+      el.querySelector('.gx-legend').innerHTML =
+        '<span>' + G.gal + ' <b>Gal</b> 받침대 / B 항원의 끝 당</span>' +
+        '<span>' + G.galnac + ' <b>GalNAc</b> A 항원의 끝 당</span>' +
+        '<span>' + G.fuc + ' <b>푸코스</b> H 항원 표시</span>' +
+        '<span class="gx-src">당 기호는 국제 표준(SNFG)을 따랐습니다.</span>';
     }
     draw();
   };

@@ -10,7 +10,7 @@
   const toastEl = document.getElementById('toast');
   const TAB_THRESHOLD = 6; // 주제가 6개를 넘으면 분류별 탭으로 나눈다
 
-  const state = { topics: null, cats: [], tab: null, manuals: {}, loadedScripts: {} };
+  const state = { topics: null, cats: [], tab: null, manuals: {}, loadedScripts: {}, primer: null };
 
   // ---------- storage (optional; page works without it) ----------
   const store = {
@@ -214,7 +214,8 @@
     function renderToc() {
       let html = '<h2>진행 상황</h2><div class="progress"><i style="width:' + Math.round((done.size / allSteps.length) * 100) + '%"></i></div>' +
         '<p class="progress-label">' + done.size + ' / ' + allSteps.length + ' 단계 완료</p>';
-      html += '<ol><li><button data-go="sec-use"><span class="no">·</span>어디에 쓰나</button></li><li><button data-go="sec-learn"><span class="no">·</span>무엇을 알 수 있나</button></li><li><button data-go="sec-concept"><span class="no">·</span>먼저 알고 가기</button></li></ol>';
+      html += '<ol>' + (state.primer ? '<li><button data-go="sec-primer"><span class="no">?</span>처음이신가요?</button></li>' : '') +
+        '<li><button data-go="sec-use"><span class="no">·</span>어디에 쓰나</button></li><li><button data-go="sec-learn"><span class="no">·</span>무엇을 알 수 있나</button></li><li><button data-go="sec-concept"><span class="no">·</span>먼저 알고 가기</button></li></ol>';
       let n = 0;
       m.parts.forEach((p) => {
         html += '<p class="part">' + esc(p.short || p.title) + '</p><ol>';
@@ -230,9 +231,16 @@
     }
     toc.addEventListener('click', (e) => {
       const b = e.target.closest('[data-go]'); if (!b) return;
-      const el = document.getElementById(b.dataset.go); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      const el = document.getElementById(b.dataset.go);
+      if (!el) return;
+      if (el.tagName === 'DETAILS') el.open = true;
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
     renderToc();
+
+    // 처음 쓰는 사람을 위한 안내
+    const pb = primerBlock();
+    if (pb) body.appendChild(pb);
 
     // uses / learn / concept
     body.appendChild(h('section', { class: 'section', id: 'sec-use' },
@@ -377,6 +385,25 @@
     return el;
   }
 
+  // ---------- 처음 쓰는 사람을 위한 안내 ----------
+  function primerBlock() {
+    const d = state.primer;
+    if (!d) return null;
+    const openByDefault = !store.get('primer-seen', false);
+    const box = h('details', { class: 'primer', id: 'sec-primer', open: openByDefault });
+    box.innerHTML =
+      '<summary><span class="p-icon" aria-hidden="true">?</span><span><b>' + esc(d.title) + '</b>' +
+      '<i>링크 여는 법, 서열 복사, 화면이 다를 때 — 2분이면 읽습니다</i></span></summary>' +
+      '<div class="primer-body"><p class="primer-lead">' + d.lead + '</p>' +
+      '<ol class="primer-list">' + d.basics.map((x) => '<li><b>' + esc(x.t) + '</b><span>' + x.d + '</span></li>').join('') + '</ol>' +
+      '<div class="primer-teacher teacher-only"><span class="box-label">교사용 · 수업 전 준비</span><ul>' +
+      d.teacher.map((x) => '<li>' + x + '</li>').join('') + '</ul></div>' +
+      '<details class="primer-gloss"><summary>이 매뉴얼에 나오는 용어 ' + d.glossary.length + '개</summary><dl>' +
+      d.glossary.map((x) => '<dt>' + esc(x.t) + '</dt><dd>' + x.d + '</dd>').join('') + '</dl></details></div>';
+    box.addEventListener('toggle', () => { if (!box.open) store.set('primer-seen', true); });
+    return box;
+  }
+
   // ---------- screencast ----------
   function videoBlock(v) {
     const name = typeof v === 'string' ? v : v.name;
@@ -505,6 +532,7 @@
     try {
       const d = await loadJSON('data/topics.json');
       state.topics = d.topics; state.cats = d.categories;
+      try { state.primer = await loadJSON('data/primer.json'); } catch (e) { state.primer = null; }
     } catch (e) {
       app.replaceChildren(h('main', { id: 'main', class: 'wrap' }, '<p class="loading">주제 목록(data/topics.json)을 불러오지 못했습니다. 파일을 직접 열었다면 웹 서버(GitHub Pages 등)로 열어 주세요.</p>'));
       return;
