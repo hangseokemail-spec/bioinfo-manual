@@ -69,7 +69,75 @@
        "q": "p53 예측 구조에서 파란 부분과 주황 부분은 각각 무엇을 뜻하나요?",
        "a": "파랑 = pLDDT가 높아 신뢰할 수 있는 부분(잘 접힌 DNA 결합 도메인), 주황 = pLDDT가 낮은 부분(고정된 모양이 없는 유연한 구간)."
       }
-     ]
+     ],
+     "sim": {
+      "id": "page-tour",
+      "title": "먼저 보기: AlphaFold DB 항목 페이지",
+      "hint": "pLDDT 색과 PAE 그래프가 어디에 있는지 먼저 익히면 헤매지 않습니다. 번호를 눌러 보세요.",
+      "opts": {
+       "w": 650,
+       "h": 390,
+       "title": "AlphaFold DB 항목 페이지",
+       "bg": "<style>.mk{font:12px sans-serif;fill:#5a6a64}.mkb{font:600 12.5px sans-serif;fill:#13201b}.mkw{font:600 12px sans-serif;fill:#fff}.mkm{font:11px monospace;fill:#5a6a64}</style><rect x=\"0\" y=\"0\" width=\"650\" height=\"390\" fill=\"#fbfcfc\"/><rect x=\"0\" y=\"0\" width=\"650\" height=\"34\" fill=\"#0b6e69\"/><text class=\"mkw\" x=\"10\" y=\"21.0\">AlphaFold Protein Structure Database</text><rect x=\"16\" y=\"46\" width=\"618\" height=\"40\" rx=\"4\" fill=\"#fff\" stroke=\"#d3dcd8\"/><text class=\"mkb\" x=\"25\" y=\"63\">Cellular tumor antigen p53  ·  Homo sapiens  ·  UniProt P04637</text><rect x=\"16\" y=\"96\" width=\"300\" height=\"150\" rx=\"4\" fill=\"#fff\" stroke=\"#d3dcd8\"/><text class=\"mkb\" x=\"25\" y=\"113\">3D 구조 보기</text><rect x=\"28\" y=\"120\" width=\"276\" height=\"100\" fill=\"#f6f8f7\" stroke=\"#e5eae8\"/><text class=\"mkm\" x=\"36\" y=\"174.0\">(구조가 색으로 칠해져 보임)</text><rect x=\"330\" y=\"96\" width=\"304\" height=\"150\" rx=\"4\" fill=\"#fff\" stroke=\"#d3dcd8\"/><text class=\"mkb\" x=\"339\" y=\"113\">Model Confidence (pLDDT)</text><rect x=\"342\" y=\"124\" width=\"280\" height=\"18\" fill=\"#f6f8f7\" stroke=\"#e5eae8\"/><text class=\"mkm\" x=\"350\" y=\"137.0\">Very high (pLDDT &gt; 90)</text><rect x=\"342\" y=\"146\" width=\"280\" height=\"18\" fill=\"#f6f8f7\" stroke=\"#e5eae8\"/><text class=\"mkm\" x=\"350\" y=\"159.0\">Confident (90 &gt; pLDDT &gt; 70)</text><rect x=\"342\" y=\"168\" width=\"280\" height=\"18\" fill=\"#f6f8f7\" stroke=\"#e5eae8\"/><text class=\"mkm\" x=\"350\" y=\"181.0\">Low (70 &gt; pLDDT &gt; 50)</text><rect x=\"342\" y=\"190\" width=\"280\" height=\"18\" fill=\"#f6f8f7\" stroke=\"#e5eae8\"/><text class=\"mkm\" x=\"350\" y=\"203.0\">Very low (pLDDT &lt; 50)</text><text class=\"mk\" x=\"342\" y=\"228\">Global pLDDT  75.06</text><rect x=\"16\" y=\"258\" width=\"618\" height=\"118\" rx=\"4\" fill=\"#fff\" stroke=\"#d3dcd8\"/><text class=\"mkb\" x=\"25\" y=\"275\">Predicted Aligned Error (PAE)</text><rect x=\"120\" y=\"284\" width=\"180\" height=\"84\" fill=\"#f6f8f7\" stroke=\"#e5eae8\"/><text class=\"mkm\" x=\"128\" y=\"330.0\">(가로·세로 모두 잔기 번호인 정사각 그래프)</text><text class=\"mk\" x=\"316\" y=\"296\">짙은 색 = 두 위치의 상대적 배치를</text><text class=\"mk\" x=\"316\" y=\"314\">믿을 수 있음</text><text class=\"mk\" x=\"316\" y=\"338\">밝은 색 = 상대적 배치를 믿을 수 없음</text>",
+       "steps": [
+        {
+         "box": [
+          16,
+          46,
+          618,
+          40
+         ],
+         "t": "무슨 단백질인가",
+         "d": "이름, 생물, <b>UniProt 번호</b>가 있습니다. UniProt 번호(P04637)는 단백질의 등록번호로, 검색할 때 가장 확실합니다."
+        },
+        {
+         "box": [
+          16,
+          96,
+          300,
+          150
+         ],
+         "t": "구조 보기",
+         "d": "마우스로 돌리고 확대할 수 있습니다. 색은 아미노산마다의 <b>예측 신뢰도</b>를 나타냅니다 — 무지개색(2차 구조)이 아닙니다."
+        },
+        {
+         "box": [
+          330,
+          96,
+          304,
+          150
+         ],
+         "t": "pLDDT 색 범례",
+         "d": "<b>파랑 90 이상</b> 매우 신뢰 · <b>하늘색 70~90</b> 뼈대 신뢰 · <b>노랑 50~70</b> 낮음 · <b>주황 50 미만</b> 신뢰하지 않음. 주황이 많다고 실패가 아니라, 그 부분이 <b>원래 흐물흐물하다</b>는 뜻인 경우가 많습니다."
+        },
+        {
+         "box": [
+          16,
+          258,
+          618,
+          118
+         ],
+         "t": "PAE 그래프",
+         "d": "가로·세로가 모두 잔기 번호입니다. <b>대각선 위의 짙은 정사각형</b> = 그 구간이 하나의 단단한 덩어리(도메인). 정사각형 <b>바깥이 밝으면</b> 그 덩어리와 나머지가 어떻게 배치되는지는 믿을 수 없다는 뜻입니다."
+        },
+        {
+         "box": [
+          330,
+          206,
+          160,
+          24
+         ],
+         "t": "Global pLDDT",
+         "d": "전체 평균 신뢰도입니다. p53은 75 안팎인데, 잘 접힌 도메인과 흐물흐물한 구간이 섞여 있어 평균이 중간쯤 나옵니다."
+        }
+       ]
+      }
+     },
+     "video": {
+      "name": "afdb-plddt",
+      "title": "AlphaFold DB에서 p53 구조와 신뢰도 보기",
+      "note": "실제 p53 항목을 열어 pLDDT 색 범례와 PAE 그래프까지 내려가 봤습니다."
+     }
     },
     {
      "id": "plddt",
@@ -182,7 +250,50 @@
        "q": "pLDDT가 높은 도메인이 두 개인데 PAE에서 두 도메인 사이가 밝다면 무슨 뜻인가요?",
        "a": "각 도메인의 모양은 믿을 수 있지만 두 도메인의 상대적인 위치·각도는 믿을 수 없다는 뜻입니다. 연결 부위가 유연해 여러 배치가 가능하다는 의미이기도 합니다."
       }
-     ]
+     ],
+     "sim": {
+      "id": "sorter",
+      "title": "pLDDT와 PAE는 서로 다른 질문에 답합니다",
+      "hint": "둘을 섞어 쓰는 실수가 가장 많습니다. 각 질문이 어느 지표로 답해지는지 분류해 보세요.",
+      "opts": {
+       "cats": [
+        "pLDDT (자리마다의 신뢰도)",
+        "PAE (두 자리 사이 배치의 신뢰도)"
+       ],
+       "items": [
+        {
+         "text": "이 아미노산의 위치를 믿을 수 있나?",
+         "answer": "pLDDT (자리마다의 신뢰도)",
+         "why": "pLDDT는 <b>잔기 하나하나</b>에 0~100 점수를 줍니다. 구조 그림의 색이 바로 이 값입니다."
+        },
+        {
+         "text": "이 도메인과 저 도메인이 서로 어떻게 놓여 있는지 믿을 수 있나?",
+         "answer": "PAE (두 자리 사이 배치의 신뢰도)",
+         "why": "PAE는 <b>두 잔기의 상대적 배치</b>를 묻습니다. 각 도메인은 파랗게(pLDDT 높게) 나와도 둘 사이 PAE는 밝을 수 있습니다."
+        },
+        {
+         "text": "이 구간이 원래 흐물흐물한 영역인가?",
+         "answer": "pLDDT (자리마다의 신뢰도)",
+         "why": "pLDDT가 50 미만으로 길게 이어지면 예측 실패가 아니라 <b>본래 고정된 모양이 없는 영역</b>일 가능성이 큽니다. p53의 N말단이 그렇습니다."
+        },
+        {
+         "text": "이 단백질이 몇 개의 단단한 덩어리로 되어 있나?",
+         "answer": "PAE (두 자리 사이 배치의 신뢰도)",
+         "why": "대각선 위의 <b>짙은 정사각형 개수</b>가 덩어리(도메인) 개수를 알려 줍니다."
+        },
+        {
+         "text": "전체 구조를 한 숫자로 요약하면?",
+         "answer": "pLDDT (자리마다의 신뢰도)",
+         "why": "Global pLDDT가 전체 평균입니다. 다만 평균 하나로는 ‘잘 접힌 부분 + 흐물흐물한 부분’이 섞인 것을 구분할 수 없습니다."
+        },
+        {
+         "text": "예측한 두 사슬이 정말 붙어 있다고 볼 수 있나?",
+         "answer": "PAE (두 자리 사이 배치의 신뢰도)",
+         "why": "복합체에서는 사슬 사이 PAE와 ipTM을 봅니다. #15에서 직접 확인합니다."
+        }
+       ]
+      }
+     }
     },
     {
      "id": "compare",
@@ -209,7 +320,157 @@
        "q": "AlphaFold가 자신 있어 한 구간과 실험으로 풀린 구간이 일치하는 이유는?",
        "a": "둘 다 ‘안정된 모양을 가진 부분’이기 때문입니다. 유연한 구간은 결정을 만들기 어려워 실험에서도 보이지 않고, AI도 하나의 모양을 확신할 수 없습니다."
       }
-     ]
+     ],
+     "sim": {
+      "id": "mol3d",
+      "title": "실험으로 푼 p53 구조와 비교하기",
+      "hint": "1TUP은 p53의 <b>DNA 결합 도메인이 실제로 DNA를 잡고 있는</b> 실험 구조입니다(X선, 2.2 Å). AlphaFold 예측에서 파랗게(신뢰 높게) 나온 구간이 바로 이 부분입니다. 예측에서 주황색이던 양 끝은 이 결정 구조에는 <b>아예 들어 있지 않습니다</b> — 흐물흐물해서 결정화되지 않았기 때문입니다.",
+      "opts": {
+       "file": "data/structures/1TUP_p53_DNA.txt",
+       "base": {
+        "cartoon": {
+         "color": "#1971c2"
+        }
+       },
+       "styles": [
+        {
+         "sel": {
+          "resn": [
+           "DA",
+           "DT",
+           "DG",
+           "DC"
+          ]
+         },
+         "style": {
+          "cartoon": {
+           "color": "#f59f00"
+          },
+          "stick": {
+           "radius": 0.14
+          }
+         }
+        },
+        {
+         "sel": {
+          "resn": "ZN"
+         },
+         "style": {
+          "sphere": {
+           "radius": 0.9,
+           "color": "#868e96"
+          }
+         }
+        },
+        {
+         "sel": {
+          "chain": "B",
+          "resi": 248
+         },
+         "style": {
+          "stick": {
+           "radius": 0.2,
+           "colorscheme": "magentaCarbon"
+          }
+         }
+        },
+        {
+         "sel": {
+          "chain": "B",
+          "resi": 175
+         },
+         "style": {
+          "stick": {
+           "radius": 0.2,
+           "colorscheme": "greenCarbon"
+          }
+         }
+        }
+       ],
+       "views": [
+        {
+         "label": "전체 (단백질 + DNA)",
+         "sel": {},
+         "zoom": 0.85
+        },
+        {
+         "label": "DNA만",
+         "sel": {
+          "resn": [
+           "DA",
+           "DT",
+           "DG",
+           "DC"
+          ]
+         },
+         "zoom": 1.1
+        },
+        {
+         "label": "Arg248 (최다 돌연변이 자리)",
+         "sel": {
+          "chain": "B",
+          "resi": 248
+         },
+         "zoom": 1.9
+        },
+        {
+         "label": "Arg175",
+         "sel": {
+          "chain": "B",
+          "resi": 175
+         },
+         "zoom": 1.9
+        }
+       ],
+       "labels": [
+        {
+         "sel": {
+          "chain": "B",
+          "resi": 248,
+          "atom": "CZ"
+         },
+         "text": "Arg248 — DNA에 직접 닿음"
+        },
+        {
+         "sel": {
+          "chain": "B",
+          "resi": 175,
+          "atom": "CZ"
+         },
+         "text": "Arg175 — 구조 유지"
+        },
+        {
+         "sel": {
+          "resn": "ZN",
+          "chain": "B"
+         },
+         "text": "Zn²⁺"
+        }
+       ],
+       "legend": [
+        {
+         "color": "#1971c2",
+         "text": "p53 DNA 결합 도메인"
+        },
+        {
+         "color": "#f59f00",
+         "text": "DNA 이중나선"
+        },
+        {
+         "color": "#868e96",
+         "text": "아연 이온 (구조 유지에 필수)"
+        },
+        {
+         "color": "#d6336c",
+         "text": "Arg248 — 암에서 가장 자주 바뀌는 자리"
+        },
+        {
+         "color": "#2b8a3e",
+         "text": "Arg175 — #16에서 다시 만납니다"
+        }
+       ]
+      }
+     }
     }
    ]
   }
@@ -297,6 +558,8 @@
   ]
  },
  "scripts": [
-  "assets/sims/common.js"
+  "assets/sims/common.js",
+  "assets/sims/tour.js",
+  "assets/sims/more.js"
  ]
 }

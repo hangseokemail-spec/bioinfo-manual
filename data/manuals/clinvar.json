@@ -73,7 +73,70 @@
        "q": "Review status의 별은 무엇을 뜻하나요?",
        "a": "그 판정이 얼마나 검증되었는지입니다. 별이 많을수록 여러 기관의 일치된 판정이거나 전문가 패널의 검토를 거친 것입니다."
       }
-     ]
+     ],
+     "sim": {
+      "id": "page-tour",
+      "title": "먼저 보기: ClinVar 결과 화면 읽는 법",
+      "hint": "열 이름을 모르면 결과를 쓸 수 없습니다. 특히 ‘별’의 뜻을 꼭 확인하세요. 번호를 눌러 보세요.",
+      "opts": {
+       "w": 650,
+       "h": 340,
+       "title": "ClinVar 검색 결과",
+       "bg": "<style>.mk{font:12px sans-serif;fill:#5a6a64}.mkb{font:600 12.5px sans-serif;fill:#13201b}.mkw{font:600 12px sans-serif;fill:#fff}.mkm{font:11px monospace;fill:#5a6a64}</style><rect x=\"0\" y=\"0\" width=\"650\" height=\"340\" fill=\"#fbfcfc\"/><rect x=\"0\" y=\"0\" width=\"650\" height=\"34\" fill=\"#0b6e69\"/><text class=\"mkw\" x=\"10\" y=\"21.0\">NCBI   ClinVar</text><rect x=\"16\" y=\"46\" width=\"480\" height=\"28\" rx=\"4\" fill=\"#fff\" stroke=\"#9fb0aa\"/><text class=\"mkm\" x=\"24\" y=\"62\">HBB c.20A&gt;T</text><rect x=\"506\" y=\"46\" width=\"70\" height=\"28\" rx=\"5\" fill=\"#1c6fd1\"/><text class=\"mkw\" x=\"541.0\" y=\"64.0\" text-anchor=\"middle\">Search</text><rect x=\"16\" y=\"88\" width=\"618\" height=\"24\" fill=\"#f6f8f7\" stroke=\"#e5eae8\"/><text class=\"mkm\" x=\"24\" y=\"104.0\">Variation | Gene(s) | Protein change | Condition(s) | Germline classification | Review status</text><rect x=\"16\" y=\"116\" width=\"618\" height=\"34\" fill=\"#f6f8f7\" stroke=\"#e5eae8\"/><text class=\"mkm\" x=\"24\" y=\"137.0\">NM_000518.5(HBB):c.20A&gt;T (p.Glu7Val)  |  HBB  |  E7V  |  Sickle cell disease  |  Pathogenic  |  ★★★☆</text><rect x=\"16\" y=\"154\" width=\"618\" height=\"30\" fill=\"#f6f8f7\" stroke=\"#e5eae8\"/><text class=\"mkm\" x=\"24\" y=\"173.0\">NM_000518.5(HBB):c.19G&gt;A (p.Glu7Lys)  |  HBB  |  E7K  |  Hemoglobin C disease |  Pathogenic  |  ★★★☆</text><rect x=\"16\" y=\"188\" width=\"618\" height=\"30\" fill=\"#f6f8f7\" stroke=\"#e5eae8\"/><text class=\"mkm\" x=\"24\" y=\"207.0\">NM_000518.5(HBB):c.315+1G&gt;A          |  HBB  |  —    |  beta Thalassemia    |  Pathogenic  |  ★★☆☆</text><rect x=\"16\" y=\"230\" width=\"300\" height=\"94\" rx=\"4\" fill=\"#fff\" stroke=\"#d3dcd8\"/><text class=\"mkb\" x=\"25\" y=\"247\">Filter 왼쪽 메뉴</text><text class=\"mk\" x=\"26\" y=\"266\">Germline classification</text><text class=\"mk\" x=\"26\" y=\"284\">  ☐ Pathogenic (1,842)</text><text class=\"mk\" x=\"26\" y=\"302\">  ☐ Uncertain significance (3,517)</text><text class=\"mk\" x=\"26\" y=\"320\">  ☐ Benign (921)</text>",
+       "steps": [
+        {
+         "box": [
+          16,
+          46,
+          480,
+          28
+         ],
+         "t": "검색창",
+         "d": "유전자 이름만 넣어도 되고(<b>CFTR</b>), 변이까지 넣어도 됩니다(<b>HBB c.20A&gt;T</b>). rs 번호도 됩니다."
+        },
+        {
+         "box": [
+          16,
+          116,
+          618,
+          34
+         ],
+         "t": "한 줄 = 변이 하나",
+         "d": "변이 이름, 유전자, <b>Protein change</b>(아미노산 변화), <b>Condition</b>(관련 질병), 그리고 판정이 한 줄에 들어 있습니다."
+        },
+        {
+         "box": [
+          430,
+          88,
+          130,
+          96
+         ],
+         "t": "Germline classification",
+         "d": "오늘의 핵심 열입니다. <b>Pathogenic</b>(병원성) · <b>Likely pathogenic</b> · <b>Uncertain significance = VUS</b> · <b>Likely benign</b> · <b>Benign</b> 다섯 단계."
+        },
+        {
+         "box": [
+          556,
+          88,
+          78,
+          96
+         ],
+         "t": "Review status (별)",
+         "d": "판정이 얼마나 검증되었는지입니다. 별 1개는 한 기관의 제출, 별 3~4개는 여러 기관이 일치했거나 전문가 패널이 검토한 것입니다."
+        },
+        {
+         "box": [
+          16,
+          230,
+          300,
+          94
+         ],
+         "t": "왼쪽 필터",
+         "d": "분류별로 걸러 개수를 셀 수 있습니다. CFTR로 검색해 <b>VUS 개수</b>와 <b>Pathogenic 개수</b>를 비교해 보세요."
+        }
+       ]
+      }
+     }
     },
     {
      "id": "cftr",
@@ -100,7 +163,44 @@
        "q": "검사 결과가 VUS로 나온 환자에게 의사는 무엇이라고 설명해야 할까요?",
        "a": "‘병의 원인이라고도, 아니라고도 말할 수 없다’고 설명하고, 이 결과만으로 치료를 바꾸지 않으며 나중에 근거가 쌓이면 재분류될 수 있다고 알려야 합니다."
       }
-     ]
+     ],
+     "sim": {
+      "id": "bars",
+      "title": "CFTR 한 유전자에 등록된 판정 분포",
+      "hint": "ClinVar에 실제로 등록된 CFTR 변이 <b>6,600건</b>의 판정 분포입니다(조회값). 막대를 눌러 보세요. 어느 칸이 가장 큰지 보고, 그것이 무엇을 뜻하는지 생각해 보세요.",
+      "opts": {
+       "max": 3000,
+       "unit": "건",
+       "items": [
+        {
+         "t": "Pathogenic",
+         "v": 1295,
+         "d": "병원성이 확정된 변이입니다. 낭성섬유증을 일으킨다고 말할 수 있습니다."
+        },
+        {
+         "t": "Likely pathogenic",
+         "v": 689,
+         "d": "병원성일 가능성이 높지만 확정은 아닙니다. 임상에서는 보통 병원성으로 취급합니다."
+        },
+        {
+         "t": "Uncertain significance",
+         "v": 2622,
+         "d": "<b>가장 큰 칸입니다.</b> VUS — 병을 일으키는지 <b>모른다</b>는 뜻입니다. “검사했는데 모르겠다”는 결과를 환자에게 전해야 하는 상황이 이만큼 많습니다. 유전자 검사의 현실적인 한계를 보여 주는 숫자입니다."
+        },
+        {
+         "t": "Likely benign",
+         "v": 1641,
+         "d": "해롭지 않을 가능성이 높습니다."
+        },
+        {
+         "t": "Benign",
+         "v": 113,
+         "d": "해롭지 않다고 확정된 변이입니다. 확정 양성이 의외로 적은 것에 주목하세요 — ‘해롭지 않음’을 증명하는 일도 쉽지 않습니다."
+        }
+       ],
+       "intro": "VUS가 가장 많다는 사실이 이 단계의 결론입니다. AI 예측이 왜 필요한지도 여기서 나옵니다."
+      }
+     }
     },
     {
      "id": "criteria",
@@ -201,7 +301,44 @@
        "q": "유연한 구간의 위험도가 낮게 나오는 이유는?",
        "a": "원래 고정된 모양이 없어 아미노산이 바뀌어도 구조가 달라질 여지가 적기 때문입니다. 다만 그런 구간에도 중요한 결합 부위가 있을 수 있어 항상 안전하다는 뜻은 아닙니다."
       }
-     ]
+     ],
+     "sim": {
+      "id": "bars",
+      "title": "AlphaMissense 점수와 ClinVar 판정 맞대어 보기",
+      "hint": "Ensembl VEP로 실제 조회한 AlphaMissense 점수입니다(0~1, 높을수록 병원성 예측). 막대를 눌러 ClinVar 판정과 비교해 보세요. <b>세 개는 맞고 두 개는 틀립니다.</b>",
+      "opts": {
+       "max": 1.0,
+       "unit": "",
+       "items": [
+        {
+         "t": "CFTR G551D",
+         "v": 0.9897,
+         "d": "ClinVar <b>Pathogenic</b> · AlphaMissense <b>likely_pathogenic</b> → <b>일치.</b> CFTR 단백질의 ATP 결합 자리가 망가지는 전형적인 기능 상실 변이입니다."
+        },
+        {
+         "t": "TP53 R175H",
+         "v": 0.9857,
+         "d": "ClinVar <b>Pathogenic</b> · AlphaMissense <b>likely_pathogenic</b> → <b>일치.</b> #14에서 구조로 본 Arg175가 바로 이 자리입니다."
+        },
+        {
+         "t": "BRCA1 M1775R",
+         "v": 0.893,
+         "d": "ClinVar <b>Pathogenic</b> · AlphaMissense <b>likely_pathogenic</b> → <b>일치.</b>"
+        },
+        {
+         "t": "HBB E7K (헤모글로빈 C)",
+         "v": 0.2696,
+         "d": "ClinVar <b>Pathogenic</b> · AlphaMissense <b>likely_benign</b> → <b>불일치!</b>"
+        },
+        {
+         "t": "HBB E7V (겸상적혈구)",
+         "v": 0.2229,
+         "d": "ClinVar <b>Pathogenic</b>(별 4개, 수천 명의 환자로 확립) · AlphaMissense <b>likely_benign</b> → <b>크게 틀렸습니다.</b> 왜일까요? 겸상적혈구의 문제는 단백질이 <b>망가지는</b> 것이 아니라, 멀쩡한 단백질끼리 <b>서로 엉겨 붙는</b> 것입니다. AlphaMissense는 ‘이 단백질이 제 기능을 잃을까’를 묻도록 학습되었기 때문에, 이런 종류의 병을 놓칩니다."
+        }
+       ],
+       "intro": "세로 기준선처럼 생각할 값: 보통 <b>0.564 이상</b>을 likely_pathogenic, <b>0.34 이하</b>를 likely_benign으로 분류합니다."
+      }
+     }
     },
     {
      "id": "compare",
@@ -221,7 +358,50 @@
        "q": "AI 예측과 ClinVar 판정이 어긋났다면, 어느 쪽이 틀린 걸까요?",
        "a": "둘 다 가능합니다. AI가 틀렸을 수도 있고, ClinVar 판정이 아직 근거가 부족한 것일 수도 있습니다. 중요한 것은 ‘어느 쪽도 그 자체로 최종 진실이 아니다’라는 점입니다."
       }
-     ]
+     ],
+     "sim": {
+      "id": "sorter",
+      "title": "AI 예측이 잘하는 일과 못하는 일",
+      "hint": "앞의 다섯 사례에서 배운 것을 정리합니다. 각 상황을 분류해 보세요.",
+      "opts": {
+       "cats": [
+        "AI 예측이 비교적 잘 맞는 경우",
+        "AI 예측이 놓치기 쉬운 경우"
+       ],
+       "items": [
+        {
+         "text": "효소의 활성 부위 아미노산이 바뀌어 기능을 잃는 변이",
+         "answer": "AI 예측이 비교적 잘 맞는 경우",
+         "why": "‘기능을 잃는가’가 바로 AlphaMissense가 학습한 질문입니다. CFTR G551D가 이 경우입니다."
+        },
+        {
+         "text": "단백질이 서로 엉겨 붙어 병이 생기는 변이",
+         "answer": "AI 예측이 놓치기 쉬운 경우",
+         "why": "겸상적혈구가 바로 이 경우입니다. 개별 단백질은 정상 기능을 하므로 ‘기능 상실’ 기준으로는 안 걸립니다."
+        },
+        {
+         "text": "진화적으로 매우 잘 보존된 자리가 바뀌는 변이",
+         "answer": "AI 예측이 비교적 잘 맞는 경우",
+         "why": "여러 종에서 한 번도 안 바뀐 자리라면 중요하다는 강한 신호입니다. AI가 가장 잘 쓰는 정보입니다."
+        },
+        {
+         "text": "아미노산은 그대로인데 스플라이싱이 깨지는 변이",
+         "answer": "AI 예측이 놓치기 쉬운 경우",
+         "why": "AlphaMissense는 <b>미스센스 변이만</b> 다룹니다. 침묵 변이나 인트론 변이는 아예 점수가 없습니다."
+        },
+        {
+         "text": "아미노산 3개가 통째로 빠지는 변이(CFTR F508del)",
+         "answer": "AI 예측이 놓치기 쉬운 경우",
+         "why": "실제로 조회해 보면 <b>점수가 아예 나오지 않습니다</b>(inframe_deletion). 가장 흔한 낭성섬유증 변이인데도 그렇습니다."
+        },
+        {
+         "text": "환경이나 다른 유전자와의 상호작용으로 발현되는 변이",
+         "answer": "AI 예측이 놓치기 쉬운 경우",
+         "why": "단백질 서열 하나만 보는 모델이 알 수 없는 영역입니다."
+        }
+       ]
+      }
+     }
     },
     {
      "id": "limit",
@@ -239,7 +419,50 @@
        "q": "AI 변이 예측의 가장 현실적인 쓸모는?",
        "a": "수많은 VUS 중에서 먼저 실험으로 확인할 후보를 고르는 우선순위 매기기입니다."
       }
-     ]
+     ],
+     "sim": {
+      "id": "sorter",
+      "title": "보고서에 쓸 수 있는 문장 가려내기",
+      "hint": "AI 예측 결과를 글로 옮길 때가 가장 위험합니다. 각 문장을 분류해 보세요.",
+      "opts": {
+       "cats": [
+        "이렇게 쓸 수 있다",
+        "이렇게 쓰면 안 된다"
+       ],
+       "items": [
+        {
+         "text": "AlphaMissense는 HBB E7V에 0.22점을 주어 likely_benign으로 분류했다.",
+         "answer": "이렇게 쓸 수 있다",
+         "why": "조회한 값을 그대로 적은 사실 진술입니다."
+        },
+        {
+         "text": "AlphaMissense에 따르면 겸상적혈구 변이는 해롭지 않다.",
+         "answer": "이렇게 쓰면 안 된다",
+         "why": "모델의 출력을 <b>사실로 바꿔 쓴</b> 문장입니다. ClinVar 별 4개로 병원성이 확립된 변이입니다."
+        },
+        {
+         "text": "이 사례는 AlphaMissense가 응집성 질환을 놓칠 수 있음을 보여 준다.",
+         "answer": "이렇게 쓸 수 있다",
+         "why": "관찰에서 끌어낸 타당한 해석이며, 근거(점수와 실제 판정)를 함께 제시할 수 있습니다."
+        },
+        {
+         "text": "AI 예측 점수가 0.9 이상이므로 이 환자는 치료가 필요하다.",
+         "answer": "이렇게 쓰면 안 된다",
+         "why": "예측 점수는 <b>진단이 아닙니다.</b> 임상 판단은 가족력·증상·확인 검사를 함께 봅니다."
+        },
+        {
+         "text": "VUS로 분류된 변이는 병원성 여부가 아직 확인되지 않았다.",
+         "answer": "이렇게 쓸 수 있다",
+         "why": "VUS의 정의 그대로입니다."
+        },
+        {
+         "text": "VUS는 해롭지 않다는 뜻이다.",
+         "answer": "이렇게 쓰면 안 된다",
+         "why": "가장 흔한 오해입니다. ‘모른다’와 ‘해롭지 않다’는 완전히 다릅니다."
+        }
+       ]
+      }
+     }
     }
    ]
   }
@@ -340,6 +563,8 @@
   ]
  },
  "scripts": [
-  "assets/sims/common.js"
+  "assets/sims/common.js",
+  "assets/sims/tour.js",
+  "assets/sims/more.js"
  ]
 }

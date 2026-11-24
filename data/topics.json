@@ -124,7 +124,8 @@
         "BOLD Systems"
       ],
       "status": "ready",
-      "manual": "data/manuals/barcode.json"
+      "manual": "data/manuals/barcode.json",
+      "videos": 1
     },
     {
       "id": "rrna16s",
@@ -140,7 +141,8 @@
         "NCBI BLAST"
       ],
       "status": "ready",
-      "manual": "data/manuals/rrna16s.json"
+      "manual": "data/manuals/rrna16s.json",
+      "videos": 1
     },
     {
       "id": "phylo",
@@ -157,7 +159,8 @@
         "MEGA 12"
       ],
       "status": "ready",
-      "manual": "data/manuals/phylo.json"
+      "manual": "data/manuals/phylo.json",
+      "videos": 1
     },
     {
       "id": "covid",
@@ -174,7 +177,8 @@
         "RCSB PDB"
       ],
       "status": "ready",
-      "manual": "data/manuals/covid.json"
+      "manual": "data/manuals/covid.json",
+      "videos": 1
     },
     {
       "id": "primer",
@@ -206,7 +210,8 @@
         "NEBcutter"
       ],
       "status": "ready",
-      "manual": "data/manuals/restriction.json"
+      "manual": "data/manuals/restriction.json",
+      "videos": 1
     },
     {
       "id": "crispr",
@@ -222,7 +227,8 @@
         "CHOPCHOP"
       ],
       "status": "ready",
-      "manual": "data/manuals/crispr.json"
+      "manual": "data/manuals/crispr.json",
+      "videos": 1
     },
     {
       "id": "pdb",
@@ -239,7 +245,8 @@
         "Mol*"
       ],
       "status": "ready",
-      "manual": "data/manuals/pdb.json"
+      "manual": "data/manuals/pdb.json",
+      "videos": 1
     },
     {
       "id": "afdb",
@@ -256,7 +263,8 @@
         "RCSB PDB"
       ],
       "status": "ready",
-      "manual": "data/manuals/afdb.json"
+      "manual": "data/manuals/afdb.json",
+      "videos": 1
     },
     {
       "id": "afserver",
@@ -323,7 +331,8 @@
         "dbSNP"
       ],
       "status": "ready",
-      "manual": "data/manuals/lactase.json"
+      "manual": "data/manuals/lactase.json",
+      "videos": 1
     },
     {
       "id": "string",
@@ -339,7 +348,8 @@
         "STRING"
       ],
       "status": "ready",
-      "manual": "data/manuals/string.json"
+      "manual": "data/manuals/string.json",
+      "videos": 1
     },
     {
       "id": "hiv-dock",

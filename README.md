@@ -24,10 +24,14 @@ index.html              앱 껍데기
 assets/app.css          스타일 (라이트·다크 테마)
 assets/app.js           카드·탭·매뉴얼 렌더러, 수업 모드, 영상 플레이어
 assets/sims/common.js   공용 시뮬레이터 12종
-assets/sims/tour.js     화면 안내·유전 암호표·아미노산 성질 시뮬레이터
-tools/tours.py          NCBI 등 사이트 화면의 배치도 (page-tour 입력)
-tools/wire.py           #01~#05 모든 단계에 영상/시뮬레이터를 붙이는 스크립트
+assets/sims/tour.js     화면 안내·유전 암호표·아미노산 성질
+assets/sims/more.js     집단 빈도 막대·불일치 실험·서열 찾기
 assets/sims/abo.js      ABO 전용 시뮬레이터 4종
+tools/tours.py          NCBI 등 사이트 화면의 배치도 (page-tour 입력)
+tools/tours2.py         #06~#20 에서 쓰는 사이트 배치도 18종
+tools/wire.py           #01~#05 단계에 영상/시뮬레이터를 붙이는 스크립트
+tools/wire2.py          #06~#20 단계에 영상/시뮬레이터를 붙이는 스크립트
+tools/check.py          전체 매뉴얼을 브라우저로 열어 렌더링·콘솔 오류 확인
 data/topics.json        주제 20개 목록 (카드에 보이는 내용)
 data/primer.json        모든 매뉴얼 맨 위에 붙는 '처음이신가요?' 안내와 용어 사전
 data/manuals/<id>.json  매뉴얼 1개 = 파일 1개
@@ -86,8 +90,14 @@ tools/                  매뉴얼 JSON 생성 스크립트와 녹화 스크립�
 | `network` | 단백질 상호작용 네트워크 |
 | `page-tour` | 사이트 화면 배치도. 번호를 눌러 어디를 봐야 하는지 익힘 |
 | `codon-table` | 유전 암호표 (코돈 ↔ 아미노산) |
-| `aa-props` | 아미노산 두 개의 곁사슬·전하·친수성 비교 |
+| `aa-props` | 아미노산 두 개의 곁사슬·전하·친수성 비교 (16종) |
+| `seq-find` | 서열에서 짧은 패턴(모티프) 찾기 — 위치와 설명 표시 |
+| `bars` | 집단별 빈도·점수 막대그래프. 막대를 누르면 해설 |
+| `mismatch` | 가이드 RNA에 불일치를 넣어 Cas9 결합 여부 판단 |
 | `abo-*` | ABO 전용 4종 |
+
+모든 단계(104개)에 영상 또는 시뮬레이터가 하나씩 붙어 있습니다.
+붙은 상태는 `python3 tools/check.py`로 확인합니다.
 
 ## 매뉴얼 추가·수정
 
@@ -98,12 +108,29 @@ python3 build_abo.py       # data/manuals/abo.json 생성
 `tools/mk.py`의 `save()`가 JSON을 쓰고 `set_ready()`가 topics.json의 상태를 바꿉니다.
 새 주제는 `data/topics.json`에 항목을 추가하고 `status`를 `soon` → `ready`로 바꾸면 카드가 활성화됩니다.
 
+## 검증
+
+```
+cd tools
+python3 check.py
+```
+20개 매뉴얼을 실제 브라우저(Chromium)로 모두 열어, 시뮬레이터가 빈 채로 남지 않는지,
+3D 구조가 실패하지 않는지, 콘솔 오류가 없는지, 수업 모드가 열리는지 확인합니다.
+
 ## 화면 녹화
 
 ```
 cd tools
-python3 record.py abo-expasy
+python3 record.py abo-expasy          # 하나만
+python3 record.py                      # 전부
 ```
+대본은 `tools/scripts_*.py`에 있고 `@script('이름')`으로 등록합니다.
+`record.py`가 3단계로 다듬습니다 — 대본의 명시적 `dead()` 구간 삭제 → 정지 화면 2초 초과분 삭제
+→ 챕터 사이 간격 3초 초과분 삭제. 결과는 보통 10~20초입니다.
+
+`www.ncbi.nlm.nih.gov`는 자동화 접속을 차단하므로 녹화할 수 없습니다
+(Primer-BLAST, ClinVar, dbSNP, Gene, ORFfinder). 이들은 `page-tour` 배치도로 대신합니다.
+`blast.ncbi.nlm.nih.gov`는 녹화됩니다.
 완성 영상은 **1분 이내**가 되도록 세 단계로 다듬습니다(실제로는 12~21초).
 1. 대본에서 `r.dead(...)`로 감싼 대기 구간을 통째로 잘라냅니다(서버 계산 대기 등).
 2. `freezedetect`로 화면이 실제로 멈춘 구간을 찾아 2.0초까지만 남깁니다.

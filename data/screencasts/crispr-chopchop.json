@@ -1,0 +1,27 @@
+{
+ "file": "data/screencasts/crispr-chopchop.mp4",
+ "poster": "data/screencasts/crispr-chopchop.jpg",
+ "duration": 14.8,
+ "chapters": [
+  {
+   "t": 1.6,
+   "label": "시작"
+  },
+  {
+   "t": 3.6,
+   "label": "① 유전자 입력"
+  },
+  {
+   "t": 6.6,
+   "label": "② 설정"
+  },
+  {
+   "t": 8.7,
+   "label": "③ 설계 실행"
+  },
+  {
+   "t": 11.7,
+   "label": "④ 결과 읽기"
+  }
+ ]
+}

@@ -86,7 +86,17 @@
        "q": "R 프라이머 GGGCAGATTGTGTGGACAGG의 역상보 서열은?",
        "a": "CCTGTCCACACAATCTGCCC. 이 서열이 GFP 위 가닥에 있습니다."
       }
-     ]
+     ],
+     "sim": {
+      "id": "translator",
+      "title": "역상보를 직접 만들어 보기",
+      "hint": "R 프라이머가 뜬 자리의 <b>원본(+) 가닥</b> 22염기입니다. 아래 ‘3′→5′ 읽기틀’ 줄이 바로 반대 가닥입니다. R 프라이머가 이 서열을 거꾸로 뒤집고 상보 염기로 바꾼 것(역상보)인지 눈으로 맞춰 보세요.",
+      "opts": {
+       "seq": "GGAAGCGTTCAACTAGCAGACC",
+       "reverse": true,
+       "mutate": false
+      }
+     }
     },
     {
      "id": "design",
@@ -97,7 +107,29 @@
       "GFP 주형의 다른 구간에서 20염기를 골라 F로 넣어 봅니다.",
       "모든 칸이 초록이 될 때까지 위치를 조정합니다.",
       "산물 크기가 300~600 bp가 되도록 R도 바꿔 봅니다."
-     ]
+     ],
+     "sim": {
+      "id": "seq-find",
+      "title": "내 프라이머가 GFP 안에서 어디에 붙는지 찾기",
+      "hint": "GFP CDS 717염기 전체입니다. 아래 버튼으로 프라이머 서열을 넣으면 <b>붙는 자리와 위치 번호</b>가 나옵니다. F는 그대로 찾히지만 R은 그대로는 안 찾힙니다 — 왜 그런지 생각해 보세요(바로 앞 단계의 역상보).",
+      "opts": {
+       "seq": "ATGAGTAAAGGAGAAGAACTTTTCACTGGAGTTGTCCCAATTCTTGTTGAATTAGATGGTGATGTTAATGGGCACAAATTTTCTGTCAGTGGAGAGGGTGAAGGTGATGCAACATACGGAAAACTTACCCTTAAATTTATTTGCACTACTGGAAAACTACCTGTTCCATGGCCAACACTTGTCACTACTTTCTCTTATGGTGTTCAATGCTTTTCAAGATACCCAGATCATATGAAACAGCATGACTTTTTCAAGAGTGCCATGCCCGAAGGTTATGTACAGGAAAGAACTATATTTTTCAAAGATGACGGGAACTACAAGACACGTGCTGAAGTCAAGTTTGAAGGTGATACCCTTGTTAATAGAATCGAGTTAAAAGGTATTGATTTTAAAGAAGATGGAAACATTCTTGGACACAAATTGGAATACAACTATAACTCACACAATGTATACATCATGGCAGACAAACAAAAGAATGGAATCAAAGTTAACTTCAAAATTAGACACAACATTGAAGATGGAAGCGTTCAACTAGCAGACCATTATCAACAAAATACTCCAATTGGCGATGGCCCTGTCCTTTTACCAGACAACCATTACCTGTCCACACAATCTGCCCTTTCGAAAGATCCCAACGAAAAGAGAGACCACATGGTCCTTCTTGAGTTTGTAACAGCTGCTGGGATTACACATGGCATGGATGAACTATACAAATAA",
+       "motif": "AGTGGAGAGGGTGAAGGTGATG",
+       "name": "GFP CDS (M62653)",
+       "presets": [
+        "AGTGGAGAGGGTGAAGGTGATG",
+        "GGAAGCGTTCAACTAGCAGACC",
+        "GGTCTGCTAGTTGAACGCTTCC",
+        "ATGAGTAAAGGAGAAGAACTT"
+       ],
+       "notes": {
+        "AGTGGAGAGGGTGAAGGTGATG": "F 프라이머입니다. <b>88번</b>에서 시작합니다. 한 곳에서만 찾히므로 특이적입니다.",
+        "GGAAGCGTTCAACTAGCAGACC": "R 프라이머의 <b>역상보, 즉 원본 가닥에서의 모습</b>입니다. <b>520~541번</b>에 있습니다.",
+        "GGTCTGCTAGTTGAACGCTTCC": "R 프라이머를 그대로 넣으면 <b>찾히지 않습니다.</b> R은 반대 가닥에 붙기 때문입니다 — 이것이 역상보를 이해했는지 확인하는 시험입니다.",
+        "ATGAGTAAAGGAGAAGAACTT": "CDS의 맨 앞(시작 코돈 ATG부터)입니다. 1번에서 찾힙니다."
+       }
+      }
+     }
     }
    ]
   },
@@ -139,7 +171,70 @@
        "q": "특이성 검사에서 사람 mRNA를 고른 이유는?",
        "a": "사람 세포에 넣은 GFP 유전자를 검출할 때 사람 유전자가 잘못 증폭되지 않는지 확인하기 위해서입니다."
       }
-     ]
+     ],
+     "sim": {
+      "id": "page-tour",
+      "title": "먼저 보기: Primer-BLAST 화면",
+      "hint": "칸이 많아 보이지만 실제로 손댈 곳은 네 군데입니다. 번호를 눌러 확인하세요.",
+      "opts": {
+       "w": 650,
+       "h": 380,
+       "title": "Primer-BLAST",
+       "bg": "<style>.mk{font:12px sans-serif;fill:#5a6a64}.mkb{font:600 12.5px sans-serif;fill:#13201b}.mkw{font:600 12px sans-serif;fill:#fff}.mkm{font:11px monospace;fill:#5a6a64}</style><rect x=\"0\" y=\"0\" width=\"650\" height=\"380\" fill=\"#fbfcfc\"/><rect x=\"0\" y=\"0\" width=\"650\" height=\"34\" fill=\"#0b6e69\"/><text class=\"mkw\" x=\"10\" y=\"21.0\">NCBI   Primer designing tool (Primer-BLAST)</text><rect x=\"16\" y=\"46\" width=\"618\" height=\"76\" rx=\"4\" fill=\"#fff\" stroke=\"#d3dcd8\"/><text class=\"mkb\" x=\"25\" y=\"63\">PCR Template</text><rect x=\"26\" y=\"70\" width=\"598\" height=\"44\" rx=\"4\" fill=\"#fff\" stroke=\"#9fb0aa\"/><text class=\"mkm\" x=\"34\" y=\"86\">ATGAGTAAAGGAGAAGAACTTTTCACTGGAGTTGTCCCAATTCTTGTTGAATTAGATGGT…</text><rect x=\"16\" y=\"132\" width=\"618\" height=\"60\" rx=\"4\" fill=\"#fff\" stroke=\"#d3dcd8\"/><text class=\"mkb\" x=\"25\" y=\"149\">Primer Parameters</text><rect x=\"26\" y=\"156\" width=\"170\" height=\"26\" rx=\"4\" fill=\"#fff\" stroke=\"#9fb0aa\"/><text class=\"mkm\" x=\"34\" y=\"172\">PCR product size  Min 300</text><rect x=\"206\" y=\"156\" width=\"150\" height=\"26\" rx=\"4\" fill=\"#fff\" stroke=\"#9fb0aa\"/><text class=\"mkm\" x=\"214\" y=\"172\">Max 600</text><rect x=\"366\" y=\"156\" width=\"250\" height=\"26\" rx=\"4\" fill=\"#fff\" stroke=\"#9fb0aa\"/><text class=\"mkm\" x=\"374\" y=\"172\">Primer melting temp  57.0 ~ 63.0</text><rect x=\"16\" y=\"202\" width=\"618\" height=\"66\" rx=\"4\" fill=\"#fff\" stroke=\"#d3dcd8\"/><text class=\"mkb\" x=\"25\" y=\"219\">Primer Pair Specificity Checking Parameters</text><rect x=\"26\" y=\"228\" width=\"280\" height=\"26\" rx=\"4\" fill=\"#fff\" stroke=\"#9fb0aa\"/><text class=\"mkm\" x=\"34\" y=\"244\">Database:  Refseq mRNA</text><rect x=\"316\" y=\"228\" width=\"300\" height=\"26\" rx=\"4\" fill=\"#fff\" stroke=\"#9fb0aa\"/><text class=\"mkm\" x=\"324\" y=\"244\">Organism:  Homo sapiens</text><rect x=\"16\" y=\"278\" width=\"150\" height=\"32\" rx=\"5\" fill=\"#1c6fd1\"/><text class=\"mkw\" x=\"91.0\" y=\"298.0\" text-anchor=\"middle\">Get Primers</text><rect x=\"16\" y=\"324\" width=\"618\" height=\"44\" rx=\"4\" fill=\"#fff\" stroke=\"#d3dcd8\"/><text class=\"mkb\" x=\"25\" y=\"341\">결과: Primer pair 1</text><text class=\"mk\" x=\"26\" y=\"358\">Forward  CTGTCAGTGGAGAGGGTGAAG   Tm 59.4   GC% 57.1   Product length 420</text>",
+       "steps": [
+        {
+         "box": [
+          26,
+          70,
+          598,
+          44
+         ],
+         "t": "PCR Template",
+         "d": "증폭하고 싶은 구간이 들어 있는 서열을 붙여 넣습니다. 등록번호만 넣어도 됩니다."
+        },
+        {
+         "box": [
+          26,
+          148,
+          330,
+          34
+         ],
+         "t": "산물 크기 범위",
+         "d": "원하는 PCR 산물 길이입니다. 전기영동으로 확인하기 좋은 <b>300~600 bp</b>가 수업에 적당합니다."
+        },
+        {
+         "box": [
+          366,
+          148,
+          250,
+          34
+         ],
+         "t": "Tm 범위",
+         "d": "프라이머가 붙는 온도 범위입니다. 기본값(약 57~63°C)을 그대로 두면 됩니다. 두 프라이머의 Tm이 비슷해야 한다는 조건도 자동으로 맞춰 줍니다."
+        },
+        {
+         "box": [
+          16,
+          202,
+          618,
+          66
+         ],
+         "t": "특이성 검사 — 이것이 핵심",
+         "d": "설계한 프라이머가 <b>엉뚱한 유전자에도 붙는지</b> 자동으로 BLAST 검색합니다. Organism을 Homo sapiens로 두면 사람 유전체에서 비특이 증폭이 생기는지 확인해 줍니다."
+        },
+        {
+         "box": [
+          16,
+          324,
+          618,
+          44
+         ],
+         "t": "결과 읽기",
+         "d": "쌍마다 <b>서열 · Tm · GC% · 산물 길이</b>가 나옵니다. 위에 있을수록 조건을 잘 만족한 쌍입니다. 시뮬레이터에 넣어 숫자를 직접 확인해 보세요."
+        }
+       ]
+      }
+     }
     },
     {
      "id": "check",
@@ -150,7 +245,17 @@
       "Primer pair 1의 F, R을 1차시 시뮬레이터에 넣습니다.",
       "산물 크기가 Primer-BLAST 값과 같은지 확인합니다.",
       "Tm 값이 조금 다른 이유(계산식 차이)를 토의합니다."
-     ]
+     ],
+     "sim": {
+      "id": "primer-check",
+      "title": "자동 설계 결과를 내 손으로 검산하기",
+      "hint": "Primer-BLAST가 내놓은 1위 쌍이 이미 들어 있습니다. [검사] 결과를 읽어 보세요 — F는 Tm 58.4°C·GC 54.5%, R은 Tm 58.6°C·GC 54.5%로 <b>Tm 차이가 0.2°C</b>뿐이고 둘 다 3′끝이 G/C이며, 산물은 <b>454bp</b>입니다. 값을 일부러 망쳐 보세요: R의 뒤쪽 10글자를 지우면 Tm이 뚝 떨어지고, F를 AAAATTTAAATTTAAATTTAAA로 바꾸면 GC가 0%가 되어 경고가 뜹니다. 자동 설계를 믿더라도 <b>왜 통과했는지는 설명할 수 있어야</b> 합니다.",
+      "opts": {
+       "template": "ATGAGTAAAGGAGAAGAACTTTTCACTGGAGTTGTCCCAATTCTTGTTGAATTAGATGGTGATGTTAATGGGCACAAATTTTCTGTCAGTGGAGAGGGTGAAGGTGATGCAACATACGGAAAACTTACCCTTAAATTTATTTGCACTACTGGAAAACTACCTGTTCCATGGCCAACACTTGTCACTACTTTCTCTTATGGTGTTCAATGCTTTTCAAGATACCCAGATCATATGAAACAGCATGACTTTTTCAAGAGTGCCATGCCCGAAGGTTATGTACAGGAAAGAACTATATTTTTCAAAGATGACGGGAACTACAAGACACGTGCTGAAGTCAAGTTTGAAGGTGATACCCTTGTTAATAGAATCGAGTTAAAAGGTATTGATTTTAAAGAAGATGGAAACATTCTTGGACACAAATTGGAATACAACTATAACTCACACAATGTATACATCATGGCAGACAAACAAAAGAATGGAATCAAAGTTAACTTCAAAATTAGACACAACATTGAAGATGGAAGCGTTCAACTAGCAGACCATTATCAACAAAATACTCCAATTGGCGATGGCCCTGTCCTTTTACCAGACAACCATTACCTGTCCACACAATCTGCCCTTTCGAAAGATCCCAACGAAAAGAGAGACCACATGGTCCTTCTTGAGTTTGTAACAGCTGCTGGGATTACACATGGCATGGATGAACTATACAAATAA",
+       "fwd": "AGTGGAGAGGGTGAAGGTGATG",
+       "rev": "GGTCTGCTAGTTGAACGCTTCC"
+      }
+     }
     }
    ]
   }
@@ -233,6 +338,8 @@
   ]
  },
  "scripts": [
-  "assets/sims/common.js"
+  "assets/sims/common.js",
+  "assets/sims/tour.js",
+  "assets/sims/more.js"
  ]
 }

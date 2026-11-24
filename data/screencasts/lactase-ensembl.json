@@ -1,0 +1,23 @@
+{
+ "file": "data/screencasts/lactase-ensembl.mp4",
+ "poster": "data/screencasts/lactase-ensembl.jpg",
+ "duration": 12.5,
+ "chapters": [
+  {
+   "t": 2.4,
+   "label": "시작"
+  },
+  {
+   "t": 4.4,
+   "label": "① 표 찾기"
+  },
+  {
+   "t": 6.4,
+   "label": "② 빈도 비교"
+  },
+  {
+   "t": 9.4,
+   "label": "③ 차이 확인"
+  }
+ ]
+}

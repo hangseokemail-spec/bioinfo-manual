@@ -324,7 +324,7 @@ def script(name):
 if __name__ == '__main__':
     import importlib
     R = importlib.import_module('record')   # 대본은 이 모듈에 등록된다
-    for mod in ('scripts_abo', 'scripts_seq'):
+    for mod in ('scripts_abo', 'scripts_seq', 'scripts_more', 'scripts_phylo'):
         try:
             importlib.import_module(mod)
         except ModuleNotFoundError:

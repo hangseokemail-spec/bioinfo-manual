@@ -70,7 +70,75 @@
        "q": "TP53과 직접 연결된 단백질을 5개 적으세요.",
        "a": "예: MDM2, CDKN1A(p21), ATM, BAX, CHEK2, EP300 등"
       }
-     ]
+     ],
+     "sim": {
+      "id": "page-tour",
+      "title": "먼저 보기: STRING 화면과 가장 흔한 실수",
+      "hint": "Organism을 비워 두는 실수가 가장 많습니다. 번호를 눌러 확인하세요.",
+      "opts": {
+       "w": 650,
+       "h": 360,
+       "title": "STRING",
+       "bg": "<style>.mk{font:12px sans-serif;fill:#5a6a64}.mkb{font:600 12.5px sans-serif;fill:#13201b}.mkw{font:600 12px sans-serif;fill:#fff}.mkm{font:11px monospace;fill:#5a6a64}</style><rect x=\"0\" y=\"0\" width=\"650\" height=\"360\" fill=\"#fbfcfc\"/><rect x=\"0\" y=\"0\" width=\"650\" height=\"34\" fill=\"#0b6e69\"/><text class=\"mkw\" x=\"10\" y=\"21.0\">STRING   functional protein association networks</text><rect x=\"16\" y=\"46\" width=\"618\" height=\"76\" rx=\"4\" fill=\"#fff\" stroke=\"#d3dcd8\"/><text class=\"mkb\" x=\"25\" y=\"63\">Protein by Name</text><rect x=\"26\" y=\"72\" width=\"280\" height=\"26\" rx=\"4\" fill=\"#fff\" stroke=\"#9fb0aa\"/><text class=\"mkm\" x=\"34\" y=\"88\">Protein Name:  TP53</text><rect x=\"316\" y=\"72\" width=\"300\" height=\"26\" rx=\"4\" fill=\"#fff\" stroke=\"#9fb0aa\"/><text class=\"mkm\" x=\"324\" y=\"88\">Organism:  Homo sapiens</text><rect x=\"16\" y=\"132\" width=\"110\" height=\"30\" rx=\"5\" fill=\"#1c6fd1\"/><text class=\"mkw\" x=\"71.0\" y=\"151.0\" text-anchor=\"middle\">SEARCH</text><rect x=\"16\" y=\"174\" width=\"618\" height=\"108\" rx=\"4\" fill=\"#fff\" stroke=\"#d3dcd8\"/><text class=\"mkb\" x=\"25\" y=\"191\">네트워크 그림</text><text class=\"mk\" x=\"300\" y=\"226\">●TP53</text><text class=\"mk\" x=\"210\" y=\"208\">●MDM2</text><text class=\"mk\" x=\"390\" y=\"208\">●CDKN1A</text><text class=\"mk\" x=\"210\" y=\"262\">●ATM</text><text class=\"mk\" x=\"390\" y=\"262\">●BAX</text><rect x=\"16\" y=\"292\" width=\"150\" height=\"26\" rx=\"4\" fill=\"#eef2f0\" stroke=\"#d3dcd8\"/><text class=\"mkb\" x=\"91.0\" y=\"309.0\" text-anchor=\"middle\">Legend</text><rect x=\"170\" y=\"292\" width=\"150\" height=\"26\" rx=\"4\" fill=\"#eef2f0\" stroke=\"#d3dcd8\"/><text class=\"mkb\" x=\"245.0\" y=\"309.0\" text-anchor=\"middle\">Settings</text><rect x=\"324\" y=\"292\" width=\"150\" height=\"26\" rx=\"4\" fill=\"#eef2f0\" stroke=\"#d3dcd8\"/><text class=\"mkb\" x=\"399.0\" y=\"309.0\" text-anchor=\"middle\">Analysis</text><text class=\"mk\" x=\"16\" y=\"338\">Analysis 탭 → KEGG Pathways / GO Biological Process 표</text>",
+       "steps": [
+        {
+         "box": [
+          26,
+          72,
+          280,
+          26
+         ],
+         "t": "단백질 이름",
+         "d": "유전자 이름을 넣습니다(TP53). 여러 개를 한꺼번에 넣으려면 왼쪽 메뉴의 <b>Multiple proteins</b>를 씁니다."
+        },
+        {
+         "box": [
+          316,
+          72,
+          300,
+          26
+         ],
+         "t": "Organism — 빠뜨리기 쉬움",
+         "d": "비워 두면 다른 생물의 같은 이름 단백질이 섞여 나옵니다. <b>Homo sapiens</b>를 꼭 지정하세요. 가장 흔한 실수입니다."
+        },
+        {
+         "box": [
+          16,
+          174,
+          618,
+          108
+         ],
+         "t": "네트워크 그림",
+         "d": "동그라미가 단백질, 선이 관계입니다. <b>선이 굵을수록 근거가 강합니다.</b> 동그라미를 끌어 옮길 수 있고, 선에 마우스를 올리면 무슨 근거인지 나옵니다(실험·같은 경로·논문 동시 등장 등)."
+        },
+        {
+         "box": [
+          324,
+          292,
+          150,
+          26
+         ],
+         "t": "Analysis 탭 — 오늘의 목표",
+         "d": "네트워크 아래에 있습니다. 여기서 <b>기능 농축 분석</b> 표를 봅니다. 내 유전자 목록에 어떤 경로가 우연보다 많이 들어 있는지 통계로 알려 줍니다."
+        },
+        {
+         "box": [
+          16,
+          318,
+          540,
+          24
+         ],
+         "t": "농축 분석 표에서 볼 것",
+         "d": "<b>strength</b>는 얼마나 많이 몰려 있는지, <b>FDR</b>(false discovery rate)은 우연일 확률입니다. FDR이 작을수록 의미 있습니다. 보통 0.05보다 작은 것만 봅니다."
+        }
+       ]
+      }
+     },
+     "video": {
+      "name": "string-tp53",
+      "title": "STRING에서 TP53 네트워크 만들기",
+      "note": "실제로 TP53과 Homo sapiens를 넣고 네트워크를 받는 과정입니다."
+     }
     },
     {
      "id": "read",
@@ -225,7 +293,54 @@
        "q": "기능 농축 분석은 무엇을 하는 분석인가요?",
        "a": "내가 가진 유전자 목록에 어떤 기능·경로가 우연보다 많이 들어 있는지 통계로 찾아 주는 분석입니다. 수십 개의 유전자 목록을 한 문장으로 요약하는 데 씁니다."
       }
-     ]
+     ],
+     "sim": {
+      "id": "bars",
+      "title": "실제 농축 분석 결과 (TP53 네트워크 16개 유전자)",
+      "hint": "STRING API로 실제 조회한 결과입니다. 분석에 넣은 유전자는 16개(AURKA, CREBBP, CSNK2A1, CUL9, DDX5, EP300 등)입니다. 막대 길이는 <b>−log₁₀(FDR)</b>로, 길수록 우연일 확률이 낮습니다. 막대를 눌러 숫자의 뜻을 보세요.",
+      "opts": {
+       "max": 10,
+       "unit": "",
+       "items": [
+        {
+         "t": "Regulation of cellular response to",
+         "v": 9.6,
+         "d": "내 목록의 유전자 <b>11개</b>가 이 묶음에 들어 있습니다. 사람 전체 유전자 중 이 묶음에 속한 것은 533개입니다. FDR = 2.45e-10 — 우연히 이만큼 몰릴 확률입니다. (GO 생물학적 과정)"
+        },
+        {
+         "t": "Cellular response to UV",
+         "v": 8.7,
+         "d": "내 목록의 유전자 <b>7개</b>가 이 묶음에 들어 있습니다. 사람 전체 유전자 중 이 묶음에 속한 것은 90개입니다. FDR = 2.23e-09 — 우연히 이만큼 몰릴 확률입니다. (GO 생물학적 과정)"
+        },
+        {
+         "t": "DNA damage response",
+         "v": 8.3,
+         "d": "내 목록의 유전자 <b>11개</b>가 이 묶음에 들어 있습니다. 사람 전체 유전자 중 이 묶음에 속한 것은 797개입니다. FDR = 5.36e-09 — 우연히 이만큼 몰릴 확률입니다. (GO 생물학적 과정)"
+        },
+        {
+         "t": "Regulation of signal transduction ",
+         "v": 8.2,
+         "d": "내 목록의 유전자 <b>7개</b>가 이 묶음에 들어 있습니다. 사람 전체 유전자 중 이 묶음에 속한 것은 118개입니다. FDR = 6.23e-09 — 우연히 이만큼 몰릴 확률입니다. (GO 생물학적 과정)"
+        },
+        {
+         "t": "FoxO signaling pathway",
+         "v": 8.8,
+         "d": "내 목록의 유전자 <b>7개</b>가 이 묶음에 들어 있습니다. 사람 전체 유전자 중 이 묶음에 속한 것은 129개입니다. FDR = 1.75e-09 — 우연히 이만큼 몰릴 확률입니다. (KEGG 경로)"
+        },
+        {
+         "t": "MicroRNAs in cancer",
+         "v": 8.4,
+         "d": "내 목록의 유전자 <b>7개</b>가 이 묶음에 들어 있습니다. 사람 전체 유전자 중 이 묶음에 속한 것은 162개입니다. FDR = 4.41e-09 — 우연히 이만큼 몰릴 확률입니다. (KEGG 경로)"
+        },
+        {
+         "t": "Viral carcinogenesis",
+         "v": 8.1,
+         "d": "내 목록의 유전자 <b>7개</b>가 이 묶음에 들어 있습니다. 사람 전체 유전자 중 이 묶음에 속한 것은 186개입니다. FDR = 7.78e-09 — 우연히 이만큼 몰릴 확률입니다. (KEGG 경로)"
+        }
+       ],
+       "intro": "농축 분석이 묻는 것은 하나입니다: <b>“내 유전자 목록에 특정 기능의 유전자가 우연보다 많이 들어 있나?”</b> 보통 <b>FDR &lt; 0.05</b>(−log₁₀ 기준 1.3 이상)만 의미 있다고 봅니다. 아래 항목은 모두 7 이상이므로 매우 강한 결과입니다. 다만 주의: TP53으로 검색해서 얻은 목록이니 ‘p53 관련 기능’이 나오는 것은 <b>당연합니다</b>. 농축 분석이 진짜 힘을 쓰는 곳은 실험으로 얻은 <b>예상 밖의 유전자 목록</b>입니다."
+      }
+     }
     }
    ]
   }
@@ -273,6 +388,8 @@
   ]
  },
  "scripts": [
-  "assets/sims/common.js"
+  "assets/sims/common.js",
+  "assets/sims/tour.js",
+  "assets/sims/more.js"
  ]
 }

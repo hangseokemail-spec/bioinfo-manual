@@ -228,7 +228,46 @@
        "q": "이부프로펜이 위장 장애를 일으킬 수 있는 이유는?",
        "a": "COX-1도 함께 막기 때문입니다. COX-1은 위 점막을 보호하는 물질을 만드는 데 관여합니다."
       }
-     ]
+     ],
+     "sim": {
+      "id": "seq-align",
+      "title": "선택성을 만드는 아미노산 두 개 찾기",
+      "hint": "사람 COX-1과 COX-2의 단백질 서열을 정렬한 결과 중, 약이 들어가는 주머니 입구 부근 31칸입니다. 노란 칸이 다른 자리입니다. 그중 <b>11번째 칸과 21번째 칸</b>이 COX-2 선택성 약을 만들 수 있게 해 준 자리입니다.",
+      "opts": {
+       "seqs": [
+        {
+         "name": "COX-1",
+         "seq": "FYPGLLLEKCHPNSIFGESMIEIGAPFSLKG"
+        },
+        {
+         "name": "COX-2",
+         "seq": "LYPALLVEKPRPDAIFGETMVEVGAPFSLKG"
+        }
+       ],
+       "start": [
+        1,
+        1
+       ],
+       "width": 31,
+       "highlight": [
+        1,
+        4,
+        7,
+        10,
+        11,
+        13,
+        14,
+        19,
+        21,
+        23
+       ],
+       "intro": "COX-1과 COX-2는 전체적으로 많이 닮았지만, 약이 들어가는 주머니에서 딱 두 자리가 다릅니다. <b>고전 번호로 513번</b>: COX-1은 His(H), COX-2는 Arg(R) — 더 크고 양전하를 띱니다. <b>523번</b>: COX-1은 Ile(I), COX-2는 Val(V) — Val이 더 작습니다. 523번이 작아진 덕분에 COX-2에는 <b>옆으로 난 곁주머니</b>가 열리고, 513번 Arg가 그 안에서 붙잡아 줍니다. 셀레콕시브 같은 COX-2 선택성 약은 바로 이 곁주머니에 들어가는 돌출부를 달고 있어서, 곁주머니가 없는 COX-1에는 잘 안 들어갑니다. 이부프로펜은 그런 돌출부가 없어 양쪽을 다 막습니다.",
+       "notes": {
+        "11": "COX-1 His513 → COX-2 <b>Arg513</b>. 곁주머니 안에서 약을 붙잡는 양전하 손입니다.",
+        "21": "COX-1 Ile523 → COX-2 <b>Val523</b>. 한 탄소만큼 작아져 곁주머니 입구가 열립니다."
+       }
+      }
+     }
     }
    ]
   },
@@ -266,7 +305,70 @@
        "q": "도킹 전에 구조에서 원래 들어 있던 이부프로펜을 제거해야 하는 이유는?",
        "a": "답이 들어 있는 상태로 시험을 보는 셈이 되기 때문입니다. 공정하게 평가하려면 빈 주머니에 다시 넣어 봐야 합니다."
       }
-     ]
+     ],
+     "sim": {
+      "id": "page-tour",
+      "title": "먼저 보기: SwissDock 화면과 ‘원래 약 제거’ 체크",
+      "hint": "체크 하나를 빠뜨리면 실습 전체가 의미를 잃습니다. 번호를 눌러 꼭 확인하세요.",
+      "opts": {
+       "w": 640,
+       "h": 360,
+       "title": "SwissDock",
+       "bg": "<style>.mk{font:12px sans-serif;fill:#5a6a64}.mkb{font:600 12.5px sans-serif;fill:#13201b}.mkw{font:600 12px sans-serif;fill:#fff}.mkm{font:11px monospace;fill:#5a6a64}</style><rect x=\"0\" y=\"0\" width=\"640\" height=\"360\" fill=\"#fbfcfc\"/><rect x=\"0\" y=\"0\" width=\"640\" height=\"34\" fill=\"#0b6e69\"/><text class=\"mkw\" x=\"10\" y=\"21.0\">SwissDock</text><rect x=\"16\" y=\"46\" width=\"618\" height=\"76\" rx=\"4\" fill=\"#fff\" stroke=\"#d3dcd8\"/><text class=\"mkb\" x=\"25\" y=\"63\">Target (표적 단백질)</text><rect x=\"26\" y=\"72\" width=\"200\" height=\"26\" rx=\"4\" fill=\"#fff\" stroke=\"#9fb0aa\"/><text class=\"mkm\" x=\"34\" y=\"88\">PDB ID:  4PH9</text><rect x=\"236\" y=\"72\" width=\"230\" height=\"26\" rx=\"4\" fill=\"#fff\" stroke=\"#9fb0aa\"/><text class=\"mkm\" x=\"244\" y=\"88\">또는 파일 업로드</text><text class=\"mk\" x=\"26\" y=\"112\">☑ Remove existing ligands  (원래 들어 있던 약을 빼기)</text><rect x=\"16\" y=\"132\" width=\"618\" height=\"72\" rx=\"4\" fill=\"#fff\" stroke=\"#d3dcd8\"/><text class=\"mkb\" x=\"25\" y=\"149\">Ligand (붙일 분자)</text><rect x=\"26\" y=\"158\" width=\"380\" height=\"26\" rx=\"4\" fill=\"#fff\" stroke=\"#9fb0aa\"/><text class=\"mkm\" x=\"34\" y=\"174\">SMILES:  CC(C)Cc1ccc(cc1)C(C)C(=O)O</text><rect x=\"416\" y=\"158\" width=\"200\" height=\"26\" rx=\"4\" fill=\"#fff\" stroke=\"#9fb0aa\"/><text class=\"mkm\" x=\"424\" y=\"174\">또는 이름으로 검색</text><rect x=\"16\" y=\"214\" width=\"618\" height=\"64\" rx=\"4\" fill=\"#fff\" stroke=\"#d3dcd8\"/><text class=\"mkb\" x=\"25\" y=\"231\">Docking method</text><rect x=\"26\" y=\"240\" width=\"240\" height=\"24\" fill=\"#f6f8f7\" stroke=\"#e5eae8\"/><text class=\"mkm\" x=\"34\" y=\"256.0\">◉ AutoDock Vina  (빠름)</text><rect x=\"276\" y=\"240\" width=\"240\" height=\"24\" fill=\"#f6f8f7\" stroke=\"#e5eae8\"/><text class=\"mkm\" x=\"284\" y=\"256.0\">○ Attracting Cavities  (정확)</text><rect x=\"16\" y=\"290\" width=\"130\" height=\"32\" rx=\"5\" fill=\"#1c6fd1\"/><text class=\"mkw\" x=\"81.0\" y=\"310.0\" text-anchor=\"middle\">Submit</text><text class=\"mk\" x=\"16\" y=\"346\">결과: 자세마다 결합 에너지(kcal/mol)가 점수 순으로</text>",
+       "steps": [
+        {
+         "box": [
+          26,
+          72,
+          200,
+          26
+         ],
+         "t": "표적 넣기",
+         "d": "PDB ID를 넣으면 구조를 가져옵니다. 내가 만든 모델 파일을 올릴 수도 있습니다(#20에서 그렇게 합니다)."
+        },
+        {
+         "box": [
+          26,
+          94,
+          400,
+          22
+         ],
+         "t": "원래 리간드 제거 — 꼭 확인",
+         "d": "4PH9에는 이미 이부프로펜이 들어 있습니다. <b>빼지 않으면 답이 적힌 시험지</b>를 푸는 셈이 됩니다. 공정하게 평가하려면 빈 주머니에 다시 넣어야 합니다."
+        },
+        {
+         "box": [
+          26,
+          158,
+          380,
+          26
+         ],
+         "t": "리간드 넣기",
+         "d": "<b>SMILES</b>는 분자 구조를 글자로 적는 표준 표기법입니다. 매뉴얼의 복사 버튼에 준비되어 있습니다. 이름으로 검색해도 됩니다."
+        },
+        {
+         "box": [
+          26,
+          232,
+          490,
+          32
+         ],
+         "t": "도킹 방법",
+         "d": "<b>AutoDock Vina</b>는 빠르고, <b>Attracting Cavities</b>는 더 정확하지만 오래 걸립니다. 수업에서는 Vina를 권합니다."
+        },
+        {
+         "box": [
+          16,
+          326,
+          500,
+          22
+         ],
+         "t": "결과",
+         "d": "여러 <b>자세(pose)</b>가 점수 순으로 나옵니다. 결합 에너지는 <b>음수가 클수록</b> 강한 결합 예측입니다. 다만 점수가 좋아도 자세가 틀릴 수 있어, 실제 구조와 비교해 채점해야 합니다."
+        }
+       ]
+      }
+     }
     },
     {
      "id": "judge",
@@ -418,6 +520,8 @@
   ]
  },
  "scripts": [
-  "assets/sims/common.js"
+  "assets/sims/common.js",
+  "assets/sims/tour.js",
+  "assets/sims/more.js"
  ]
 }

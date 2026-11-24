@@ -1,0 +1,27 @@
+{
+ "file": "data/screencasts/rrna-blast.mp4",
+ "poster": "data/screencasts/rrna-blast.jpg",
+ "duration": 16.2,
+ "chapters": [
+  {
+   "t": 1.7,
+   "label": "시작"
+  },
+  {
+   "t": 4.1,
+   "label": "① 서열 넣기"
+  },
+  {
+   "t": 7.1,
+   "label": "② 16S DB 고르기"
+  },
+  {
+   "t": 10.1,
+   "label": "③ 검색"
+  },
+  {
+   "t": 13.1,
+   "label": "④ 결과 읽기"
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "file": "data/screencasts/restriction-neb.mp4",
+ "poster": "data/screencasts/restriction-neb.jpg",
+ "duration": 15.7,
+ "chapters": [
+  {
+   "t": 1.6,
+   "label": "시작"
+  },
+  {
+   "t": 3.6,
+   "label": "① 서열 넣기"
+  },
+  {
+   "t": 6.6,
+   "label": "② 원형 설정"
+  },
+  {
+   "t": 9.6,
+   "label": "③ 제출"
+  },
+  {
+   "t": 12.6,
+   "label": "④ 절단 지도"
+  }
+ ]
+}

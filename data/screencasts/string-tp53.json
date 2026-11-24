@@ -1,0 +1,27 @@
+{
+ "file": "data/screencasts/string-tp53.mp4",
+ "poster": "data/screencasts/string-tp53.jpg",
+ "duration": 18.1,
+ "chapters": [
+  {
+   "t": 3.0,
+   "label": "시작"
+  },
+  {
+   "t": 6.0,
+   "label": "① 이름 넣기"
+  },
+  {
+   "t": 9.0,
+   "label": "② 생물 지정"
+  },
+  {
+   "t": 12.0,
+   "label": "③ 검색"
+  },
+  {
+   "t": 15.0,
+   "label": "④ 결과"
+  }
+ ]
+}

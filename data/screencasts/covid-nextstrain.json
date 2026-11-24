@@ -1,0 +1,23 @@
+{
+ "file": "data/screencasts/covid-nextstrain.mp4",
+ "poster": "data/screencasts/covid-nextstrain.jpg",
+ "duration": 14.2,
+ "chapters": [
+  {
+   "t": 2.4,
+   "label": "시작"
+  },
+  {
+   "t": 5.2,
+   "label": "① 계통수 읽기"
+  },
+  {
+   "t": 8.2,
+   "label": "② Color By"
+  },
+  {
+   "t": 11.2,
+   "label": "③ 501번 보기"
+  }
+ ]
+}

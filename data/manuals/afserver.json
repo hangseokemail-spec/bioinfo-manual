@@ -70,7 +70,80 @@
        "q": "이 서비스를 쓸 때 지켜야 할 조건은?",
        "a": "비상업적 연구·교육 목적으로만 사용하고, 결과를 쓸 때는 출처를 밝혀야 합니다."
       }
-     ]
+     ],
+     "sim": {
+      "id": "page-tour",
+      "title": "먼저 보기: AlphaFold Server 화면",
+      "hint": "로그인 뒤 화면 구성과 하루 사용 한도를 먼저 확인하세요. 번호를 눌러 보세요.",
+      "opts": {
+       "w": 640,
+       "h": 380,
+       "title": "AlphaFold Server",
+       "bg": "<style>.mk{font:12px sans-serif;fill:#5a6a64}.mkb{font:600 12.5px sans-serif;fill:#13201b}.mkw{font:600 12px sans-serif;fill:#fff}.mkm{font:11px monospace;fill:#5a6a64}</style><rect x=\"0\" y=\"0\" width=\"640\" height=\"380\" fill=\"#fbfcfc\"/><rect x=\"0\" y=\"0\" width=\"640\" height=\"34\" fill=\"#0b6e69\"/><text class=\"mkw\" x=\"10\" y=\"21.0\">AlphaFold Server   (구글 계정 로그인 필요)</text><rect x=\"16\" y=\"46\" width=\"618\" height=\"44\" rx=\"4\" fill=\"#fff\" stroke=\"#d3dcd8\"/><text class=\"mkb\" x=\"25\" y=\"63\">Jobs remaining today:  18 / 20</text><rect x=\"16\" y=\"100\" width=\"618\" height=\"96\" rx=\"4\" fill=\"#fff\" stroke=\"#d3dcd8\"/><text class=\"mkb\" x=\"25\" y=\"117\">Entity 1</text><rect x=\"26\" y=\"124\" width=\"150\" height=\"26\" rx=\"4\" fill=\"#fff\" stroke=\"#9fb0aa\"/><text class=\"mkm\" x=\"34\" y=\"140\">Protein ▾</text><rect x=\"186\" y=\"124\" width=\"436\" height=\"26\" rx=\"4\" fill=\"#fff\" stroke=\"#9fb0aa\"/><text class=\"mkm\" x=\"194\" y=\"140\">GIVEQCCTSICSLYQLENYCN</text><rect x=\"26\" y=\"158\" width=\"150\" height=\"26\" rx=\"4\" fill=\"#fff\" stroke=\"#9fb0aa\"/><text class=\"mkm\" x=\"34\" y=\"174\">Copies: 1</text><rect x=\"16\" y=\"206\" width=\"180\" height=\"28\" rx=\"4\" fill=\"#eef2f0\" stroke=\"#d3dcd8\"/><text class=\"mkb\" x=\"106.0\" y=\"224.0\" text-anchor=\"middle\">+ Add entity</text><rect x=\"16\" y=\"244\" width=\"618\" height=\"44\" rx=\"4\" fill=\"#fff\" stroke=\"#d3dcd8\"/><text class=\"mkb\" x=\"25\" y=\"261\">Job name</text><rect x=\"26\" y=\"262\" width=\"300\" height=\"20\" fill=\"#f6f8f7\" stroke=\"#e5eae8\"/><text class=\"mkm\" x=\"34\" y=\"276.0\">insulin_A_plus_B</text><rect x=\"16\" y=\"300\" width=\"230\" height=\"32\" rx=\"5\" fill=\"#1c6fd1\"/><text class=\"mkw\" x=\"131.0\" y=\"320.0\" text-anchor=\"middle\">Continue and preview job</text><rect x=\"260\" y=\"300\" width=\"180\" height=\"32\" rx=\"5\" fill=\"#1c6fd1\"/><text class=\"mkw\" x=\"350.0\" y=\"320.0\" text-anchor=\"middle\">Confirm and submit</text><text class=\"mk\" x=\"16\" y=\"356\">결과: pTM 0.82   ipTM 0.86   (History 탭에서 확인)</text>",
+       "steps": [
+        {
+         "box": [
+          16,
+          46,
+          618,
+          44
+         ],
+         "t": "남은 작업 수",
+         "d": "하루에 돌릴 수 있는 수가 정해져 있습니다. <b>학생 전원이 각자 돌리기는 어렵습니다</b> — 교사 계정으로 시연하거나 조별 1건으로 운영하세요."
+        },
+        {
+         "box": [
+          26,
+          124,
+          150,
+          26
+         ],
+         "t": "Entity type",
+         "d": "넣을 분자의 종류입니다. Protein · DNA · RNA · Ligand · Ion 중에서 고릅니다. 인슐린 사슬은 Protein입니다."
+        },
+        {
+         "box": [
+          186,
+          124,
+          436,
+          26
+         ],
+         "t": "서열 칸",
+         "d": "아미노산 한 글자 서열을 그대로 붙여 넣습니다. FASTA의 <b>&gt;</b> 이름표 줄은 넣지 않습니다."
+        },
+        {
+         "box": [
+          16,
+          206,
+          180,
+          28
+         ],
+         "t": "Add entity — 복합체의 핵심",
+         "d": "이 버튼을 눌러 사슬을 <b>하나 더</b> 추가하면 두 사슬을 함께 예측합니다. 따로 넣을 때와 결과가 어떻게 달라지는지가 오늘의 관찰 대상입니다."
+        },
+        {
+         "box": [
+          16,
+          300,
+          424,
+          32
+         ],
+         "t": "제출은 두 단계",
+         "d": "<b>Continue and preview job</b>으로 입력을 확인한 뒤 <b>Confirm and submit</b>을 눌러야 작업이 들어갑니다. 한 번에 제출되지 않으니 당황하지 마세요."
+        },
+        {
+         "box": [
+          16,
+          336,
+          400,
+          20
+         ],
+         "t": "결과에서 볼 숫자",
+         "d": "<b>pTM</b>은 구조 전체, <b>ipTM</b>은 사슬끼리의 배치 신뢰도입니다. 복합체에서는 ipTM이 중요하고, <b>0.8 이상이면 신뢰</b>, 0.6 미만이면 결합을 믿기 어렵습니다."
+        }
+       ]
+      }
+     }
     },
     {
      "id": "single",
@@ -103,7 +176,27 @@
        "q": "A사슬만 예측했을 때 신뢰도가 낮게 나오는 이유를 추측해 보세요.",
        "a": "인슐린의 A사슬은 혼자 있을 때 안정된 모양을 갖지 못합니다. B사슬과 이황화 결합으로 이어져야 제 모양이 됩니다. 즉 ‘혼자서는 모양이 정해지지 않는다’는 사실을 AI가 낮은 신뢰도로 표현한 것입니다."
       }
-     ]
+     ],
+     "sim": {
+      "id": "seq-find",
+      "title": "A사슬에서 시스테인(C) 찾기",
+      "hint": "사람 인슐린 A사슬 21개입니다. 버튼으로 <b>C</b>를 찾아보세요. 네 개가 나옵니다 — 시스테인끼리는 짝을 지어 <b>이황화 결합</b>을 만듭니다. 이 네 개가 누구와 짝이 되는지가 오늘의 핵심 질문입니다.",
+      "opts": {
+       "seq": "GIVEQCCTSICSLYQLENYCN",
+       "motif": "C",
+       "name": "인슐린 A사슬",
+       "presets": [
+        "C",
+        "CC",
+        "GIVEQ"
+       ],
+       "notes": {
+        "C": "6 · 7 · 11 · 20번입니다. 실험 구조(3I40)를 보면 <b>6번과 11번은 A사슬 안에서 서로</b> 짝을 짓고, <b>7번과 20번은 B사슬로 건너갑니다.</b> 즉 A사슬만 예측하면 7번과 20번의 짝을 찾을 상대가 없습니다.",
+        "CC": "6번과 7번이 나란히 붙어 있습니다. 바로 옆인데도 서로 짝을 짓지 않습니다 — 하나는 안쪽, 하나는 B사슬로 갑니다.",
+        "GIVEQ": "A사슬의 시작 부분입니다."
+       }
+      }
+     }
     },
     {
      "id": "single2",
@@ -121,7 +214,27 @@
        "q": "A사슬과 B사슬 중 어느 쪽이 혼자서도 더 안정적으로 보이나요?",
        "a": "대개 B사슬입니다. 가운데에 뚜렷한 α나선 구간이 있습니다."
       }
-     ]
+     ],
+     "sim": {
+      "id": "seq-find",
+      "title": "B사슬에서도 시스테인(C) 찾기",
+      "hint": "B사슬 30개입니다. 같은 방법으로 <b>C</b>를 찾아보세요. 이번엔 두 개뿐입니다. A사슬에서 짝이 없던 두 개와 숫자가 맞는지 확인해 보세요.",
+      "opts": {
+       "seq": "FVNQHLCGSHLVEALYLVCGERGFFYTPKT",
+       "motif": "C",
+       "name": "인슐린 B사슬",
+       "presets": [
+        "C",
+        "FVNQHL",
+        "YTPKT"
+       ],
+       "notes": {
+        "C": "7번과 19번입니다. 실험 구조에서 <b>B7 ↔ A7</b>, <b>B19 ↔ A20</b>으로 짝을 짓습니다. 결국 이황화 결합 3개 중 <b>2개가 두 사슬을 꿰매는 역할</b>입니다 — 사슬을 따로 예측하면 이 2개는 원리적으로 찾을 수 없습니다.",
+        "FVNQHL": "B사슬의 시작 부분입니다.",
+        "YTPKT": "B사슬의 끝부분입니다. 인슐린 유사체(리스프로 등)가 이 부근을 바꿔 작용 속도를 조절합니다."
+       }
+      }
+     }
     }
    ]
   },
@@ -158,7 +271,50 @@
        "q": "따로 예측할 때와 함께 예측할 때 결과가 달라진 이유는?",
        "a": "AlphaFold는 주어진 입력 안에서만 상호작용을 고려합니다. 짝이 되는 사슬을 함께 주면 그 사슬과의 결합을 고려해 더 안정된 구조를 예측합니다. 실제 세포에서도 두 사슬이 함께 있어야 인슐린이 제 모양이 됩니다."
       }
-     ]
+     ],
+     "sim": {
+      "id": "sorter",
+      "title": "따로 예측 vs 함께 예측: 무엇이 달라지나",
+      "hint": "같은 서열을 두 번 보내는 것과 한 번에 보내는 것의 차이입니다. 각 항목을 분류해 보세요.",
+      "opts": {
+       "cats": [
+        "따로 예측해도 알 수 있다",
+        "함께 예측해야 알 수 있다"
+       ],
+       "items": [
+        {
+         "text": "A사슬이 두 개의 나선으로 접힌다",
+         "answer": "따로 예측해도 알 수 있다",
+         "why": "사슬 하나 안에서의 접힘입니다. 혼자 예측해도 나옵니다."
+        },
+        {
+         "text": "A6과 A11이 이황화 결합을 만든다",
+         "answer": "따로 예측해도 알 수 있다",
+         "why": "같은 사슬 안의 짝이므로 A사슬만 예측해도 가까이 놓입니다."
+        },
+        {
+         "text": "A7과 B7이 이황화 결합을 만든다",
+         "answer": "함께 예측해야 알 수 있다",
+         "why": "서로 다른 사슬 사이입니다. 따로 예측하면 상대가 아예 화면에 없습니다."
+        },
+        {
+         "text": "두 사슬이 어떤 각도로 맞물리는가",
+         "answer": "함께 예측해야 알 수 있다",
+         "why": "바로 ipTM이 평가하는 항목입니다. 각 사슬의 pLDDT가 높아도 이것은 따로 봐야 합니다."
+        },
+        {
+         "text": "B사슬 중앙의 나선 길이",
+         "answer": "따로 예측해도 알 수 있다",
+         "why": "사슬 내부 구조입니다."
+        },
+        {
+         "text": "완성된 인슐린 분자의 전체 모양",
+         "answer": "함께 예측해야 알 수 있다",
+         "why": "두 사슬이 이황화 결합으로 꿰매져 하나의 덩어리가 된 것이 인슐린입니다. 조각을 따로 보면 알 수 없습니다."
+        }
+       ]
+      }
+     }
     },
     {
      "id": "verify",
@@ -181,7 +337,144 @@
        "q": "예측이 잘 맞았다면, 그래도 실험이 필요한 이유는?",
        "a": "예측은 ‘그럴듯한 답’이지 측정값이 아닙니다. 또 이황화 결합의 정확한 위치, 결합 세기, 호르몬 활성 같은 것은 구조만으로는 알 수 없습니다."
       }
-     ]
+     ],
+     "sim": {
+      "id": "mol3d",
+      "title": "실험 구조로 채점하기: 이황화 결합 3개 찾기",
+      "hint": "사람 인슐린 결정 구조(3I40)입니다. <b>A사슬 파랑, B사슬 초록</b>, 시스테인은 노란 막대입니다. 버튼으로 세 결합을 차례로 보세요. 두 개가 사슬 사이를 꿰매고 있는 것이 눈으로 확인됩니다. 내 예측 결과와 겹쳐 보며 ipTM 숫자가 타당했는지 판단하세요.",
+      "opts": {
+       "file": "data/structures/3I40_insulin.txt",
+       "base": {
+        "cartoon": {
+         "color": "#1971c2"
+        }
+       },
+       "styles": [
+        {
+         "sel": {
+          "chain": "B"
+         },
+         "style": {
+          "cartoon": {
+           "color": "#2b8a3e"
+          }
+         }
+        },
+        {
+         "sel": {
+          "resn": "CYS"
+         },
+         "style": {
+          "stick": {
+           "radius": 0.25,
+           "colorscheme": "yellowCarbon"
+          }
+         }
+        },
+        {
+         "sel": {
+          "resn": "CYS",
+          "elem": "S"
+         },
+         "style": {
+          "sphere": {
+           "radius": 0.55,
+           "color": "#f59f00"
+          }
+         }
+        }
+       ],
+       "views": [
+        {
+         "label": "전체 (A+B)",
+         "sel": {},
+         "zoom": 0.9
+        },
+        {
+         "label": "A6–A11 (사슬 안쪽)",
+         "sel": {
+          "chain": "A",
+          "resi": [
+           6,
+           11
+          ]
+         },
+         "zoom": 1.8
+        },
+        {
+         "label": "A7–B7 (사슬 사이)",
+         "sel": {
+          "resi": [
+           7
+          ]
+         },
+         "zoom": 1.7
+        },
+        {
+         "label": "A20–B19 (사슬 사이)",
+         "sel": {
+          "chain": [
+           "A",
+           "B"
+          ],
+          "resi": [
+           20,
+           19
+          ]
+         },
+         "zoom": 1.7
+        }
+       ],
+       "labels": [
+        {
+         "sel": {
+          "chain": "A",
+          "resi": 7,
+          "atom": "SG"
+         },
+         "text": "A7"
+        },
+        {
+         "sel": {
+          "chain": "B",
+          "resi": 7,
+          "atom": "SG"
+         },
+         "text": "B7"
+        },
+        {
+         "sel": {
+          "chain": "A",
+          "resi": 20,
+          "atom": "SG"
+         },
+         "text": "A20"
+        },
+        {
+         "sel": {
+          "chain": "B",
+          "resi": 19,
+          "atom": "SG"
+         },
+         "text": "B19"
+        }
+       ],
+       "legend": [
+        {
+         "color": "#1971c2",
+         "text": "A사슬 (21개)"
+        },
+        {
+         "color": "#2b8a3e",
+         "text": "B사슬 (30개)"
+        },
+        {
+         "color": "#f59f00",
+         "text": "시스테인의 황(S) — 이황화 결합을 만드는 원자"
+        }
+       ]
+      }
+     }
     },
     {
      "id": "extend",
@@ -193,7 +486,60 @@
       "예측해 보고 싶은 이유와 기대하는 ipTM 값을 먼저 적습니다(가설).",
       "작업 수가 남으면 실제로 돌려 보고 가설과 비교합니다."
      ],
-     "see": "‘먼저 예상하고 나서 확인한다’는 과학의 순서를 경험합니다."
+     "see": "‘먼저 예상하고 나서 확인한다’는 과학의 순서를 경험합니다.",
+     "sim": {
+      "id": "page-tour",
+      "title": "다른 복합체로 확장하기: Entity 추가 화면",
+      "hint": "복합체 예측은 ‘Add entity’ 버튼 하나에서 갈립니다. 번호를 눌러 설정과 ipTM 읽는 법을 확인하세요.",
+      "opts": {
+       "w": 640,
+       "h": 330,
+       "title": "AlphaFold Server — 복합체 설정",
+       "bg": "<style>.mk{font:12px sans-serif;fill:#5a6a64}.mkb{font:600 12.5px sans-serif;fill:#13201b}.mkw{font:600 12px sans-serif;fill:#fff}.mkm{font:11px monospace;fill:#5a6a64}</style><rect x=\"0\" y=\"0\" width=\"640\" height=\"330\" fill=\"#fbfcfc\"/><rect x=\"0\" y=\"0\" width=\"640\" height=\"30\" fill=\"#0b6e69\"/><text class=\"mkw\" x=\"10\" y=\"19.0\">AlphaFold Server  ·  Entity 두 개 넣기</text><rect x=\"16\" y=\"40\" width=\"618\" height=\"80\" rx=\"4\" fill=\"#fff\" stroke=\"#d3dcd8\"/><text class=\"mkb\" x=\"25\" y=\"57\">Entity 1</text><rect x=\"26\" y=\"62\" width=\"130\" height=\"24\" rx=\"4\" fill=\"#fff\" stroke=\"#9fb0aa\"/><text class=\"mkm\" x=\"34\" y=\"78\">Protein ▾</text><rect x=\"166\" y=\"62\" width=\"456\" height=\"24\" rx=\"4\" fill=\"#fff\" stroke=\"#9fb0aa\"/><text class=\"mkm\" x=\"174\" y=\"78\">GIVEQCCTSICSLYQLENYCN   (A사슬 21개)</text><rect x=\"26\" y=\"92\" width=\"130\" height=\"24\" rx=\"4\" fill=\"#fff\" stroke=\"#9fb0aa\"/><text class=\"mkm\" x=\"34\" y=\"108\">Copies: 1</text><rect x=\"16\" y=\"130\" width=\"618\" height=\"80\" rx=\"4\" fill=\"#fff\" stroke=\"#d3dcd8\"/><text class=\"mkb\" x=\"25\" y=\"147\">Entity 2</text><rect x=\"26\" y=\"152\" width=\"130\" height=\"24\" rx=\"4\" fill=\"#fff\" stroke=\"#9fb0aa\"/><text class=\"mkm\" x=\"34\" y=\"168\">Protein ▾</text><rect x=\"166\" y=\"152\" width=\"456\" height=\"24\" rx=\"4\" fill=\"#fff\" stroke=\"#9fb0aa\"/><text class=\"mkm\" x=\"174\" y=\"168\">FVNQHLCGSHLVEALYLVCGERGFFYTPKT   (B사슬 30개)</text><rect x=\"26\" y=\"182\" width=\"130\" height=\"24\" rx=\"4\" fill=\"#fff\" stroke=\"#9fb0aa\"/><text class=\"mkm\" x=\"34\" y=\"198\">Copies: 1</text><rect x=\"16\" y=\"220\" width=\"170\" height=\"28\" rx=\"4\" fill=\"#eef2f0\" stroke=\"#d3dcd8\"/><text class=\"mkb\" x=\"101.0\" y=\"238.0\" text-anchor=\"middle\">+ Add entity</text><rect x=\"200\" y=\"220\" width=\"200\" height=\"28\" rx=\"4\" fill=\"#eef2f0\" stroke=\"#d3dcd8\"/><text class=\"mkb\" x=\"300.0\" y=\"238.0\" text-anchor=\"middle\">🗑 Entity 삭제</text><rect x=\"16\" y=\"262\" width=\"618\" height=\"56\" rx=\"4\" fill=\"#fff\" stroke=\"#d3dcd8\"/><text class=\"mkb\" x=\"25\" y=\"279\">결과 History</text><rect x=\"26\" y=\"288\" width=\"598\" height=\"22\" fill=\"#f6f8f7\" stroke=\"#e5eae8\"/><text class=\"mkm\" x=\"34\" y=\"303.0\">insulin_complex   pTM 0.82   ipTM 0.86   ✓ 완료</text>",
+       "steps": [
+        {
+         "box": [
+          16,
+          40,
+          618,
+          80
+         ],
+         "t": "Entity 1 = 첫 사슬",
+         "d": "A사슬 서열을 넣습니다. Copies는 같은 사슬이 몇 개 들어가는지입니다 — 헤모글로빈처럼 같은 사슬이 둘이면 2로 둡니다."
+        },
+        {
+         "box": [
+          16,
+          220,
+          170,
+          28
+         ],
+         "t": "Add entity 가 복합체의 전부",
+         "d": "이 버튼 한 번이 '따로 예측'과 '함께 예측'을 가릅니다. 누르면 Entity 2 칸이 생깁니다."
+        },
+        {
+         "box": [
+          16,
+          130,
+          618,
+          80
+         ],
+         "t": "Entity 2 = 두 번째 사슬",
+         "d": "B사슬 서열을 넣습니다. 두 사슬을 <b>한 작업</b>으로 보내는 것이 핵심 — 각각 따로 보내면 두 개의 따로 떨어진 구조가 나올 뿐입니다."
+        },
+        {
+         "box": [
+          16,
+          262,
+          618,
+          56
+         ],
+         "t": "ipTM 을 꼭 보세요",
+         "d": "복합체에서만 나오는 숫자입니다. <b>pTM</b>은 구조 전체의 신뢰도, <b>ipTM</b>은 '두 사슬의 상대적 배치'의 신뢰도입니다. ipTM이 낮으면 각 사슬은 맞아도 붙은 모양은 믿을 수 없습니다."
+        }
+       ]
+      }
+     }
     }
    ]
   }
@@ -290,6 +636,8 @@
   ]
  },
  "scripts": [
-  "assets/sims/common.js"
+  "assets/sims/common.js",
+  "assets/sims/tour.js",
+  "assets/sims/more.js"
  ]
 }

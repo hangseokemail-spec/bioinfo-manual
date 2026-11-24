@@ -74,7 +74,30 @@
        "q": "사슬 하나만으로는 이 효소가 작동하지 못하는 이유는?",
        "a": "활성 부위가 두 사슬의 경계에 만들어지기 때문입니다. 촉매 아스파트산 쌍도 서로 다른 사슬에서 하나씩 옵니다."
       }
-     ]
+     ],
+     "sim": {
+      "id": "seq-find",
+      "title": "서열에서 촉매 자리 찾기",
+      "hint": "HIV-1 단백질분해효소 99개 아미노산입니다. 버튼으로 <b>DTG</b>를 찾아보세요. 이 세 글자가 이 효소의 심장입니다 — 약이 노리는 바로 그 자리입니다.",
+      "opts": {
+       "seq": "PQITLWQRPLVTIKIGGQLKEALLDTGADDTVLEEMSLPGRWKPKMIGGIGGFIKVRQYDQILIEICGHKAIGTVLVGPTPVNIIGRNLLTQIGCTLNF",
+       "motif": "DTG",
+       "name": "HIV-1 단백질분해효소",
+       "numberFrom": 1,
+       "presets": [
+        "DTG",
+        "GRWKPKMIGGIGG",
+        "D",
+        "PQITLWQRP"
+       ],
+       "notes": {
+        "DTG": "<b>25번에서 시작합니다</b>(Asp25-Thr26-Gly27). 여기의 <b>Asp25</b>가 물 분자를 활성화해 단백질 사슬을 끊습니다. 이 효소는 똑같은 사슬 두 개가 마주 보는 <b>이중체</b>라서, 두 사슬의 Asp25가 가운데서 만나 한 쌍의 가위를 이룹니다. 모든 HIV 단백질분해효소 억제제는 이 두 Asp 사이에 끼어들도록 설계되었습니다.",
+        "GRWKPKMIGGIGG": "효소의 ‘덮개(flap)’ 부근입니다. 기질이 들어오면 이 부분이 닫혀 붙잡습니다.",
+        "D": "아스파트산이 여러 개 있습니다 — 그중 <b>25번</b>만 촉매 자리입니다. 서열만 보고는 어느 D가 중요한지 알 수 없다는 점이 중요합니다. 구조를 봐야 알 수 있습니다.",
+        "PQITLWQRP": "N말단 시작 부분입니다. 이중체를 만들 때 두 사슬의 끝이 서로 맞물립니다."
+       }
+      }
+     }
     },
     {
      "id": "model",
@@ -117,7 +140,70 @@
        "q": "‘구조를 모르는 단백질’이라는 오늘의 전제와, 실제로 주형이 많다는 사실은 모순 아닌가요?",
        "a": "맞습니다. 오늘은 정답을 확인할 수 있도록 일부러 잘 알려진 단백질을 골랐습니다. 진짜 미지의 단백질에서는 점수가 낮고 검증할 정답도 없다는 점을 기억해야 합니다."
       }
-     ]
+     ],
+     "sim": {
+      "id": "page-tour",
+      "title": "먼저 보기: SWISS-MODEL 화면과 품질 점수",
+      "hint": "서열만 넣으면 끝이지만, 결과의 <b>품질 점수를 읽는 법</b>이 이 단계의 핵심입니다. 번호를 눌러 보세요.",
+      "opts": {
+       "w": 640,
+       "h": 350,
+       "title": "SWISS-MODEL",
+       "bg": "<style>.mk{font:12px sans-serif;fill:#5a6a64}.mkb{font:600 12.5px sans-serif;fill:#13201b}.mkw{font:600 12px sans-serif;fill:#fff}.mkm{font:11px monospace;fill:#5a6a64}</style><rect x=\"0\" y=\"0\" width=\"640\" height=\"350\" fill=\"#fbfcfc\"/><rect x=\"0\" y=\"0\" width=\"640\" height=\"34\" fill=\"#0b6e69\"/><text class=\"mkw\" x=\"10\" y=\"21.0\">SWISS-MODEL   Interactive Workspace</text><rect x=\"16\" y=\"46\" width=\"618\" height=\"80\" rx=\"4\" fill=\"#fff\" stroke=\"#d3dcd8\"/><text class=\"mkb\" x=\"25\" y=\"63\">Target Sequence</text><rect x=\"26\" y=\"72\" width=\"598\" height=\"44\" rx=\"4\" fill=\"#fff\" stroke=\"#9fb0aa\"/><text class=\"mkm\" x=\"34\" y=\"88\">PQITLWQRPLVTIKIGGQLKEALLDTGADDTVLEEMSLPGRWKPKMIGGIGGFIKVRQYDQ…</text><rect x=\"16\" y=\"136\" width=\"300\" height=\"30\" rx=\"4\" fill=\"#fff\" stroke=\"#9fb0aa\"/><text class=\"mkm\" x=\"24\" y=\"152\">Project Title:  HIV_protease</text><rect x=\"16\" y=\"178\" width=\"150\" height=\"32\" rx=\"5\" fill=\"#1c6fd1\"/><text class=\"mkw\" x=\"91.0\" y=\"198.0\" text-anchor=\"middle\">Build Model</text><rect x=\"16\" y=\"222\" width=\"618\" height=\"112\" rx=\"4\" fill=\"#fff\" stroke=\"#d3dcd8\"/><text class=\"mkb\" x=\"25\" y=\"239\">결과 · Model Results</text><rect x=\"26\" y=\"248\" width=\"598\" height=\"22\" fill=\"#f6f8f7\" stroke=\"#e5eae8\"/><text class=\"mkm\" x=\"34\" y=\"263.0\">Template:  1HSG.1.A    Seq Identity  99.0%    Coverage 1.00</text><rect x=\"26\" y=\"276\" width=\"290\" height=\"22\" fill=\"#f6f8f7\" stroke=\"#e5eae8\"/><text class=\"mkm\" x=\"34\" y=\"291.0\">GMQE  0.92</text><rect x=\"326\" y=\"276\" width=\"290\" height=\"22\" fill=\"#f6f8f7\" stroke=\"#e5eae8\"/><text class=\"mkm\" x=\"334\" y=\"291.0\">QMEANDisCo Global  0.88 ± 0.05</text><rect x=\"26\" y=\"304\" width=\"598\" height=\"20\" fill=\"#f6f8f7\" stroke=\"#e5eae8\"/><text class=\"mkm\" x=\"34\" y=\"318.0\">[ Download PDB ]   [ Download mmCIF ]</text>",
+       "steps": [
+        {
+         "box": [
+          26,
+          72,
+          598,
+          44
+         ],
+         "t": "서열만 넣으면 됩니다",
+         "d": "아미노산 한 글자 서열을 붙여 넣습니다. 나머지는 자동입니다 — 비슷한 구조(주형)를 데이터베이스에서 찾아 그 틀에 내 서열을 얹는 방식입니다."
+        },
+        {
+         "box": [
+          26,
+          240,
+          598,
+          30
+         ],
+         "t": "Template — 무엇을 베꼈나",
+         "d": "쓰인 주형의 PDB ID와 <b>서열 일치율</b>입니다. 일치율이 높을수록 믿을 만합니다. HIV 단백질분해효소는 구조가 수백 개 있어 거의 100%가 나옵니다 — 진짜 미지의 단백질에서는 이 숫자가 훨씬 낮습니다."
+        },
+        {
+         "box": [
+          26,
+          268,
+          290,
+          30
+         ],
+         "t": "GMQE",
+         "d": "0~1 사이의 전체 품질 예상치입니다. <b>0.7 이상이면 쓸 만</b>하다고 봅니다."
+        },
+        {
+         "box": [
+          326,
+          268,
+          290,
+          30
+         ],
+         "t": "QMEANDisCo",
+         "d": "역시 0~1의 품질 점수인데, 모델의 각 부분이 얼마나 그럴듯한지 따로 평가한 값입니다. 두 점수가 모두 높아야 안심할 수 있습니다."
+        },
+        {
+         "box": [
+          26,
+          296,
+          598,
+          24
+         ],
+         "t": "PDB로 내려받기",
+         "d": "다음 단계(도킹)에서 이 파일을 표적으로 올립니다. <b>꼭 내려받아 두세요.</b>"
+        }
+       ]
+      }
+     }
     },
     {
      "id": "inspect",
@@ -319,7 +405,60 @@
        "q": "사슬 하나짜리 모델에 도킹하면 왜 결과가 나쁠까요?",
        "a": "활성 부위가 두 사슬의 경계에 만들어지기 때문입니다. 사슬이 하나면 주머니의 절반이 없어 약이 제대로 들어갈 자리가 없습니다. 표적을 어떻게 준비하느냐가 결과를 좌우합니다."
       }
-     ]
+     ],
+     "sim": {
+      "id": "page-tour",
+      "title": "먼저 보기: 내가 만든 모델을 SwissDock에 올리기",
+      "hint": "PDB ID 대신 <b>파일 업로드</b>를 쓰는 것이 #17과 다른 점입니다. 번호를 눌러 확인하세요.",
+      "opts": {
+       "w": 640,
+       "h": 300,
+       "title": "SwissDock — 내가 만든 모델 올리기",
+       "bg": "<style>.mk{font:12px sans-serif;fill:#5a6a64}.mkb{font:600 12.5px sans-serif;fill:#13201b}.mkw{font:600 12px sans-serif;fill:#fff}.mkm{font:11px monospace;fill:#5a6a64}</style><rect x=\"0\" y=\"0\" width=\"640\" height=\"300\" fill=\"#fbfcfc\"/><rect x=\"0\" y=\"0\" width=\"640\" height=\"30\" fill=\"#0b6e69\"/><text class=\"mkw\" x=\"10\" y=\"19.0\">SwissDock  ·  Target</text><rect x=\"16\" y=\"40\" width=\"618\" height=\"92\" rx=\"4\" fill=\"#fff\" stroke=\"#d3dcd8\"/><text class=\"mkb\" x=\"25\" y=\"57\">Target 입력 방법 고르기</text><rect x=\"26\" y=\"64\" width=\"280\" height=\"24\" fill=\"#f6f8f7\" stroke=\"#e5eae8\"/><text class=\"mkm\" x=\"34\" y=\"80.0\">○ PDB ID 로 가져오기</text><rect x=\"26\" y=\"92\" width=\"380\" height=\"26\" rx=\"4\" fill=\"#fff\" stroke=\"#9fb0aa\"/><text class=\"mkm\" x=\"34\" y=\"108\">◉ 파일 업로드:  HIV_protease_model.pdb</text><rect x=\"416\" y=\"92\" width=\"190\" height=\"26\" rx=\"5\" fill=\"#1c6fd1\"/><text class=\"mkw\" x=\"511.0\" y=\"109.0\" text-anchor=\"middle\">[ 파일 선택 ]</text><rect x=\"16\" y=\"142\" width=\"618\" height=\"70\" rx=\"4\" fill=\"#fff\" stroke=\"#d3dcd8\"/><text class=\"mkb\" x=\"25\" y=\"159\">Ligand</text><rect x=\"26\" y=\"166\" width=\"500\" height=\"26\" rx=\"4\" fill=\"#fff\" stroke=\"#9fb0aa\"/><text class=\"mkm\" x=\"34\" y=\"182\">SMILES:  CC(C)(C)NC(=O)[C@@H]1CN(Cc2cccnc2)CCN1C…</text><rect x=\"16\" y=\"222\" width=\"618\" height=\"66\" rx=\"4\" fill=\"#fff\" stroke=\"#d3dcd8\"/><text class=\"mkb\" x=\"25\" y=\"239\">주의</text><text class=\"mk\" x=\"26\" y=\"258\">내가 만든 모델에는 원래 들어 있던 약이 없습니다 →</text><text class=\"mk\" x=\"26\" y=\"276\">빈 주머니에 처음부터 넣는 공정한 시험이 됩니다</text>",
+       "steps": [
+        {
+         "box": [
+          26,
+          56,
+          380,
+          32
+         ],
+         "t": "PDB ID 대신 업로드",
+         "d": "앞 단계에서 SWISS-MODEL로 만들어 내려받은 <b>.pdb 파일</b>을 올립니다. 실험 구조가 아니라 내가 만든 모델로 도킹하는 것이 이 주제의 핵심입니다."
+        },
+        {
+         "box": [
+          26,
+          84,
+          580,
+          42
+         ],
+         "t": "파일 고르기",
+         "d": "SWISS-MODEL에서 <b>Download PDB</b>로 받은 파일입니다. 파일 이름에 공백이나 한글이 들어가면 오류가 날 수 있으니 영어로 바꿔 두세요."
+        },
+        {
+         "box": [
+          16,
+          142,
+          618,
+          70
+         ],
+         "t": "리간드는 SMILES로",
+         "d": "인디나비르의 SMILES를 매뉴얼의 복사 버튼에서 가져옵니다. 긴 글자열이므로 중간에 줄바꿈이 끼지 않았는지 확인하세요."
+        },
+        {
+         "box": [
+          16,
+          222,
+          618,
+          66
+         ],
+         "t": "여기선 리간드 제거가 필요 없습니다",
+         "d": "#17에서는 4PH9에 이미 약이 들어 있어 빼야 했습니다. 내가 서열로 만든 모델에는 애초에 리간드가 없으므로, <b>자동으로 공정한 시험</b>이 됩니다. 대신 표적 구조 자체가 예측이라는 새 불확실성이 생깁니다."
+        }
+       ]
+      }
+     }
     },
     {
      "id": "score",
@@ -394,7 +533,56 @@
        "q": "정답(실험 구조)이 없는 상황에서 도킹 결과의 신뢰도를 높이려면 무엇을 할 수 있을까요?",
        "a": "① 상위 자세들이 서로 일치하는지 확인 ② 여러 도킹 프로그램으로 같은 결과가 나오는지 확인 ③ 활성 부위에 대한 생화학적 지식(촉매 Asp25 등)과 맞는지 확인 ④ 결국은 변이 실험·결합 실험으로 검증."
       }
-     ]
+     ],
+     "sim": {
+      "id": "sorter",
+      "title": "네 단계 파이프라인, 각 단계에서 생긴 불확실성",
+      "hint": "서열 → 모델 → 도킹 → 해석. 각 단계마다 다른 종류의 오차가 끼어듭니다. 각 항목이 어느 단계에서 생긴 불확실성인지 분류해 보세요. 이것이 이 매뉴얼 20개를 통틀어 가장 중요한 훈련입니다.",
+      "opts": {
+       "cats": [
+        "구조 모델링에서 생긴 불확실성",
+        "도킹에서 생긴 불확실성",
+        "해석에서 생긴 불확실성"
+       ],
+       "items": [
+        {
+         "text": "주형과 내 서열의 일치율이 낮아 곁사슬 방향이 틀렸다",
+         "answer": "구조 모델링에서 생긴 불확실성",
+         "why": "SWISS-MODEL은 비슷한 구조를 베껴 옵니다. 일치율이 낮으면 베낄 근거가 약해집니다. GMQE·QMEANDisCo가 이것을 알려 줍니다."
+        },
+        {
+         "text": "단백질을 딱딱한 물체로 보고 계산해서, 실제로는 움직이는 덮개를 고려하지 못했다",
+         "answer": "도킹에서 생긴 불확실성",
+         "why": "대부분의 도킹 프로그램은 표적을 거의 고정해 둡니다. HIV 단백질분해효소의 덮개는 실제로 크게 움직이므로 중요한 한계입니다."
+        },
+        {
+         "text": "결합 에너지가 −9 kcal/mol이므로 이 약이 실제로 효과가 있을 것이라고 결론지었다",
+         "answer": "해석에서 생긴 불확실성",
+         "why": "점수는 <b>순위를 매기는 도구</b>일 뿐 실제 친화도도, 약효도 아닙니다. 흡수·대사·독성은 아예 계산에 없습니다."
+        },
+        {
+         "text": "흐물흐물한 구간이 모델에서는 멀쩡한 나선으로 나왔다",
+         "answer": "구조 모델링에서 생긴 불확실성",
+         "why": "주형에 그 구간이 있으면 베껴 오지만, 실제로는 고정된 모양이 없을 수 있습니다."
+        },
+        {
+         "text": "1위 자세의 점수와 2위 자세의 점수가 0.2밖에 차이 나지 않았다",
+         "answer": "도킹에서 생긴 불확실성",
+         "why": "점수 차이가 작으면 어느 자세가 맞는지 프로그램도 모릅니다. 그때는 <b>1위를 정답처럼 다루면 안 됩니다.</b>"
+        },
+        {
+         "text": "실험 구조(1HSG)와 비교하지 않고 내 결과만 보고 성공이라고 했다",
+         "answer": "해석에서 생긴 불확실성",
+         "why": "채점 기준 없이 내린 판단입니다. 이 주제에서는 1HSG가 정답지 역할을 하므로 반드시 겹쳐 보아야 합니다."
+        },
+        {
+         "text": "물 분자를 모두 지우고 계산했는데, 실제로는 물이 결합을 매개한다",
+         "answer": "도킹에서 생긴 불확실성",
+         "why": "HIV 단백질분해효소에는 덮개와 약 사이를 잇는 유명한 ‘구조 물 분자’가 있습니다. 지우면 그 기여가 사라집니다."
+        }
+       ]
+      }
+     }
     }
    ]
   }
@@ -506,6 +694,8 @@
   ]
  },
  "scripts": [
-  "assets/sims/common.js"
+  "assets/sims/common.js",
+  "assets/sims/tour.js",
+  "assets/sims/more.js"
  ]
 }

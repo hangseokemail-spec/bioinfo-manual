@@ -1,0 +1,31 @@
+{
+ "file": "data/screencasts/phylo-clustal.mp4",
+ "poster": "data/screencasts/phylo-clustal.jpg",
+ "duration": 18.8,
+ "chapters": [
+  {
+   "t": 1.7,
+   "label": "시작"
+  },
+  {
+   "t": 3.7,
+   "label": "① DNA 고르기"
+  },
+  {
+   "t": 6.7,
+   "label": "② 서열 넣기"
+  },
+  {
+   "t": 9.7,
+   "label": "③ 실행"
+  },
+  {
+   "t": 12.7,
+   "label": "④ 정렬 결과"
+  },
+  {
+   "t": 15.7,
+   "label": "⑤ 계통수 탭"
+  }
+ ]
+}

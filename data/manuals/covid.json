@@ -69,7 +69,75 @@
        "q": "Alpha, Delta, Omicron이 처음 보인 시기를 순서대로 쓰세요.",
        "a": "Alpha(2020년 말) → Delta(2021년) → Omicron(2021년 말). 계통수에서 각 가지가 시작되는 날짜로 확인합니다."
       }
-     ]
+     ],
+     "sim": {
+      "id": "page-tour",
+      "title": "먼저 보기: Nextstrain 화면 구성",
+      "hint": "Nextstrain은 화면이 꽉 차서 처음엔 어디를 봐야 할지 모릅니다. 번호를 눌러 네 곳만 익히세요.",
+      "opts": {
+       "w": 660,
+       "h": 360,
+       "title": "Nextstrain",
+       "bg": "<style>.mk{font:12px sans-serif;fill:#5a6a64}.mkb{font:600 12.5px sans-serif;fill:#13201b}.mkw{font:600 12px sans-serif;fill:#fff}.mkm{font:11px monospace;fill:#5a6a64}</style><rect x=\"0\" y=\"0\" width=\"660\" height=\"360\" fill=\"#fbfcfc\"/><rect x=\"0\" y=\"0\" width=\"660\" height=\"30\" fill=\"#0b6e69\"/><text class=\"mkw\" x=\"10\" y=\"19.0\">Nextstrain / ncov / open / global</text><rect x=\"10\" y=\"38\" width=\"150\" height=\"306\" rx=\"4\" fill=\"#fff\" stroke=\"#d3dcd8\"/><text class=\"mkb\" x=\"19\" y=\"55\">왼쪽 설정 패널</text><rect x=\"18\" y=\"64\" width=\"134\" height=\"24\" fill=\"#f6f8f7\" stroke=\"#e5eae8\"/><text class=\"mkm\" x=\"26\" y=\"80.0\">Dataset</text><rect x=\"18\" y=\"96\" width=\"134\" height=\"24\" fill=\"#f6f8f7\" stroke=\"#e5eae8\"/><text class=\"mkm\" x=\"26\" y=\"112.0\">Color By  ▾</text><rect x=\"18\" y=\"124\" width=\"134\" height=\"20\" fill=\"#f6f8f7\" stroke=\"#e5eae8\"/><text class=\"mkm\" x=\"26\" y=\"138.0\">  Clade</text><rect x=\"18\" y=\"146\" width=\"134\" height=\"20\" fill=\"#f6f8f7\" stroke=\"#e5eae8\"/><text class=\"mkm\" x=\"26\" y=\"160.0\">  Genotype</text><rect x=\"18\" y=\"174\" width=\"134\" height=\"24\" fill=\"#f6f8f7\" stroke=\"#e5eae8\"/><text class=\"mkm\" x=\"26\" y=\"190.0\">Gene:  S</text><rect x=\"18\" y=\"202\" width=\"134\" height=\"24\" fill=\"#f6f8f7\" stroke=\"#e5eae8\"/><text class=\"mkm\" x=\"26\" y=\"218.0\">Position:  501</text><rect x=\"18\" y=\"238\" width=\"134\" height=\"24\" fill=\"#f6f8f7\" stroke=\"#e5eae8\"/><text class=\"mkm\" x=\"26\" y=\"254.0\">Date Range</text><rect x=\"170\" y=\"38\" width=\"480\" height=\"200\" rx=\"4\" fill=\"#fff\" stroke=\"#d3dcd8\"/><text class=\"mkb\" x=\"179\" y=\"55\">계통수 (가로축 = 날짜)</text><text class=\"mk\" x=\"190\" y=\"88\">  ╭─── 21K (Omicron)</text><text class=\"mk\" x=\"190\" y=\"112\">╭─┤</text><text class=\"mk\" x=\"190\" y=\"136\">│ ╰─── 21L</text><text class=\"mk\" x=\"190\" y=\"162\">┤</text><text class=\"mk\" x=\"190\" y=\"186\">╰───── 21J (Delta)</text><rect x=\"170\" y=\"248\" width=\"480\" height=\"96\" rx=\"4\" fill=\"#fff\" stroke=\"#d3dcd8\"/><text class=\"mkb\" x=\"179\" y=\"265\">지도 / 빈도 그래프</text>",
+       "steps": [
+        {
+         "box": [
+          170,
+          38,
+          480,
+          200
+         ],
+         "t": "계통수 — 가로축은 날짜",
+         "d": "점 하나가 바이러스 유전체 하나입니다. 왼쪽이 초기, 오른쪽이 최근이고, 가지가 갈라진 지점이 새 변이주가 생긴 시점입니다."
+        },
+        {
+         "box": [
+          18,
+          88,
+          134,
+          32
+         ],
+         "t": "Color By — 가장 중요한 메뉴",
+         "d": "점의 색을 무엇으로 칠할지 정합니다. 기본은 <b>Clade</b>(변이주 계보)입니다. 여기를 바꿔 가며 보는 것이 Nextstrain 사용법의 전부라고 해도 됩니다."
+        },
+        {
+         "box": [
+          18,
+          140,
+          134,
+          26
+         ],
+         "t": "Genotype 고르기",
+         "d": "특정 <b>아미노산 자리</b>의 값으로 색칠합니다. 어떤 변이가 언제부터 퍼졌는지 눈으로 볼 수 있습니다."
+        },
+        {
+         "box": [
+          18,
+          166,
+          134,
+          68
+         ],
+         "t": "Gene 과 Position",
+         "d": "Genotype을 고르면 나타납니다. Gene에 <b>S</b>(스파이크), Position에 <b>501</b>을 넣으면 501번 아미노산이 N인 가지와 Y인 가지가 다른 색이 됩니다."
+        },
+        {
+         "box": [
+          170,
+          248,
+          480,
+          96
+         ],
+         "t": "아래쪽 지도와 그래프",
+         "d": "어느 지역에서 채집된 유전체인지, 시간에 따라 각 변이주의 비율이 어떻게 변했는지 보여 줍니다. 화면이 무거우면 접어 두세요."
+        }
+       ]
+      }
+     },
+     "video": {
+      "name": "covid-nextstrain",
+      "title": "Nextstrain 계통수 열고 Color By 바꾸기",
+      "note": "실제 전 세계 계통수를 열어 왼쪽 Color By 메뉴를 찾는 과정입니다."
+     }
     },
     {
      "id": "genotype",
@@ -88,7 +156,29 @@
        "q": "N501Y가 여러 변이주에서 따로따로 나타나 퍼진 이유를 추측해 보세요.",
        "a": "이 변이가 ACE2 결합을 강하게 해 전파에 유리했기 때문에 자연선택으로 여러 번 선택되었다고 볼 수 있습니다(수렴 진화)."
       }
-     ]
+     ],
+     "sim": {
+      "id": "translator",
+      "title": "501번 자리에서 염기 하나가 바뀌면",
+      "hint": "SARS-CoV-2 스파이크 유전자의 <b>496~510번 아미노산</b> 구간(45염기)입니다. 이 창에서 <b>6번째 코돈이 바로 501번 아미노산</b>입니다(AAT = Asn, N). 아래 버튼을 눌러 염기 하나만 바꿔 보세요 — N501Y가 실제로 어떤 변화인지 보입니다.",
+      "opts": {
+       "seq": "GGTTTCCAACCCACTAATGGTGTTGGTTACCAACCATACAGAGTA",
+       "reverse": false,
+       "mutate": true,
+       "presets": [
+        {
+         "label": "N501Y 만들기 (16번 염기 A→T)",
+         "pos": 16,
+         "base": "T"
+        },
+        {
+         "label": "침묵 돌연변이 (18번 염기 T→C)",
+         "pos": 18,
+         "base": "C"
+        }
+       ]
+      }
+     }
     },
     {
      "id": "notation",
@@ -104,7 +194,51 @@
        "q": "E484K는 전하가 어떻게 바뀌나요?",
        "a": "글루탐산(E, 음전하) → 라이신(K, 양전하). 전하가 정반대가 되어 항체 결합이 약해질 수 있습니다."
       }
-     ]
+     ],
+     "sim": {
+      "id": "sorter",
+      "title": "같은 변이, 네 가지 이름",
+      "hint": "뉴스·논문·Nextstrain이 서로 다른 표기를 씁니다. 각 표기가 무엇을 가리키는지 분류해 보세요.",
+      "opts": {
+       "cats": [
+        "아미노산 수준 표기",
+        "염기(DNA/RNA) 수준 표기",
+        "계보·변이주 이름"
+       ],
+       "items": [
+        {
+         "text": "S:N501Y",
+         "answer": "아미노산 수준 표기",
+         "why": "<b>유전자:원래아미노산-번호-바뀐아미노산</b>. S 유전자의 501번 Asn이 Tyr로 바뀌었다는 뜻입니다. Nextstrain의 Genotype 색칠에서 쓰는 형식입니다."
+        },
+        {
+         "text": "p.Asn501Tyr",
+         "answer": "아미노산 수준 표기",
+         "why": "같은 내용의 정식(HGVS) 표기입니다. <b>p.</b>는 protein, 세 글자 약자를 씁니다."
+        },
+        {
+         "text": "g.23063A>T",
+         "answer": "염기(DNA/RNA) 수준 표기",
+         "why": "<b>참조 유전체의 23,063번 염기</b>가 A에서 T로 바뀌었다는 뜻입니다. g.는 genomic. 가장 정확하지만 사람이 읽기 어렵습니다."
+        },
+        {
+         "text": "c.1501A>T",
+         "answer": "염기(DNA/RNA) 수준 표기",
+         "why": "<b>S 유전자 안에서</b> 1,501번째 염기입니다. (501−1)×3+1 = 1501 — 코돈 번호와 바로 연결됩니다."
+        },
+        {
+         "text": "21K (Omicron)",
+         "answer": "계보·변이주 이름",
+         "why": "Nextstrain이 붙이는 <b>clade 이름</b>입니다. 변이 하나가 아니라 변이 묶음을 공유하는 가지 전체를 가리킵니다."
+        },
+        {
+         "text": "B.1.1.7 / BA.1",
+         "answer": "계보·변이주 이름",
+         "why": "Pango 계보 이름입니다. 역시 가지 이름이며, 특정 변이 하나를 뜻하지 않습니다."
+        }
+       ]
+      }
+     }
     }
    ]
   },
@@ -275,7 +409,70 @@
       "Nextstrain에서 최근 많이 보이는 변이 자리 하나를 골라 Genotype으로 확인합니다.",
       "그 자리가 RBD 안인지 밖인지 구조에서 찾습니다.",
       "‘백신 업데이트가 필요한 이유’를 서열·구조 근거로 씁니다."
-     ]
+     ],
+     "sim": {
+      "id": "page-tour",
+      "title": "읽는 법: 변이주 빈도 그래프",
+      "hint": "“다음 변이는 어디서 나올까”를 토의하기 전에, 지난 교체가 어떻게 생겼는지 읽는 법을 익힙니다. 번호를 눌러 보세요.",
+      "opts": {
+       "w": 640,
+       "h": 300,
+       "title": "Nextstrain — 변이주 빈도 그래프",
+       "bg": "<style>.mk{font:12px sans-serif;fill:#5a6a64}.mkb{font:600 12.5px sans-serif;fill:#13201b}.mkw{font:600 12px sans-serif;fill:#fff}.mkm{font:11px monospace;fill:#5a6a64}</style><rect x=\"0\" y=\"0\" width=\"640\" height=\"300\" fill=\"#fbfcfc\"/><rect x=\"0\" y=\"0\" width=\"640\" height=\"30\" fill=\"#0b6e69\"/><text class=\"mkw\" x=\"10\" y=\"19.0\">Nextstrain  ·  아래로 내리면 나오는 Frequencies 패널</text><rect x=\"16\" y=\"40\" width=\"618\" height=\"190\" rx=\"4\" fill=\"#fff\" stroke=\"#d3dcd8\"/><text class=\"mkb\" x=\"25\" y=\"57\">Variant frequencies over time</text><text class=\"mk\" x=\"40\" y=\"78\">100%┤</text><rect x=\"56\" y=\"76\" width=\"540\" height=\"36\" fill=\"#f6f8f7\" stroke=\"#e5eae8\"/><text class=\"mkm\" x=\"64\" y=\"98.0\">21J (Delta) — 넓다가 줄어듦</text><rect x=\"56\" y=\"114\" width=\"540\" height=\"52\" fill=\"#f6f8f7\" stroke=\"#e5eae8\"/><text class=\"mkm\" x=\"64\" y=\"144.0\">21K (Omicron BA.1) — 급격히 넓어짐</text><rect x=\"56\" y=\"168\" width=\"540\" height=\"34\" fill=\"#f6f8f7\" stroke=\"#e5eae8\"/><text class=\"mkm\" x=\"64\" y=\"189.0\">21L (BA.2) — 뒤이어 넓어짐</text><text class=\"mk\" x=\"40\" y=\"222\">  0%┤</text><rect x=\"56\" y=\"214\" width=\"540\" height=\"14\" fill=\"#f6f8f7\" stroke=\"#e5eae8\"/><text class=\"mkm\" x=\"64\" y=\"225.0\">2021-10        2021-12        2022-02        2022-04</text><rect x=\"16\" y=\"244\" width=\"618\" height=\"46\" rx=\"4\" fill=\"#fff\" stroke=\"#d3dcd8\"/><text class=\"mkb\" x=\"25\" y=\"261\">읽는 법</text><text class=\"mk\" x=\"26\" y=\"278\">세로 두께 = 그 시점에 그 변이주가 차지한 비율 (합이 100%)</text>",
+       "steps": [
+        {
+         "box": [
+          16,
+          40,
+          618,
+          190
+         ],
+         "t": "쌓은 면적 그래프",
+         "d": "어느 한 시점에서 <b>세로로 자른 두께</b>가 그 변이주의 비율입니다. 전체를 합하면 늘 100%가 됩니다."
+        },
+        {
+         "box": [
+          56,
+          76,
+          540,
+          36
+         ],
+         "t": "줄어드는 띠",
+         "d": "델타처럼 <b>두께가 얇아지는</b> 변이주는 밀려나고 있다는 뜻입니다. 사라진 것이 아니라 비율이 줄어든 것입니다."
+        },
+        {
+         "box": [
+          56,
+          114,
+          540,
+          52
+         ],
+         "t": "넓어지는 띠 = 교체",
+         "d": "오미크론처럼 <b>몇 주 만에 두께가 폭발</b>하면 기존 변이주를 밀어낸 것입니다. 이것이 '우세종이 바뀌었다'는 말의 실제 모습입니다."
+        },
+        {
+         "box": [
+          56,
+          208,
+          540,
+          22
+         ],
+         "t": "가로축은 날짜",
+         "d": "교체가 <b>얼마나 빨리</b> 일어났는지를 가로 길이로 읽습니다. 오미크론 교체는 약 6주 만에 일어났습니다."
+        },
+        {
+         "box": [
+          16,
+          244,
+          618,
+          46
+         ],
+         "t": "비율과 환자 수는 다릅니다",
+         "d": "이 그래프는 <b>비율</b>만 보여 줍니다. 비율이 늘어도 전체 환자 수는 줄 수 있고 그 반대도 됩니다. 두 가지를 섞어 말하지 않도록 주의하세요."
+        }
+       ]
+      }
+     }
     }
    ]
   }
@@ -354,6 +551,8 @@
   ]
  },
  "scripts": [
-  "assets/sims/common.js"
+  "assets/sims/common.js",
+  "assets/sims/tour.js",
+  "assets/sims/more.js"
  ]
 }

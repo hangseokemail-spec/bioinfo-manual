@@ -1,0 +1,23 @@
+{
+ "file": "data/screencasts/pdb-entry.mp4",
+ "poster": "data/screencasts/pdb-entry.jpg",
+ "duration": 12.6,
+ "chapters": [
+  {
+   "t": 1.6,
+   "label": "시작"
+  },
+  {
+   "t": 3.6,
+   "label": "① 해상도"
+  },
+  {
+   "t": 6.6,
+   "label": "② 사슬"
+  },
+  {
+   "t": 9.6,
+   "label": "③ 리간드"
+  }
+ ]
+}

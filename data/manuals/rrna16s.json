@@ -57,7 +57,29 @@
        "note": "1550염기",
        "text": ">isolate_R1_16S\nTTATCGGAGAGTTTGATCCTGGCTCAGGACGAACGCTGGCGGCGTGCCTAATACATGCAA\nGTCGAGCGGACAGATGGGAGCTTGCTCCCTGATGTTAGCGGCGGACGGGTGAGTAACACG\nTGGGTAACCTGCCTGTAAGACTGGGATAACTCCGGGAAACCGGGGCTAATACCGGATGGT\nTGTCTGGACCGCATGGTTCAGACATAAAAGGTGGCTTCGGCTACCACTTACAGATGGACC\nCGCGGCGCATTAGCTAGTTGGTGAGGTAACGGCTCACCAAGGCGACGATGCGTAGCCGAC\nCTGAGAGGGTGATCGGCCACACTGGGACTGAGACACGGCCCAGACTCCTACGGGAGGCAG\nCAGTAGGGAATCTTCCGCAATGGACGAAAGTCTGACGGAGCAACGCCGCGTGAGTGATGA\nAGGTTTTCGGATCGTAAAGCTCTGTTGTTAGGGAAGAACAAGTGCCGTTCAAATAGGGCG\nGCACCTTGACGGTACCTAACCAGAAAGCCACGGCTAACTACGTGCCAGCAGCCGCGGTAA\nTACGTAGGTGGCAAGCGTTGTCCGGAATTATTGGGCGTAAAGGGCTCGCAGGCGGTTTCT\nTAAGTCTGATGTGAAAGCCCCCGGCTCAACCGGGGAGGGTCATTGGAAACTGGGGAACTT\nGAGTGCAGAAGAGGAGAGTGGAATTCCACGTGTAGCGGTGAAATGCGTAGAGATGTGGAG\nGAACACCAGTGGCGAAGGCGACTCTCTGGTCTGTAACTGACGCTGAGGAGCGAAAGCGTG\nGGGAGCGAACAGGATTAGATACCCTGGTAGTCCACGCCGTAAACGATGAGTGCTAAGTGT\nTAGGGGGTTTCCGCCCCTTAGTGCTGCAGCTAACGCATTAAGCACTCCGCCTGGGGAGTA\nCGGTCGCAAGACTGAAACTCAAAGGAATTGACGGGGGCCCGCACAAGCGGTGGAGCATGT\nGGTTTAATTCGAAGCAACGCGAAGAACCTTACCAGGTCTTGACATCCTCTGACAATCCTA\nGAGATAGGACGTCCCCTTCGGGGGCAGAGTGACAGGTGGTGCATGGTTGTCGTCAGCTCG\nTGTCGTGAGATGTTGGGTTAAGTCCCGCAACGAGCGCAACCCTTGATCTTAGTTGCCAGC\nATTCAGTTGGGCACTCTAAGGTGACTGCCGGTGACAAACCGGAGGAAGGTGGGGATGACG\nTCAAATCATCATGCCCCTTATGACCTGGGCTACACACGTGCTACAATGGACAGAACAAAG\nGGCAGCGAAACCGCGAGGTTAAGCCAATCCCACAAATCTGTTCTCAGTTCGGATCGCAGT\nCTGCAACTCGACTGCGTGAAGCTGGAATCGCTAGTAATCGCGGATCAGCATGCCGCGGTG\nAATACGTTCCCGGGCCTTGTACACACCGCCCGTCACACCACGAGAGTTTGTAACACCCGA\nAGTCGGTGAGGTAACCTTTTAGGAGCCAGCCGCCGAAGGTGGGACAGATGATTGGGGTGA\nAGTCGTAACAAGGTAGCCGTATCGGAAGGTGCGGCTGGATCACCTCCTTT"
       }
-     ]
+     ],
+     "sim": {
+      "id": "seq-find",
+      "title": "16S 안에서 ‘변하지 않는 구간’ 찾기",
+      "hint": "16S가 세균 동정의 표준이 된 이유가 여기 있습니다. 거의 모든 세균이 공유하는 구간(보존 구간)과 종마다 다른 구간(가변 구간)이 한 유전자 안에 섞여 있습니다. 아래 버튼을 눌러 보존 구간을 찾아보세요.",
+      "opts": {
+       "seq": "TTATCGGAGAGTTTGATCCTGGCTCAGGACGAACGCTGGCGGCGTGCCTAATACATGCAAGTCGAGCGGACAGATGGGAGCTTGCTCCCTGATGTTAGCGGCGGACGGGTGAGTAACACGTGGGTAACCTGCCTGTAAGACTGGGATAACTCCGGGAAACCGGGGCTAATACCGGATGGTTGTCTGGACCGCATGGTTCAGACATAAAAGGTGGCTTCGGCTACCACTTACAGATGGACCCGCGGCGCATTAGCTAGTTGGTGAGGTAACGGCTCACCAAGGCGACGATGCGTAGCCGACCTGAGAGGGTGATCGGCCACACTGGGACTGAGACACGGCCCAGACTCCTACGGGAGGCAGCAGTAGGGAATCTTCCGCAATGGACGAAAGTCTGACGGAGCAACGCCGCGTGAGTGATGAAGGTTTTCGGATCGTAAAGCTCTGTTGTTAGGGAAGAACAAGTGCCGTTCAAATAGGGCGGCACCTTGACGGTACCTAACCAGAAAGCCACGGCTAACTACGTGCCAGCAGCCGCGGTAATACGTAGGTGGCAAGCGTTGTCCGGAATTATTGGGCGTAAAGGGCTCGCAGGCGGTTTCTTAAGTCTGATGTGAAAGCCCCCGGCTCAACCGGGGAGGGTCATTGGAAACTGGGGAACTTGAGTGCAGAAGAGGAGAGTGGAATTCCACGTGTAGCGGTGAAATGCGTAGAGATGTGGAGGAACACCAGTGGCGAAGGCGACTCTCTGGTCTGTAACTGACGCTGAGGAGCGAAAGCGTGGGGAGCGAACAGGATTAGATACCCTGGTAGTCCACGCCGTAAACGATGAGTGCTAAGTGTTAGGGGGTTTCCGCCCCTTAGTGCTGCAGCTAACGCATTAAGCACTCCGCCTGGGGAGTACGGTCGCAAGACTGAAACTCAAAGGAATTGACGGGGGCCCGCACAAGCGGTGGAGCATGTGGTTTAATTCGAAGCAACGCGAAGAACCTTACCAGGTCTTGACATCCTCTGACAATCCTAGAGATAGGACGTCCCCTTCGGGGGCAGAGTGACAGGTGGTGCATGGTTGTCGTCAGCTCGTGTCGTGAGATGTTGGGTTAAGTCCCGCAACGAGCGCAACCCTTGATCTTAGTTGCCAGCATTCAGTTGGGCACTCTAAGGTGACTGCCGGTGACAAACCGGAGGAAGGTGGGGATGACGTCAAATCATCATGCCCCTTATGACCTGGGCTACACACGTGCTACAATGGACAGAACAAAGGGCAGCGAAACCGCGAGGTTAAGCCAATCCCACAAATCTGTTCTCAGTTCGGATCGCAGTCTGCAACTCGACTGCGTGAAGCTGGAATCGCTAGTAATCGCGGATCAGCATGCCGCGGTGAATACGTTCCCGGGCCTTGTACACACCGCCCGTCACACCACGAGAGTTTGTAACACCCGAAGTCGGTGAGGTAACCTTTTAGGAGCCAGCCGCCGAAGGTGGGACAGATGATTGGGGTGAAGTCGTAACAAGGTAGCCGTATCGGAAGGTGCGGCTGGATCACCTCCTTT",
+       "motif": "GGATTAGATACCC",
+       "name": "Bacillus velezensis 16S rRNA",
+       "presets": [
+        "GGATTAGATACCC",
+        "AGAGTTTGATC",
+        "GTGCCAGCAGCCGCGGTAA",
+        "ATTAGATACCCTGGTAGTCC"
+       ],
+       "notes": {
+        "GGATTAGATACCC": "거의 모든 세균이 공유하는 보존 구간입니다. 그래서 <b>어떤 세균이든 붙는 프라이머</b>를 만들 수 있습니다 — 미지의 균주를 증폭할 수 있는 비결입니다.",
+        "AGAGTTTGATC": "16S 증폭에 가장 널리 쓰이는 <b>27F 프라이머</b>가 붙는 자리입니다.",
+        "GTGCCAGCAGCCGCGGTAA": "<b>515F 프라이머</b> 자리로, 마이크로바이옴 연구에서 V4 구간을 읽을 때 씁니다.",
+        "ATTAGATACCCTGGTAGTCC": "보존 구간 안쪽입니다 — 조금 늘려도 여전히 찾아집니다."
+       }
+      }
+     }
     },
     {
      "id": "blast16s",
@@ -86,7 +108,12 @@
        "q": "1위와 2~5위의 일치율 차이는 얼마나 되나요?",
        "a": "1% 미만입니다. 1위 B. velezensis 100%, B. subtilis 약 99.7% 등 여러 종이 거의 같은 점수입니다."
       }
-     ]
+     ],
+     "video": {
+      "name": "rrna-blast",
+      "title": "16S 전용 데이터베이스로 BLAST 돌리기",
+      "note": "일반 nr이 아니라 16S 전용 DB를 고르는 것이 이 단계의 핵심입니다. 그 선택 화면까지 담았습니다."
+     }
     },
     {
      "id": "limit",
@@ -157,7 +184,50 @@
      "do": [
       "Bacillus 종 구별에 쓰는 유전자(gyrB, rpoB)를 검색해 봅니다.",
       "R&E 실험에서 균주를 동정할 때의 계획(16S → 추가 유전자 → 생화학 검사)을 세웁니다."
-     ]
+     ],
+     "sim": {
+      "id": "sorter",
+      "title": "어느 마커가 어디까지 말해 주나",
+      "hint": "“종까지 가려면?”에 대한 답입니다. 각 방법을 끌어다 분류해 보세요.",
+      "opts": {
+       "cats": [
+        "속(genus)까지만",
+        "종(species)까지"
+       ],
+       "items": [
+        {
+         "text": "16S rRNA 서열 비교",
+         "answer": "속(genus)까지만",
+         "why": "가까운 종끼리는 99% 넘게 같아 구별되지 않습니다. 이 실습의 B. velezensis와 B. subtilis가 바로 그 예(99.68% 동일)입니다."
+        },
+        {
+         "text": "gyrB·rpoB 같은 단일 유전자 추가 분석",
+         "answer": "종(species)까지",
+         "why": "16S보다 훨씬 빨리 변하는 유전자라 가까운 종도 갈라집니다. 실제 균주 동정에서 보조 마커로 널리 씁니다."
+        },
+        {
+         "text": "전장 유전체 평균 뉴클레오타이드 동일성(ANI)",
+         "answer": "종(species)까지",
+         "why": "현재 세균 종 구분의 사실상 표준입니다. <b>ANI 95~96% 이상이면 같은 종</b>으로 봅니다."
+        },
+        {
+         "text": "MALDI-TOF 질량분석",
+         "answer": "종(species)까지",
+         "why": "단백질 구성의 지문을 보는 방법으로, 병원 검사실에서 빠른 종 동정에 씁니다."
+        },
+        {
+         "text": "그람 염색과 현미경 관찰",
+         "answer": "속(genus)까지만",
+         "why": "모양과 염색성은 큰 분류군을 좁혀 주지만, 생김새가 같은 종이 많아 종까지는 못 갑니다."
+        },
+        {
+         "text": "16S의 V4 구간만 짧게 읽기(마이크로바이옴 방식)",
+         "answer": "속(genus)까지만",
+         "why": "전체 16S보다 더 짧아 해상도가 낮습니다. 보통 속 수준까지만 보고합니다."
+        }
+       ]
+      }
+     }
     }
    ]
   },
@@ -184,7 +254,72 @@
      "see": "query가 Bacillus 종들과 촘촘한 가지에 묶이고, 다른 속은 먼 가지에 있습니다.",
      "trouble": [
       "링크가 안 보이면 표 위의 ‘Download’ 옆 메뉴를 찾아보세요. 결과 순서는 그대로입니다."
-     ]
+     ],
+     "sim": {
+      "id": "upgma",
+      "title": "실제 16S 거리로 계통수 만들기",
+      "hint": "NR_ 기준 서열 6종을 직접 정렬해 계산한 실제 거리입니다(단위 %). 버튼을 눌러 가장 가까운 둘부터 묶어 보세요. 묶이는 순서가 분류 체계와 어떻게 맞는지 보세요.",
+      "opts": {
+       "taxa": [
+        "B. velezensis",
+        "B. subtilis",
+        "B. licheniformis",
+        "B. cereus",
+        "P. fluorescens",
+        "E. coli"
+       ],
+       "matrix": [
+        [
+         0.0,
+         0.32,
+         1.88,
+         6.16,
+         19.12,
+         21.19
+        ],
+        [
+         0.32,
+         0.0,
+         1.56,
+         5.96,
+         18.98,
+         21.21
+        ],
+        [
+         1.88,
+         1.56,
+         0.0,
+         6.06,
+         19.24,
+         21.15
+        ],
+        [
+         6.16,
+         5.96,
+         6.06,
+         0.0,
+         18.98,
+         21.63
+        ],
+        [
+         19.12,
+         18.98,
+         19.24,
+         18.98,
+         0.0,
+         13.83
+        ],
+        [
+         21.19,
+         21.21,
+         21.15,
+         21.63,
+         13.83,
+         0.0
+        ]
+       ]
+      }
+     }
     },
     {
      "id": "present",
@@ -194,7 +329,49 @@
      "do": [
       "항목: 시료 출처, 서열 길이, 데이터베이스, 상위 결과 3개와 일치율, 결론(속 수준), 다음 실험 계획.",
       "조별 2분 발표."
-     ]
+     ],
+     "sim": {
+      "id": "bars",
+      "title": "보고서에 쓸 숫자: 1위와 2위가 얼마나 붙어 있나",
+      "hint": "우리 균주와 각 후보의 16S 동일성입니다(실제 계산값). 막대를 눌러 보세요. 발표에서 “1위가 정답”이라고 말하기 어려운 이유가 첫 두 막대에 있습니다.",
+      "opts": {
+       "max": 100,
+       "unit": "%",
+       "items": [
+        {
+         "t": "B. velezensis (1위)",
+         "v": 100.0,
+         "d": "우리 균주와 완전히 같습니다."
+        },
+        {
+         "t": "B. subtilis (2위)",
+         "v": 99.7,
+         "d": "2위인데도 99.7%입니다. <b>종 구분 기준(98.7%)을 훨씬 넘으므로 16S만으로는 1위와 가릴 수 없습니다.</b>"
+        },
+        {
+         "t": "B. licheniformis",
+         "v": 98.1,
+         "d": "기준선 98.7% 바로 아래입니다 — 다른 종으로 볼 수 있습니다."
+        },
+        {
+         "t": "B. cereus",
+         "v": 93.8,
+         "d": "같은 Bacillus 속이지만 명확히 다른 종 그룹입니다."
+        },
+        {
+         "t": "P. fluorescens",
+         "v": 80.9,
+         "d": "속이 다릅니다. 20% 가까이 차이 납니다."
+        },
+        {
+         "t": "E. coli",
+         "v": 78.8,
+         "d": "과(family)가 다릅니다."
+        }
+       ],
+       "intro": "세로 점선처럼 생각할 기준: <b>동일성 98.7% 이상이면 같은 종일 수 있다</b>는 것이 16S의 통상 기준입니다."
+      }
+     }
     }
    ]
   }
@@ -283,6 +460,8 @@
   ]
  },
  "scripts": [
-  "assets/sims/common.js"
+  "assets/sims/common.js",
+  "assets/sims/tour.js",
+  "assets/sims/more.js"
  ]
 }
