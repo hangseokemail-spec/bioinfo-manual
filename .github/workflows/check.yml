@@ -1,0 +1,127 @@
+# 매뉴얼이 깨진 채로 배포되는 것을 막는 자동 검사.
+# main 에 푸시할 때마다, 그리고 저장소 Actions 탭에서 직접 눌러서도 돌립니다.
+# 공개 저장소라 실행 시간은 무료입니다.
+name: 매뉴얼 검사
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'assets/**'
+      - 'data/**'
+      - 'tools/check.py'
+      - '.github/workflows/check.yml'
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: JSON 문법 검사
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, sys
+          bad = []
+          for p in sorted(pathlib.Path('data').rglob('*.json')):
+              try:
+                  json.load(open(p, encoding='utf-8'))
+              except Exception as e:
+                  bad.append(f'{p}: {e}')
+          if bad:
+              print('JSON 문법 오류:')
+              for b in bad: print('  ', b)
+              sys.exit(1)
+          print(f'JSON {len(list(pathlib.Path("data").rglob("*.json")))}개 모두 정상')
+          PY
+
+      - name: 참조 무결성 검사
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, re, sys
+          problems = []
+          reg = set()
+          for f in pathlib.Path('assets/sims').glob('*.js'):
+              reg |= set(re.findall(r"SIMS\['([a-z0-9-]+)'\]", f.read_text(encoding='utf-8')))
+          owners = {}
+          for f in pathlib.Path('assets/sims').glob('*.js'):
+              t = f.read_text(encoding='utf-8')
+              for s in reg:
+                  if f"SIMS['{s}']" in t:
+                      owners.setdefault(s, []).append(str(f))
+          topics = json.load(open('data/topics.json', encoding='utf-8'))
+          tl = topics['topics'] if isinstance(topics, dict) else topics
+          for t in tl:
+              f = pathlib.Path('data/manuals') / (t['id'] + '.json')
+              if not f.exists():
+                  problems.append(f"{t['id']}: 매뉴얼 파일 없음"); continue
+              m = json.load(open(f, encoding='utf-8'))
+              scripts = set(m.get('scripts', []))
+              for s in scripts:
+                  if not pathlib.Path(s).exists():
+                      problems.append(f"{t['id']}: 스크립트 {s} 없음")
+              nv = 0
+              for part in m['parts']:
+                  for st in part['steps']:
+                      sm, vd = st.get('sim'), st.get('video')
+                      if not sm and not vd:
+                          problems.append(f"{t['id']}/{st['id']}: 영상도 시뮬레이터도 없음")
+                      if sm:
+                          if 'id' not in sm:
+                              problems.append(f"{t['id']}/{st['id']}: sim 에 id 없음")
+                          elif sm['id'] not in reg:
+                              problems.append(f"{t['id']}/{st['id']}: 시뮬레이터 '{sm['id']}' 가 JS 에 없음")
+                          elif not any(o in scripts for o in owners.get(sm['id'], [])):
+                              problems.append(f"{t['id']}/{st['id']}: '{sm['id']}' 용 스크립트가 scripts 에 없음 "
+                                              f"(필요: {owners.get(sm['id'])})")
+                      if vd:
+                          nv += 1
+                          for ext in ('.mp4', '.jpg'):
+                              q = pathlib.Path('data/screencasts') / (vd['name'] + ext)
+                              if not q.exists():
+                                  problems.append(f"{t['id']}/{st['id']}: 영상 파일 {q} 없음")
+              if t.get('videos', 0) != nv:
+                  problems.append(f"{t['id']}: topics.json 의 videos={t.get('videos')} 인데 실제 {nv}편 "
+                                  f"(tools/sync.py 를 돌리세요)")
+          for p in sorted(pathlib.Path('data/manuals').glob('*.json')):
+              for s in set(re.findall(r'data/structures/[\w.]+', p.read_text(encoding='utf-8'))):
+                  if not pathlib.Path(s).exists():
+                      problems.append(f'{p.stem}: 구조 파일 {s} 없음')
+          if problems:
+              print('문제:')
+              for p in problems: print('  ', p)
+              sys.exit(1)
+          print(f'주제 {len(tl)}개, 참조 모두 정상')
+          PY
+
+      - name: 영상 길이 검사 (1분 이내)
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          python3 - <<'PY'
+          import pathlib, subprocess, sys
+          bad = []
+          for f in sorted(pathlib.Path('data/screencasts').glob('*.mp4')):
+              d = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration',
+                                        '-of', 'default=nw=1:nk=1', str(f)],
+                                       capture_output=True, text=True).stdout.strip())
+              print(f'  {f.stem:22s} {d:5.1f}s')
+              if d > 60:
+                  bad.append(f'{f.stem}: {d:.1f}s — 1분을 넘습니다')
+          if bad:
+              print('문제:'); [print('  ', b) for b in bad]; sys.exit(1)
+          PY
+
+      - name: 브라우저로 전체 렌더링 확인
+        run: |
+          pip install -q playwright
+          python3 -m playwright install --with-deps chromium
+          cd tools && python3 check.py
