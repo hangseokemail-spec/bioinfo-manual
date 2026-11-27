@@ -10,6 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="assets/app.css">
+<link rel="stylesheet" href="assets/ask.css">
 </head>
 <body>
 <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -21,7 +22,9 @@
 <div id="classmode" class="classmode" hidden></div>
 <div id="toast" class="toast" role="status" hidden></div>
 <script src="assets/app.js"></script>
-<!-- 석스 가판대로 돌아가는 단추: 가판대 저장소의 home.js (지우지 마세요). 수업 모드가 열려 있는 동안은 숨김 -->
-<script src="https://hangseokemail-spec.github.io/home.js" data-hide-over="#classmode" defer></script>
+<script src="assets/ask.js" defer></script>
+<!-- 석스 가판대로 돌아가는 단추: 가판대 저장소의 home.js (지우지 마세요).
+     수업 모드, 그리고 휴대폰에서 물어보기 패널이 화면을 덮는 동안은 숨김 -->
+<script src="https://hangseokemail-spec.github.io/home.js" data-hide-over="#classmode, .ask-panel.cover" defer></script>
 </body>
 </html>

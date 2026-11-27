@@ -92,6 +92,7 @@
   }
 
   function renderHome() {
+    window.BIM_CURRENT = null;
     document.title = '바이오인포매틱스 실습 매뉴얼';
     const t = state.topics;
     const ready = t.filter((x) => x.status === 'ready').length;
@@ -178,6 +179,7 @@
       return;
     }
     document.title = m.title + ' · 바이오인포매틱스 실습 매뉴얼';
+    window.BIM_CURRENT = { manual: m, topic: topic };   // 물어보기(ask.js)가 읽는다
     const done = new Set(store.get('done:' + id, []));
     const allSteps = [];
     m.parts.forEach((p) => p.steps.forEach((s) => allSteps.push(s)));

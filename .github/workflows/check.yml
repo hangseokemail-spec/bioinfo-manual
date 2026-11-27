@@ -11,6 +11,7 @@ on:
       - 'assets/**'
       - 'data/**'
       - 'tools/check.py'
+      - 'tools/try_ask.py'
       - '.github/workflows/check.yml'
   pull_request:
     branches: [main]
@@ -125,3 +126,6 @@ jobs:
           pip install -q playwright
           python3 -m playwright install --with-deps chromium
           cd tools && python3 check.py
+
+      - name: 물어보기 기능 확인
+        run: cd tools && python3 try_ask.py
