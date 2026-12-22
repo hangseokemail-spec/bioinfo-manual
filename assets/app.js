@@ -98,7 +98,7 @@
     const ready = t.filter((x) => x.status === 'ready').length;
     const main = h('main', { id: 'main', class: 'wrap' });
     main.innerHTML =
-      '<header class="masthead">' +
+      '<div class="home-top"><header class="masthead">' +
       '  <p class="eyebrow">Bioinformatics Lab Manual · 과학고 생명과학</p>' +
       '  <h1>바이오인포매틱스 실습 매뉴얼</h1>' +
       '  <p class="lede">웹브라우저만 있으면 따라 할 수 있는 ' + t.length + '가지 탐구입니다. 카드를 누르면 어디에 쓰는지, 무엇을 알 수 있는지, 그리고 화면을 보며 그대로 따라 하는 단계별 매뉴얼이 나옵니다. 지금 ' + ready + '개의 매뉴얼을 쓸 수 있습니다.</p>' +
@@ -108,7 +108,7 @@
       '  <div><b>01 · 시연</b><p>교사가 <span class="ui">수업 모드</span>로 한 단계씩 화면에 크게 띄웁니다.</p></div>' +
       '  <div><b>02 · 따라하기</b><p>학생은 각자 기기에서 같은 단계를 열어 번호 순서대로 클릭합니다.</p></div>' +
       '  <div><b>03 · 확인·기록</b><p>‘이렇게 보이면 성공’으로 확인하고, 어려운 부분은 시뮬레이터로 연습합니다.</p></div>' +
-      '</section>';
+      '</section></div>';
 
     const useTabs = t.length > TAB_THRESHOLD;
     const gridWrap = h('div');
@@ -132,7 +132,7 @@
       main.appendChild(tabs);
     }
     const list = useTabs ? t.filter((x) => x.cat === state.tab) : t;
-    const grid = h('div', { class: 'grid', id: 'cards', role: useTabs ? 'tabpanel' : null, 'aria-labelledby': useTabs ? 'tab-' + state.tab : null });
+    const grid = h('div', { class: 'grid' + (list.length <= 6 ? ' few n' + list.length : ''), id: 'cards', role: useTabs ? 'tabpanel' : null, 'aria-labelledby': useTabs ? 'tab-' + state.tab : null });
     list.forEach((x) => grid.appendChild(card(x)));
     gridWrap.appendChild(grid);
     const note = h('div', { class: 'soon-note', hidden: true, id: 'soon-note' });
@@ -153,6 +153,7 @@
       '<span class="pill ' + (ready ? 'ready' : 'soon') + '">' + (ready ? '매뉴얼 있음' : '제작 예정') + '</span></div>' +
       '<h3>' + esc(x.title) + '</h3>' +
       '<dl><div><dt>어디에 쓰나</dt><dd>' + esc(x.use) + '</dd></div><div><dt>무엇을 알 수 있나</dt><dd>' + esc(x.learn) + '</dd></div></dl>' +
+      (x.steps ? '<ol class="steps-in">' + x.steps.map((s) => '<li>' + esc(s) + '</li>').join('') + '</ol>' : '') +
       '<div class="chips">' + (x.videos ? '<span class="chip vid">▶ 영상 ' + x.videos + '편</span>' : '') +
       '<span class="chip">' + x.sessions + '차시</span><span class="chip"><span class="level" aria-hidden="true">' + levelDots(x.level) + '</span> ' + levelName(x.level) + '</span>' +
       (x.tools || []).slice(0, 3).map((tl) => '<span class="chip">' + esc(tl) + '</span>').join('') + '</div>';
