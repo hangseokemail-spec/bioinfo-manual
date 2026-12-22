@@ -339,9 +339,11 @@
     } else {
       el.appendChild(h('div', { class: 'step-head' },
         '<span class="step-no">' + no + '</span><div><h3>' + esc(s.title) +
-        (s.video ? '<a class="vid-badge" href="#step-' + esc(s.id) + '" title="이 단계에는 화면 녹화 영상이 있습니다">▶ 영상 포함</a>' : '') +
+        (s.video ? '<button type="button" class="vid-badge" title="이 단계의 화면 녹화 영상으로 가기">▶ 영상 포함</button>' : '') +
         '</h3>' + (s.goal ? '<p class="goal">' + s.goal + '</p>' : '') + '</div>' +
         '<span class="step-time">' + esc(s.time || '') + '</span>'));
+      const vb = el.querySelector('.vid-badge');
+      if (vb) vb.addEventListener('click', () => (el.querySelector('video') || el).scrollIntoView({ behavior: 'smooth', block: 'center' }));
     }
     if (s.intro) el.appendChild(h('div', { class: 'note' }, s.intro));
     if (s.demo && !big) el.appendChild(h('div', { class: 'tip teacher-only' }, '<span class="box-label">교사 시연 포인트</span>' + s.demo));

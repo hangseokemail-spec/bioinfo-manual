@@ -152,7 +152,8 @@ kbd {
   background: var(--mut-soft); color: var(--mut); font: 600 11.5px/1.6 var(--font-body); vertical-align: 3px;
   text-decoration: none; white-space: nowrap;
 }
-a.vid-badge:hover { filter: brightness(.94); }
+button.vid-badge { border: 0; font-family: inherit; cursor: pointer; }
+button.vid-badge:hover { filter: brightness(.94); }
 .cm-slide .vid-badge { font-size: 15px; padding: 3px 11px; vertical-align: 7px; }
 .chip { font-size: 12.5px; padding: 3px 8px; border-radius: 6px; background: var(--surface-2); border: 1px solid var(--line); color: var(--muted); }
 .card.soon .chip { background: var(--surface); }
