@@ -8,8 +8,8 @@ FAKE_KEY = 'sk-ant-api03-TEST-0000-NOT-A-REAL-KEY-abcd'
 
 MODELS = {"data": [
     {"id": "claude-haiku-5-5", "display_name": "Claude Haiku 5.5", "line": "haiku", "lifecycle": "active"},
-    {"id": "claude-sonnet-5-5", "display_name": "Claude Sonnet 5.5", "line": "sonnet", "lifecycle": "active"},
-    {"id": "claude-opus-5-5", "display_name": "Claude Opus 5.5", "line": "opus", "lifecycle": "active"},
+    {"id": "claude-sonnet-5-6", "display_name": "Claude Sonnet 5.6", "line": "sonnet", "lifecycle": "active"},
+    {"id": "claude-opus-5-6", "display_name": "Claude Opus 5.6", "line": "opus", "lifecycle": "active"},
     {"id": "claude-fable-5-2", "display_name": "Claude Fable 5.2", "line": "fable", "lifecycle": "active"},
 ]}
 
@@ -45,6 +45,57 @@ async def reopen(pg):
 def ok(name, cond, extra=''):
     RESULTS.append((name, bool(cond), extra))
     print(('  ✓ ' if cond else '  ✗ ') + name + (('  — ' + str(extra)) if extra and not cond else ''))
+
+
+async def try_server(br):
+    """seoks.app 주소로 연 것처럼 꾸며(파일은 이 폴더 것) 열쇠 없이 묻는 길을 시험한다."""
+    pg = await br.new_page(viewport={'width': 1280, 'height': 900})
+    sent, direct, errs, reply = [], [], [], {}
+    pg.on('pageerror', lambda e: errs.append(str(e)))
+
+    async def files(route):
+        path = route.request.url.split('?')[0].split('#')[0].replace('https://seoks.app/bioinfo-manual/', '')
+        f = ROOT / (path or 'index.html')
+        await (route.fulfill(path=str(f)) if f.is_file() else route.fulfill(status=404, body=''))
+
+    async def ask(route):
+        sent.append(json.loads(route.request.post_data or '{}'))
+        await route.fulfill(status=reply.get('status', 200), content_type='application/json', body=json.dumps(reply.get('body') or {
+            'model': 'claude-sonnet-5-6', 'content': [{'type': 'text', 'text': '**ABO 유전자**는 당을 붙입니다.'}],
+            'usage': {'input_tokens': 4000, 'output_tokens': 100}, '_via': 'server'}))
+
+    async def anthropic(route):
+        direct.append(route.request.url)
+        await route.abort()
+
+    await pg.route('https://seoks.app/bioinfo-manual/**', files)
+    await pg.route('https://seoks.app/api/ai/claude', ask)
+    await pg.route('https://api.anthropic.com/**', anthropic)
+    await pg.goto('https://seoks.app/bioinfo-manual/#abo', wait_until='networkidle')
+    await pg.wait_for_timeout(600)
+    await pg.click('.ask-fab'); await pg.wait_for_timeout(500)
+    ok('서버 길: 열쇠 창이 안 뜸', not await pg.locator('.ask-dlg').is_visible())
+    ok('서버 길: 보기 질문이 바로 보임', await pg.locator('.ask-chips button').count() >= 3)
+    ok('서버 길: 열쇠 안내 없음', '열쇠' not in await pg.locator('.ask-panel').inner_text())
+    await pg.fill('.ask-ta', 'ABO 유전자가 뭐예요?'); await pg.click('.ask-send'); await pg.wait_for_timeout(700)
+    ok('서버 길: 앱 이름과 매뉴얼을 실어 보냄', len(sent) == 1 and sent[0].get('app') == 'bioinfo' and 'ABO' in sent[0].get('system', ''))
+    ok('서버 길: 열쇠·모델은 보내지 않음', sent and set(sent[0]) == {'app', 'system', 'messages', 'max_tokens'})
+    ok('서버 길: 답이 보임', await pg.locator('.ask-msg.ai strong').count() == 1)
+    for i in range(6):
+        await pg.fill('.ask-ta', f'이어서 {i}'); await pg.click('.ask-send'); await pg.wait_for_timeout(300)
+    m = sent[-1]['messages']
+    ok('서버 길: 앞 대화는 최근 것만, 질문부터', len(m) == 9 and m[0]['role'] == 'user' and m[-1]['content'] == '이어서 5', len(m))
+    reply.update(status=429, body={'ok': False, 'error': '오늘 이 앱 공용 몫(100회)을 다 씀 — 내일 다시', 'fallback': True})
+    await pg.fill('.ask-ta', '상한 시험'); await pg.click('.ask-send'); await pg.wait_for_timeout(500)
+    ok('서버 길: 상한 안내를 그대로 보여 줌', '내일 다시' in await pg.locator('.ask-msg.err').last.inner_text())
+    await pg.click('.ask-panel [data-a=cfg]'); await pg.wait_for_timeout(300)
+    ok('서버 길: 설정에 열쇠·모델 칸 없음', await pg.locator('#ask-key').count() == 0 and await pg.locator('#ask-model').count() == 0)
+    await pg.select_option('#ask-max', '3000'); await pg.click('.ask-dlg [data-a=save]'); await pg.wait_for_timeout(300)
+    ok('서버 길: 답변 길이는 저장됨', not await pg.locator('.ask-dlg').is_visible()
+       and json.loads(await pg.evaluate("() => localStorage.getItem('bim:ask:cfg')"))['maxTokens'] == 3000)
+    ok('서버 길: api.anthropic.com 으로 직접 안 감', not direct, direct[:2])
+    ok('서버 길: 화면 오류 없음', not errs, errs[:3])
+    await pg.close()
 
 
 async def main():
@@ -240,6 +291,8 @@ async def main():
 
             real = [e for e in errs if '401' not in e]   # 8번에서 일부러 낸 401 은 제외
             ok('콘솔 오류 없음', not real, real[:3])
+            # ---------- 13. seoks.app — 열쇠 없이 서버 공용 키 길로
+            await try_server(br)
             await br.close()
     finally:
         srv.terminate()

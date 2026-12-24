@@ -1,15 +1,16 @@
 /* 물어보기 — 매뉴얼을 보면서 바로 질문하기.
  *
- * 열쇠(API 키)는 이 브라우저에만 있습니다. 깃허브에도, 다른 서버에도 올라가지 않습니다.
- * 저장할 때 Web Crypto(AES-GCM)로 암호를 걸어 두므로 localStorage 를 들여다봐도 글자가 보이지 않습니다.
- * 다만 암호 문구를 걸지 않으면 그 자물쇠 열쇠도 같은 브라우저에 있으므로,
- * 그 컴퓨터를 쓸 수 있는 사람은 꺼낼 수 있습니다 — 공용 컴퓨터라면 암호 문구를 거세요.
+ * seoks.app 에서는 열쇠 없이 바로 씁니다(2026-12-23, 석스님 "AI 키는 서버 공용 키 하나").
+ * 질문은 같은 주소의 서버 길(POST /api/ai/claude)로 가고, 서버가 모델과 하루 상한을 정합니다.
  *
- * 질문은 이 브라우저에서 api.anthropic.com 으로 바로 갑니다(중간 서버 없음).
+ * 다른 주소(깃허브 페이지·내 컴퓨터)에서는 서버 길이 없으므로 예전처럼 이 브라우저에 넣어 둔 열쇠로
+ * api.anthropic.com 에 직접 묻습니다. 그 열쇠는 이 브라우저에만 있고 AES-GCM 으로 암호를 걸어 둡니다.
+ * 암호 문구를 걸지 않으면 그 컴퓨터를 쓸 수 있는 사람은 꺼낼 수 있습니다.
  */
 (function () {
   'use strict';
 
+  var SERVER = /(^|\.)seoks\.app$/.test(location.hostname);   // 서버 공용 키 길이 있는 주소인가
   var API = 'https://api.anthropic.com/v1/';
   var VER = '2026-10-21';
   var LS = { blob: 'bim:ask:key', cfg: 'bim:ask:cfg', models: 'bim:ask:models' };
@@ -17,16 +18,16 @@
   // 목록을 못 불러올 때 쓰는 기본값. 실제 목록은 저장 직후 /v1/models 로 받아 옵니다.
   var FALLBACK = [
     { id: 'claude-haiku-5-5', name: 'Claude Haiku 5.5', line: 'haiku' },
-    { id: 'claude-sonnet-5-5', name: 'Claude Sonnet 5.5', line: 'sonnet' },
-    { id: 'claude-opus-5-5', name: 'Claude Opus 5.5', line: 'opus' },
+    { id: 'claude-sonnet-5-6', name: 'Claude Sonnet 5.6', line: 'sonnet' },
+    { id: 'claude-opus-5-6', name: 'Claude Opus 5.6', line: 'opus' },
     { id: 'claude-fable-5-2', name: 'Claude Fable 5.2', line: 'fable' }
   ];
   // 참고용 단가 (백만 토큰당 미국 달러). 공식 가격표가 바뀔 수 있으므로 어림값으로만 보여 줍니다.
   var PRICE = {
-    'claude-haiku-5-5': [0.10, 0.50], 'claude-sonnet-5-5': [2, 10],
-    'claude-opus-5-5': [4, 20], 'claude-fable-5-2': [8, 40]
+    'claude-haiku-5-5': [0.10, 0.50], 'claude-sonnet-5-6': [2, 10],
+    'claude-opus-5-6': [4, 20], 'claude-fable-5-2': [8, 40]
   };
-  var DEFAULT_MODEL = 'claude-sonnet-5-5';
+  var DEFAULT_MODEL = 'claude-sonnet-5-6';
 
   var esc = function (s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -157,6 +158,29 @@
     };
   }
 
+  // 물어볼 준비가 됐나 — 서버 길이면 늘 됨
+  var ready = function () { return SERVER || (vault.has() && !vault.locked()); };
+
+  // 서버 공용 키로 묻기. 답은 한 번에 온다(스트리밍 없음).
+  async function askServer(system, messages, maxTokens) {
+    var r;
+    try {
+      r = await fetch('/api/ai/claude', {
+        method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ app: 'bioinfo', system: system, messages: messages, max_tokens: maxTokens })
+      });
+    } catch (e) { throw new Error('답하는 서버에 닿지 못했습니다. 인터넷 연결을 확인하고 다시 물어보세요.'); }
+    var j = null;
+    try { j = await r.json(); } catch (e2) { /* 아래에서 처리 */ }
+    if (!r.ok || !j || !j.content) {
+      throw new Error((j && typeof j.error === 'string' && j.error) || ('서버가 답하지 않았습니다(' + r.status + '). 잠시 뒤에 다시 물어보세요.'));
+    }
+    return {
+      text: j.content.map(function (c) { return c.type === 'text' ? c.text : ''; }).join(''),
+      model: j.model, usage: j.usage
+    };
+  }
+
   async function errText(r) {
     var t = '';
     try { var j = await r.json(); t = (j.error && j.error.message) || JSON.stringify(j); }
@@ -278,7 +302,7 @@
       + '<div style="flex:1"><h2>물어보기</h2><span class="sub"></span></div>'
       + '<button class="ask-ico" data-a="new" type="button" title="대화 새로 시작" aria-label="대화 새로 시작">'
       + '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>'
-      + '<button class="ask-ico" data-a="cfg" type="button" title="설정 (열쇠·모델)" aria-label="설정">'
+      + '<button class="ask-ico" data-a="cfg" type="button" title="' + (SERVER ? '설정' : '설정 (열쇠·모델)') + '" aria-label="설정">'
       + '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3.1"/><path d="M19.4 15a1.6 1.6 0 0 0 .33 1.76l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.6 1.6 0 0 0-1.76-.33 1.6 1.6 0 0 0-.97 1.47V21a2 2 0 1 1-4 0v-.1A1.6 1.6 0 0 0 9.2 19.4a1.6 1.6 0 0 0-1.76.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.6 1.6 0 0 0 .33-1.76 1.6 1.6 0 0 0-1.47-.97H3a2 2 0 1 1 0-4h.1A1.6 1.6 0 0 0 4.6 9.2a1.6 1.6 0 0 0-.33-1.76l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.6 1.6 0 0 0 9 4.94h.08A1.6 1.6 0 0 0 10.5 3.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 .97 1.47 1.6 1.6 0 0 0 1.76-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.6 1.6 0 0 0-.33 1.76V9a1.6 1.6 0 0 0 1.47.97H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5.97z"/></svg></button>'
       + '<button class="ask-ico" data-a="close" type="button" title="닫기" aria-label="닫기">'
       + '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>'
@@ -341,9 +365,8 @@
     syncFab(); syncCover();
     requestAnimationFrame(function () { ui.panel.classList.add('open'); });
     paintLog();
-    if (!vault.has()) openCfg(true);
-    else if (vault.locked()) openCfg(false);
-    else ui.ta.focus();
+    if (ready()) ui.ta.focus();
+    else openCfg(!vault.has());
   }
   function closePanel() {
     if (!ui.panel) return;
@@ -360,7 +383,7 @@
 
   function paintLog() {
     var c = cfg.all(), name = (models.list().find(function (m) { return m.id === c.model; }) || {}).name || c.model;
-    ui.who.textContent = !vault.has() ? '열쇠 필요' : (vault.locked() ? '잠김 — 암호 문구 필요' : name);
+    ui.who.textContent = SERVER ? '' : !vault.has() ? '열쇠 필요' : (vault.locked() ? '잠김 — 암호 문구 필요' : name);
     if (!chat.length) {
       var pc = pageContext();
       var cur = window.BIM_CURRENT;
@@ -369,17 +392,17 @@
         : ['어떤 주제부터 하면 좋을까요?', '한 차시에 끝나는 주제는 뭐가 있나요?', '컴퓨터실 없이 할 수 있는 게 있나요?'];
       ui.log.innerHTML = '';
       var intro;
-      if (!vault.has()) {
+      if (!SERVER && !vault.has()) {
         intro = '아직 <b>API 열쇠</b>가 없습니다. 오른쪽 위 톱니바퀴를 눌러 넣어 주세요.<br>'
           + '열쇠는 이 브라우저에만 저장되고 다른 곳으로 올라가지 않습니다.';
-      } else if (vault.locked()) {
+      } else if (!SERVER && vault.locked()) {
         intro = '열쇠가 <b>암호 문구로 잠겨</b> 있습니다. 톱니바퀴를 눌러 암호 문구를 넣으면 질문할 수 있습니다.';
       } else {
         intro = '<b>' + esc(pc.where) + '</b> 에 대해 물어보세요.<br>매뉴얼 내용을 같이 읽고 답합니다.';
       }
       var e = el('div', { class: 'ask-empty' }, intro);
       var cw = el('div', { class: 'ask-chips' });
-      if (vault.has() && !vault.locked()) chips.forEach(function (q) {
+      if (ready()) chips.forEach(function (q) {
         var b = el('button', { type: 'button' }, esc(q));
         b.addEventListener('click', function () { ui.ta.value = q; submit(); });
         cw.appendChild(b);
@@ -416,10 +439,12 @@
     if (busy) return;
     var q = (ui.ta.value || '').trim();
     if (!q) return;
-    if (!vault.has()) { openCfg(true); return; }
-    var key;
-    try { key = await vault.get(); } catch (e) { key = null; }
-    if (!key) { openCfg(false, '먼저 암호 문구를 넣어 열쇠를 열어 주세요.'); return; }
+    var key = null;
+    if (!SERVER) {
+      if (!vault.has()) { openCfg(true); return; }
+      try { key = await vault.get(); } catch (e) { key = null; }
+      if (!key) { openCfg(false, '먼저 암호 문구를 넣어 열쇠를 열어 주세요.'); return; }
+    }
 
     ui.ta.value = ''; ui.ta.style.height = 'auto';
     chat.push({ role: 'user', content: q });
@@ -431,7 +456,17 @@
     ui.log.scrollTop = ui.log.scrollHeight;
 
     var c = cfg.all(), pc = pageContext(), text = '', usage = null;
+    var msgs = chat.filter(function (m) { return m.role === 'user' || m.role === 'assistant'; })
+      .map(function (m) { return { role: m.role, content: m.content }; });
     try {
+      if (SERVER) {
+        msgs = msgs.slice(-9);                       // 앞 대화는 최근 네 번 주고받은 것까지만
+        while (msgs[0].role !== 'user') msgs.shift();
+        var got = await askServer(systemPrompt(pc), msgs, c.maxTokens);
+        if (!got.text.trim()) throw new Error('빈 답이 돌아왔습니다. 설정에서 답변 길이를 늘려 보세요.');
+        chat.push({ role: 'assistant', content: got.text, usage: usageLine(got.model, got.usage) });
+        return;
+      }
       var r = await fetch(API + 'messages', {
         method: 'POST',
         headers: headers(key),
@@ -440,8 +475,7 @@
           max_tokens: c.maxTokens,
           system: systemPrompt(pc),
           stream: true,
-          messages: chat.filter(function (m) { return m.role === 'user' || m.role === 'assistant'; })
-            .map(function (m) { return { role: m.role, content: m.content }; })
+          messages: msgs
         })
       });
       if (!r.ok) throw new Error(await errText(r));
@@ -512,51 +546,57 @@
     var list = models.list();
     var H = [];
 
-    H.push('<h2>' + (firstTime ? 'API 열쇠 넣기' : '설정') + '</h2>');
-    H.push('<p class="lede">이 열쇠로 질문을 보냅니다. <b>열쇠는 이 브라우저에만</b> 저장되고, 깃허브나 다른 서버로 올라가지 않습니다. 질문은 이 브라우저에서 <code>api.anthropic.com</code> 으로 바로 갑니다.</p>');
-    H.push('<p class="ask-err"></p>');
-
-    // --- 열쇠
-    H.push('<div class="ask-field">');
-    if (has && !lockedNow) {
-      H.push('<label>API 열쇠</label>');
-      H.push('<div class="ask-saved"><span>저장돼 있습니다 <span class="k">····' + esc(b.tail) + '</span>'
-        + (b.pass ? ' · 암호 문구 걸림' : ' · 이 브라우저에서 바로 열림') + '</span>'
-        + '<button class="btn small" type="button" data-a="replace">바꾸기</button></div>');
-    } else if (lockedNow) {
-      H.push('<label for="ask-pass-unlock">암호 문구</label>');
-      H.push('<div class="ask-row"><input class="ask-in" id="ask-pass-unlock" type="password" autocomplete="current-password" placeholder="저장할 때 정한 암호 문구">'
-        + '<button class="btn primary small" type="button" data-a="unlock">열기</button></div>');
-      H.push('<p class="note">열쇠 <span class="k">····' + esc(b.tail) + '</span> 가 암호 문구로 잠겨 있습니다. '
-        + '<button type="button" data-a="replace" style="font:inherit;color:var(--accent);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline">암호 문구를 잊었으면 열쇠를 새로 넣으세요</button></p>');
+    if (SERVER) {
+      H.push('<h2>설정</h2>');
+      H.push('<p class="lede">열쇠를 넣지 않아도 바로 물어볼 수 있습니다. 모델은 서버가 고르고, 모두가 함께 쓰는 하루 질문 수에 상한이 있습니다.</p>');
+      H.push('<p class="ask-err"></p>');
     } else {
-      H.push('<label for="ask-key">API 열쇠</label>');
-      H.push('<input class="ask-in mono" id="ask-key" type="password" autocomplete="off" spellcheck="false" placeholder="sk-ant-…">');
-      H.push('<p class="note">Claude 콘솔(<code>console.anthropic.com</code>) → API Keys 에서 만든 열쇠를 붙여 넣으세요.</p>');
-      H.push('<div class="ask-opt"><input type="checkbox" id="ask-usepass"><div class="t"><b><label for="ask-usepass">암호 문구로 잠그기</label></b>'
-        + '<span>공용 컴퓨터라면 켜세요. 켜면 이 사이트를 열 때마다 암호 문구를 한 번 넣어야 하고, 대신 그 컴퓨터를 쓰는 다른 사람이 열쇠를 꺼낼 수 없습니다. '
-        + '끄면 바로 쓸 수 있지만, 그 컴퓨터를 쓸 수 있는 사람은 꺼낼 수 있습니다.</span></div></div>');
-      H.push('<div id="ask-passwrap" hidden><input class="ask-in" type="password" id="ask-pass" autocomplete="new-password" placeholder="암호 문구 (잊으면 열쇠를 다시 넣어야 합니다)"></div>');
-    }
-    H.push('</div>');
+      H.push('<h2>' + (firstTime ? 'API 열쇠 넣기' : '설정') + '</h2>');
+      H.push('<p class="lede">이 열쇠로 질문을 보냅니다. <b>열쇠는 이 브라우저에만</b> 저장되고, 깃허브나 다른 서버로 올라가지 않습니다. 질문은 이 브라우저에서 <code>api.anthropic.com</code> 으로 바로 갑니다.</p>');
+      H.push('<p class="ask-err"></p>');
 
-    // --- 모델
-    H.push('<div class="ask-field"><label for="ask-model">모델</label>');
-    H.push('<select class="ask-sel" id="ask-model">');
-    var seen = {};
-    list.forEach(function (m) {
-      if (seen[m.id]) return; seen[m.id] = 1;
-      var p = PRICE[m.id];
-      H.push('<option value="' + esc(m.id) + '"' + (m.id === c.model ? ' selected' : '') + '>'
-        + esc(m.name) + (p ? '  —  입력 $' + p[0] + ' / 출력 $' + p[1] + ' (백만 토큰당)' : '') + '</option>');
-    });
-    if (!seen[c.model]) H.push('<option value="' + esc(c.model) + '" selected>' + esc(c.model) + '</option>');
-    H.push('</select>');
-    H.push('<p class="note">질문 하나에 보통 매뉴얼 내용까지 3,000~6,000 토큰쯤 들어갑니다. '
-      + '수업에서 여러 번 물어볼 거라면 <b>Haiku</b>가 가장 저렴하고 빠릅니다. '
-      + '어려운 개념 질문은 <b>Sonnet</b> 이상을 권합니다. '
-      + '<button type="button" data-a="refresh" style="font:inherit;color:var(--accent);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline">목록 새로 받기</button></p>');
-    H.push('</div>');
+      // --- 열쇠
+      H.push('<div class="ask-field">');
+      if (has && !lockedNow) {
+        H.push('<label>API 열쇠</label>');
+        H.push('<div class="ask-saved"><span>저장돼 있습니다 <span class="k">····' + esc(b.tail) + '</span>'
+          + (b.pass ? ' · 암호 문구 걸림' : ' · 이 브라우저에서 바로 열림') + '</span>'
+          + '<button class="btn small" type="button" data-a="replace">바꾸기</button></div>');
+      } else if (lockedNow) {
+        H.push('<label for="ask-pass-unlock">암호 문구</label>');
+        H.push('<div class="ask-row"><input class="ask-in" id="ask-pass-unlock" type="password" autocomplete="current-password" placeholder="저장할 때 정한 암호 문구">'
+          + '<button class="btn primary small" type="button" data-a="unlock">열기</button></div>');
+        H.push('<p class="note">열쇠 <span class="k">····' + esc(b.tail) + '</span> 가 암호 문구로 잠겨 있습니다. '
+          + '<button type="button" data-a="replace" style="font:inherit;color:var(--accent);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline">암호 문구를 잊었으면 열쇠를 새로 넣으세요</button></p>');
+      } else {
+        H.push('<label for="ask-key">API 열쇠</label>');
+        H.push('<input class="ask-in mono" id="ask-key" type="password" autocomplete="off" spellcheck="false" placeholder="sk-ant-…">');
+        H.push('<p class="note">Claude 콘솔(<code>console.anthropic.com</code>) → API Keys 에서 만든 열쇠를 붙여 넣으세요.</p>');
+        H.push('<div class="ask-opt"><input type="checkbox" id="ask-usepass"><div class="t"><b><label for="ask-usepass">암호 문구로 잠그기</label></b>'
+          + '<span>공용 컴퓨터라면 켜세요. 켜면 이 사이트를 열 때마다 암호 문구를 한 번 넣어야 하고, 대신 그 컴퓨터를 쓰는 다른 사람이 열쇠를 꺼낼 수 없습니다. '
+          + '끄면 바로 쓸 수 있지만, 그 컴퓨터를 쓸 수 있는 사람은 꺼낼 수 있습니다.</span></div></div>');
+        H.push('<div id="ask-passwrap" hidden><input class="ask-in" type="password" id="ask-pass" autocomplete="new-password" placeholder="암호 문구 (잊으면 열쇠를 다시 넣어야 합니다)"></div>');
+      }
+      H.push('</div>');
+
+      // --- 모델
+      H.push('<div class="ask-field"><label for="ask-model">모델</label>');
+      H.push('<select class="ask-sel" id="ask-model">');
+      var seen = {};
+      list.forEach(function (m) {
+        if (seen[m.id]) return; seen[m.id] = 1;
+        var p = PRICE[m.id];
+        H.push('<option value="' + esc(m.id) + '"' + (m.id === c.model ? ' selected' : '') + '>'
+          + esc(m.name) + (p ? '  —  입력 $' + p[0] + ' / 출력 $' + p[1] + ' (백만 토큰당)' : '') + '</option>');
+      });
+      if (!seen[c.model]) H.push('<option value="' + esc(c.model) + '" selected>' + esc(c.model) + '</option>');
+      H.push('</select>');
+      H.push('<p class="note">질문 하나에 보통 매뉴얼 내용까지 3,000~6,000 토큰쯤 들어갑니다. '
+        + '수업에서 여러 번 물어볼 거라면 <b>Haiku</b>가 가장 저렴하고 빠릅니다. '
+        + '어려운 개념 질문은 <b>Sonnet</b> 이상을 권합니다. '
+        + '<button type="button" data-a="refresh" style="font:inherit;color:var(--accent);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline">목록 새로 받기</button></p>');
+      H.push('</div>');
+    }
 
     // --- 답변 길이
     H.push('<div class="ask-field"><label for="ask-max">답변 길이 상한</label>');
@@ -566,7 +606,7 @@
     });
     H.push('</select></div>');
 
-    H.push('<div class="ask-warn"><b>학생들에게 이 사이트를 그대로 쓰게 할 때</b>'
+    if (!SERVER) H.push('<div class="ask-warn"><b>학생들에게 이 사이트를 그대로 쓰게 할 때</b>'
       + '열쇠는 각 브라우저에 따로 넣어야 합니다. 선생님 열쇠를 학생 기기에 넣으면 그 학생이 열쇠를 꺼내 쓸 수 있고 요금이 선생님께 갑니다. '
       + '시연은 선생님 화면으로 하고, 학생이 각자 물어봐야 한다면 중간 서버를 하나 두는 쪽이 안전합니다.</div>');
 
@@ -627,7 +667,7 @@
 
       if (a === 'save') {
         var sel = ui.dlgIn.querySelector('#ask-model'), mx = ui.dlgIn.querySelector('#ask-max');
-        cfg.set({ model: sel.value, maxTokens: parseInt(mx.value, 10) || 1500 });
+        cfg.set({ model: sel ? sel.value : cfg.all().model, maxTokens: parseInt(mx.value, 10) || 1500 });
         var kin = ui.dlgIn.querySelector('#ask-key');
         if (kin) {
           var val = kin.value.trim();
