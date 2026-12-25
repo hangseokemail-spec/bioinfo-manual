@@ -101,7 +101,7 @@
           450,
           18
          ],
-         "t": "왜 T&gt;A 로 보일까",
+         "t": "왜 T&gt;A로 보일까",
          "d": "dbSNP는 <b>유전체 기준 가닥</b>으로 적습니다. HBB 유전자는 그 반대 가닥에 있어서, 유전자 기준의 <b>A&gt;T</b>가 여기서는 <b>T&gt;A</b>로 보입니다. 같은 변이입니다."
         },
         {
@@ -298,7 +298,7 @@
       },
       {
        "q": "동아시아(p ≈ 0)에서는?",
-       "a": "거의 전원이 GG이므로 성인 대부분이 유당불내증을 가집니다."
+       "a": "거의 전원이 GG이므로 성인 대부분이 유당불내증이 있습니다."
       }
      ]
     }
@@ -400,7 +400,7 @@
        "w": 650,
        "h": 330,
        "title": "Ensembl — Population genetics 표",
-       "bg": "<style>.mk{font:12px sans-serif;fill:#5a6a64}.mkb{font:600 12.5px sans-serif;fill:#13201b}.mkw{font:600 12px sans-serif;fill:#fff}.mkm{font:11px monospace;fill:#5a6a64}</style><rect x=\"0\" y=\"0\" width=\"650\" height=\"330\" fill=\"#fbfcfc\"/><rect x=\"0\" y=\"0\" width=\"650\" height=\"30\" fill=\"#0b6e69\"/><text class=\"mkw\" x=\"10\" y=\"19.0\">Ensembl  ·  Variant: rs4988235  ·  Population genetics</text><rect x=\"16\" y=\"40\" width=\"618\" height=\"34\" rx=\"4\" fill=\"#fff\" stroke=\"#d3dcd8\"/><text class=\"mkb\" x=\"25\" y=\"57\">Alleles:  G/A      Location: 2:135,851,076      Ancestral: G</text><rect x=\"16\" y=\"84\" width=\"618\" height=\"24\" fill=\"#f6f8f7\" stroke=\"#e5eae8\"/><text class=\"mkm\" x=\"24\" y=\"100.0\">Population                        | Allele: G | Allele: A | Genotypes</text><rect x=\"16\" y=\"112\" width=\"618\" height=\"24\" fill=\"#f6f8f7\" stroke=\"#e5eae8\"/><text class=\"mkm\" x=\"24\" y=\"128.0\">1000GENOMES:phase_3:ALL           |  0.839    |  0.161    | GG 0.70 GA 0.28 AA 0.02</text><rect x=\"16\" y=\"140\" width=\"618\" height=\"24\" fill=\"#f6f8f7\" stroke=\"#e5eae8\"/><text class=\"mkm\" x=\"24\" y=\"156.0\">1000GENOMES:phase_3:CEU (유럽계)   |  0.263    |  0.737    | GG 0.07 GA 0.39 AA 0.54</text><rect x=\"16\" y=\"168\" width=\"618\" height=\"24\" fill=\"#f6f8f7\" stroke=\"#e5eae8\"/><text class=\"mkm\" x=\"24\" y=\"184.0\">1000GENOMES:phase_3:TSI (이탈리아)  |  0.911    |  0.089    | GG 0.83 GA 0.16 AA 0.01</text><rect x=\"16\" y=\"196\" width=\"618\" height=\"24\" fill=\"#f6f8f7\" stroke=\"#e5eae8\"/><text class=\"mkm\" x=\"24\" y=\"212.0\">1000GENOMES:phase_3:CHB (중국)     |  1.000    |  0.000    | GG 1.00 GA 0.00 AA 0.00</text><rect x=\"16\" y=\"224\" width=\"618\" height=\"24\" fill=\"#f6f8f7\" stroke=\"#e5eae8\"/><text class=\"mkm\" x=\"24\" y=\"240.0\">1000GENOMES:phase_3:YRI (나이지리아) |  1.000    |  0.000    | GG 1.00 GA 0.00 AA 0.00</text><rect x=\"16\" y=\"262\" width=\"618\" height=\"56\" rx=\"4\" fill=\"#fff\" stroke=\"#d3dcd8\"/><text class=\"mkb\" x=\"25\" y=\"279\">주의</text><text class=\"mk\" x=\"26\" y=\"298\">표기가 C/T 가 아니라 G/A 입니다 — 참조 유전체가 반대 가닥이기 때문</text>",
+       "bg": "<style>.mk{font:12px sans-serif;fill:#5a6a64}.mkb{font:600 12.5px sans-serif;fill:#13201b}.mkw{font:600 12px sans-serif;fill:#fff}.mkm{font:11px monospace;fill:#5a6a64}</style><rect x=\"0\" y=\"0\" width=\"650\" height=\"330\" fill=\"#fbfcfc\"/><rect x=\"0\" y=\"0\" width=\"650\" height=\"30\" fill=\"#0b6e69\"/><text class=\"mkw\" x=\"10\" y=\"19.0\">Ensembl  ·  Variant: rs4988235  ·  Population genetics</text><rect x=\"16\" y=\"40\" width=\"618\" height=\"34\" rx=\"4\" fill=\"#fff\" stroke=\"#d3dcd8\"/><text class=\"mkb\" x=\"25\" y=\"57\">Alleles:  G/A      Location: 2:135,851,076      Ancestral: G</text><rect x=\"16\" y=\"84\" width=\"618\" height=\"24\" fill=\"#f6f8f7\" stroke=\"#e5eae8\"/><text class=\"mkm\" x=\"24\" y=\"100.0\">Population                        | Allele: G | Allele: A | Genotypes</text><rect x=\"16\" y=\"112\" width=\"618\" height=\"24\" fill=\"#f6f8f7\" stroke=\"#e5eae8\"/><text class=\"mkm\" x=\"24\" y=\"128.0\">1000GENOMES:phase_3:ALL           |  0.839    |  0.161    | GG 0.70 GA 0.28 AA 0.02</text><rect x=\"16\" y=\"140\" width=\"618\" height=\"24\" fill=\"#f6f8f7\" stroke=\"#e5eae8\"/><text class=\"mkm\" x=\"24\" y=\"156.0\">1000GENOMES:phase_3:CEU (유럽계)   |  0.263    |  0.737    | GG 0.07 GA 0.39 AA 0.54</text><rect x=\"16\" y=\"168\" width=\"618\" height=\"24\" fill=\"#f6f8f7\" stroke=\"#e5eae8\"/><text class=\"mkm\" x=\"24\" y=\"184.0\">1000GENOMES:phase_3:TSI (이탈리아)  |  0.911    |  0.089    | GG 0.83 GA 0.16 AA 0.01</text><rect x=\"16\" y=\"196\" width=\"618\" height=\"24\" fill=\"#f6f8f7\" stroke=\"#e5eae8\"/><text class=\"mkm\" x=\"24\" y=\"212.0\">1000GENOMES:phase_3:CHB (중국)     |  1.000    |  0.000    | GG 1.00 GA 0.00 AA 0.00</text><rect x=\"16\" y=\"224\" width=\"618\" height=\"24\" fill=\"#f6f8f7\" stroke=\"#e5eae8\"/><text class=\"mkm\" x=\"24\" y=\"240.0\">1000GENOMES:phase_3:YRI (나이지리아) |  1.000    |  0.000    | GG 1.00 GA 0.00 AA 0.00</text><rect x=\"16\" y=\"262\" width=\"618\" height=\"56\" rx=\"4\" fill=\"#fff\" stroke=\"#d3dcd8\"/><text class=\"mkb\" x=\"25\" y=\"279\">주의</text><text class=\"mk\" x=\"26\" y=\"298\">표기가 C/T가 아니라 G/A입니다 — 참조 유전체가 반대 가닥이기 때문</text>",
        "steps": [
         {
          "box": [
@@ -440,7 +440,7 @@
           52
          ],
          "t": "같은 '유럽'도 다릅니다",
-         "d": "유럽계 미국인(CEU)은 74%인데 이탈리아 토스카나(TSI)는 9%입니다. <b>'유럽인은 우유를 소화한다'는 말이 왜 거친 요약인지</b>가 이 두 줄에 그대로 나옵니다."
+         "d": "유럽계 미국인(CEU)은 74%인데 이탈리아 토스카나(TSI)는 9%입니다. <b>'유럽인은 우유를 소화한다'는 말이 왜 지나친 단순화인지</b>가 이 두 줄에 그대로 드러납니다."
         },
         {
          "box": [
@@ -460,7 +460,7 @@
           148
          ],
          "t": "Genotypes 열",
-         "d": "유전자형 비율입니다. 하디·바인베르크 계산을 검산할 때 씁니다 — 빈도에서 계산한 값과 실제 관측값을 비교해 보세요."
+         "d": "유전자형 비율입니다. 하디-바인베르크 계산을 검산할 때 씁니다 — 빈도에서 계산한 값과 실제 관측값을 비교해 보세요."
         }
        ]
       }
@@ -494,7 +494,7 @@
         {
          "text": "유럽인은 우유를 소화할 수 있다.",
          "answer": "고쳐야 한다",
-         "why": "토스카나(TSI)는 9%입니다. ‘유럽인’이라는 묶음 자체가 너무 거칩니다."
+         "why": "토스카나(TSI)는 9%입니다. ‘유럽인’이라는 묶음 자체가 너무 큽니다."
         },
         {
          "text": "중국인은 유당 분해 지속 유전자가 없다.",
@@ -608,7 +608,7 @@
    }
   ],
   "pitfalls": [
-   "집단 빈도 자료를 특정 민족에 대한 단정으로 쓰지 않도록 반드시 짚어 주세요. 2차시 STEP 05가 그 장치입니다.",
+   "집단 빈도 자료를 특정 민족에 대한 단정으로 쓰지 않도록 반드시 짚어 주세요. 2차시 STEP 05가 이를 다루는 단계입니다.",
    "빈도가 0인 집단은 표에 표시되지 않을 수 있습니다. ‘없음 = 0’임을 안내하세요."
   ],
   "assess": "집단 2개의 빈도에서 GG 비율을 계산하고, 차이의 원인과 해석의 한계를 서술.",

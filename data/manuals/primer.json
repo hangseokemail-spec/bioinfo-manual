@@ -90,7 +90,7 @@
      "sim": {
       "id": "translator",
       "title": "역상보를 직접 만들어 보기",
-      "hint": "R 프라이머가 뜬 자리의 <b>원본(+) 가닥</b> 22염기입니다. 아래 ‘3′→5′ 읽기틀’ 줄이 바로 반대 가닥입니다. R 프라이머가 이 서열을 거꾸로 뒤집고 상보 염기로 바꾼 것(역상보)인지 눈으로 맞춰 보세요.",
+      "hint": "R 프라이머를 만든 자리의 <b>원본(+) 가닥</b> 22염기입니다. 아래 ‘3′→5′ 읽기틀’ 줄이 바로 반대 가닥입니다. R 프라이머가 이 서열을 거꾸로 뒤집고 상보 염기로 바꾼 것(역상보)인지 눈으로 맞춰 보세요.",
       "opts": {
        "seq": "GGAAGCGTTCAACTAGCAGACC",
        "reverse": true,
@@ -249,7 +249,7 @@
      "sim": {
       "id": "primer-check",
       "title": "자동 설계 결과를 내 손으로 검산하기",
-      "hint": "Primer-BLAST가 내놓은 1위 쌍이 이미 들어 있습니다. [검사] 결과를 읽어 보세요 — F는 Tm 58.4°C·GC 54.5%, R은 Tm 58.6°C·GC 54.5%로 <b>Tm 차이가 0.2°C</b>뿐이고 둘 다 3′끝이 G/C이며, 산물은 <b>454bp</b>입니다. 값을 일부러 망쳐 보세요: R의 뒤쪽 10글자를 지우면 Tm이 뚝 떨어지고, F를 AAAATTTAAATTTAAATTTAAA로 바꾸면 GC가 0%가 되어 경고가 뜹니다. 자동 설계를 믿더라도 <b>왜 통과했는지는 설명할 수 있어야</b> 합니다.",
+      "hint": "Primer-BLAST가 내놓은 1위 쌍이 이미 들어 있습니다. [검사] 결과를 읽어 보세요 — F는 Tm 58.4°C·GC 54.5%, R은 Tm 58.6°C·GC 54.5%로 <b>Tm 차이가 0.2°C</b>뿐이고 둘 다 3′ 끝이 G/C이며, 산물은 <b>454bp</b>입니다. 값을 일부러 망쳐 보세요: R의 뒤쪽 10글자를 지우면 Tm이 뚝 떨어지고, F를 AAAATTTAAATTTAAATTTAAA로 바꾸면 GC가 0%가 되어 경고가 뜹니다. 자동 설계를 믿더라도 <b>왜 통과했는지는 설명할 수 있어야</b> 합니다.",
       "opts": {
        "template": "ATGAGTAAAGGAGAAGAACTTTTCACTGGAGTTGTCCCAATTCTTGTTGAATTAGATGGTGATGTTAATGGGCACAAATTTTCTGTCAGTGGAGAGGGTGAAGGTGATGCAACATACGGAAAACTTACCCTTAAATTTATTTGCACTACTGGAAAACTACCTGTTCCATGGCCAACACTTGTCACTACTTTCTCTTATGGTGTTCAATGCTTTTCAAGATACCCAGATCATATGAAACAGCATGACTTTTTCAAGAGTGCCATGCCCGAAGGTTATGTACAGGAAAGAACTATATTTTTCAAAGATGACGGGAACTACAAGACACGTGCTGAAGTCAAGTTTGAAGGTGATACCCTTGTTAATAGAATCGAGTTAAAAGGTATTGATTTTAAAGAAGATGGAAACATTCTTGGACACAAATTGGAATACAACTATAACTCACACAATGTATACATCATGGCAGACAAACAAAAGAATGGAATCAAAGTTAACTTCAAAATTAGACACAACATTGAAGATGGAAGCGTTCAACTAGCAGACCATTATCAACAAAATACTCCAATTGGCGATGGCCCTGTCCTTTTACCAGACAACCATTACCTGTCCACACAATCTGCCCTTTCGAAAGATCCCAACGAAAAGAGAGACCACATGGTCCTTCTTGAGTTTGTAACAGCTGCTGGGATTACACATGGCATGGATGAACTATACAAATAA",
        "fwd": "AGTGGAGAGGGTGAAGGTGATG",

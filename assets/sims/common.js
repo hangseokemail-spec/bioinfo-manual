@@ -416,7 +416,7 @@
       const [a, b] = clusters.length > 1 ? minPair() : [-1, -1];
       el.querySelector('.cs-mat').innerHTML = '<tr><th></th>' + clusters.map((c) => '<th>' + esc(c.name) + '</th>').join('') + '</tr>' +
         clusters.map((c, i) => '<tr><th>' + esc(c.name) + '</th>' + D[i].map((v, j) => '<td class="' + ((i === a && j === b) || (i === b && j === a) ? 'min' : '') + '">' + (i === j ? '–' : v.toFixed(1)) + '</td>').join('') + '</tr>').join('');
-      el.querySelector('.cs-info').innerHTML = clusters.length > 1 ? '표에서 가장 작은 거리(분홍)를 가진 두 무리를 묶습니다. 묶은 뒤에는 두 무리의 평균 거리로 표를 다시 계산합니다.' + (steps.length ? '<br>지금까지: ' + steps.join(' → ') : '') : '<b>완성!</b> 묶은 순서: ' + steps.join(' → ');
+      el.querySelector('.cs-info').innerHTML = clusters.length > 1 ? '표에서 거리(분홍)가 가장 작은 두 무리를 묶습니다. 묶은 뒤에는 두 무리의 평균 거리로 표를 다시 계산합니다.' + (steps.length ? '<br>지금까지: ' + steps.join(' → ') : '') : '<b>완성!</b> 묶은 순서: ' + steps.join(' → ');
       // tree
       const leaves = []; const collect = (n) => { if (!n.kids) leaves.push(n); else n.kids.forEach(collect); };
       clusters.forEach(collect);

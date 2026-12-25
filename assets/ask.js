@@ -169,7 +169,7 @@
         method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' },
         body: JSON.stringify({ app: 'bioinfo', system: system, messages: messages, max_tokens: maxTokens })
       });
-    } catch (e) { throw new Error('답하는 서버에 닿지 못했습니다. 인터넷 연결을 확인하고 다시 물어보세요.'); }
+    } catch (e) { throw new Error('답하는 서버에 연결하지 못했습니다. 인터넷 연결을 확인하고 다시 물어보세요.'); }
     var j = null;
     try { j = await r.json(); } catch (e2) { /* 아래에서 처리 */ }
     if (!r.ok || !j || !j.content) {
@@ -240,6 +240,7 @@
       '답할 때 지키는 것:',
       '- 한국어로, 일반생물학 수준으로 답합니다. 대학원 용어를 쓸 때는 한 줄로 뜻을 붙입니다.',
       '- 짧게 답합니다. 보통 3~6문장. 좁은 화면에서 읽으므로 긴 글은 읽히지 않습니다.',
+      '- 평소에 쓰는 자연스러운 한국어로 씁니다. 영어를 직역한 말투("~을 가지고 있습니다", "서버에 닿다", "도구가 돈다")는 쓰지 않고, 영문 뒤 조사는 붙여 씁니다.',
       '- 단계를 안내할 때만 번호 목록을 쓰고, 설명은 줄글로 합니다.',
       '- 아래 매뉴얼 내용에 답이 있으면 그것을 근거로 답하고, 몇 번 단계를 보라고 알려 줍니다.',
       '- 매뉴얼에 없는 것은 일반 지식으로 답해도 되지만, 매뉴얼에 없는 내용이라고 한 줄 밝힙니다.',
@@ -512,7 +513,7 @@
     } catch (e) {
       var msg = String((e && e.message) || e);
       if (/Failed to fetch|NetworkError|load failed/i.test(msg)) {
-        msg = '네트워크에 닿지 못했습니다. 인터넷 연결을 확인하거나, 학교 방화벽이 api.anthropic.com 을 막고 있는지 확인해 주세요. (원래 메시지: ' + msg + ')';
+        msg = '네트워크에 연결하지 못했습니다. 인터넷 연결을 확인하거나, 학교 방화벽이 api.anthropic.com 을 막고 있는지 확인해 주세요. (원래 메시지: ' + msg + ')';
       }
       chat.push({ role: 'error', content: msg });
     } finally {
@@ -607,7 +608,7 @@
     H.push('</select></div>');
 
     if (!SERVER) H.push('<div class="ask-warn"><b>학생들에게 이 사이트를 그대로 쓰게 할 때</b>'
-      + '열쇠는 각 브라우저에 따로 넣어야 합니다. 선생님 열쇠를 학생 기기에 넣으면 그 학생이 열쇠를 꺼내 쓸 수 있고 요금이 선생님께 갑니다. '
+      + '열쇠는 각 브라우저에 따로 넣어야 합니다. 선생님 열쇠를 학생 기기에 넣으면 그 학생이 열쇠를 꺼내 쓸 수 있고 요금이 선생님께 청구됩니다. '
       + '시연은 선생님 화면으로 하고, 학생이 각자 물어봐야 한다면 중간 서버를 하나 두는 쪽이 안전합니다.</div>');
 
     H.push('<div class="ask-dlg-btns">');
