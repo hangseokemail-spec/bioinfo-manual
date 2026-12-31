@@ -8,9 +8,8 @@
   const app = document.getElementById('app');
   const cm = document.getElementById('classmode');
   const toastEl = document.getElementById('toast');
-  const TAB_THRESHOLD = 6; // 주제가 6개를 넘으면 분류별 탭으로 나눈다
 
-  const state = { topics: null, cats: [], tab: null, manuals: {}, loadedScripts: {}, primer: null };
+  const state = { topics: null, cats: [], filter: '', pics: null, manuals: {}, loadedScripts: {}, primer: null };
 
   // ---------- storage (optional; page works without it) ----------
   const store = {
@@ -74,102 +73,75 @@
   }
 
   // ---------- home ----------
-  const RIBBON = [['ATG', 'M'], ['GCC', 'A'], ['GAG', 'E'], ['GTG', 'V'], ['TTG', 'L'], ['CGG', 'R'], ['ACG', 'T'], ['CTG', 'L'], ['GCC', 'A'], ['GGA', 'G'], ['AAA', 'K'], ['CCA', 'P'], ['AAA', 'K'], ['TGC', 'C'], ['CAC', 'H'], ['GCA', 'A'], ['CTT', 'L'], ['CGA', 'R'], ['CCT', 'P'], ['ATG', 'M'], ['ATC', 'I'], ['CTT', 'L']];
-  function ribbonHTML() {
-    return RIBBON.map(([c, a], i) => '<span class="codon" data-i="' + i + '"><b>' + c.split('').map((n) => '<span class="n-' + n + '">' + n + '</span>').join('') + '</b><i>' + a + '</i></span>').join('');
-  }
-  function animateRibbon(root) {
-    const codons = root.querySelectorAll('.codon');
-    if (!codons.length) return;
-    let i = 0;
-    codons[0].classList.add('on');
-    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    clearInterval(animateRibbon._t);
-    animateRibbon._t = setInterval(() => {
-      if (!document.body.contains(codons[0])) { clearInterval(animateRibbon._t); return; }
-      codons[i].classList.remove('on'); i = (i + 1) % codons.length; codons[i].classList.add('on');
-    }, 900);
+  // 첫 화면: 주제마다 그림 하나, 누르면 바로 그 매뉴얼이 열린다. 그림은 assets/home/ (출처는 그 폴더의 출처.md)
+  // 인슐린 B사슬 23~30번과 A사슬: 사람과 다른 글자만 칠한다
+  const INSULIN = [['사람', 'GFFYTPKT', 'GIVEQCCTSICSLYQLENYCN'], ['돼지', 'GFFYTPKA', 'GIVEQCCTSICSLYQLENYCN'], ['소', 'GFFYTPKA', 'GIVEQCCASVCSLYQLENYCN']];
+  function insulinHTML() {
+    const mark = (s, base) => s.split('').map((c, i) => c === base[i] ? c : '<i>' + c + '</i>').join('');
+    return '<div class="pick-seq" aria-hidden="true"><div class="pick-seq-top"><b></b><span class="n8"><small>B사슬 끝</small></span><span class="n21"><small>A사슬</small></span></div>' + INSULIN.map((r) => '<div><b>' + r[0] + '</b><span>' + mark(r[1], INSULIN[0][1]) + '</span><span>' + mark(r[2], INSULIN[0][2]) + '</span></div>').join('') + '</div>';
   }
 
   function renderHome() {
     window.BIM_CURRENT = null;
     document.title = '바이오인포매틱스 실습 매뉴얼';
-    const t = state.topics;
-    const ready = t.filter((x) => x.status === 'ready').length;
-    const main = h('main', { id: 'main', class: 'wrap' });
-    main.innerHTML =
-      '<div class="home-top"><header class="masthead">' +
-      '  <p class="eyebrow">Bioinformatics Lab Manual · 과학고 생명과학</p>' +
-      '  <h1>바이오인포매틱스 실습 매뉴얼</h1>' +
-      '  <p class="lede">웹브라우저만 있으면 따라 할 수 있는 ' + t.length + '가지 탐구입니다. 카드를 누르면 어디에 쓰는지, 무엇을 알 수 있는지, 그리고 화면을 보며 그대로 따라 하는 단계별 매뉴얼이 나옵니다. 지금 ' + ready + '개의 매뉴얼을 쓸 수 있습니다.</p>' +
-      '  <div class="ribbon" aria-hidden="true">' + ribbonHTML() + '</div>' +
-      '</header>' +
-      '<section class="howto" aria-label="수업에서 쓰는 법">' +
-      '  <div><b>01 · 시연</b><p>교사가 <span class="ui">수업 모드</span>로 한 단계씩 화면에 크게 띄웁니다.</p></div>' +
-      '  <div><b>02 · 따라하기</b><p>학생은 각자 기기에서 같은 단계를 열어 번호 순서대로 클릭합니다.</p></div>' +
-      '  <div><b>03 · 확인·기록</b><p>‘이렇게 보이면 성공’으로 확인하고, 어려운 부분은 시뮬레이터로 연습합니다.</p></div>' +
-      '</section></div>';
+    document.body.classList.add('at-home');
+    const t = state.topics.filter((x) => x.status === 'ready').sort((a, b) => a.no - b.no);
+    const main = h('main', { id: 'main', class: 'home' });
+    main.innerHTML = '<header><h1>바이오인포매틱스 실습 매뉴얼</h1></header>';
 
-    const useTabs = t.length > TAB_THRESHOLD;
-    const gridWrap = h('div');
-    if (useTabs) {
-      if (!state.tab || !state.cats.find((c) => c.id === state.tab)) state.tab = store.get('tab', state.cats[0].id);
-      if (!state.cats.find((c) => c.id === state.tab)) state.tab = state.cats[0].id;
-      const tabs = h('div', { class: 'tabs', role: 'tablist', 'aria-label': '분류' });
-      state.cats.forEach((c) => {
-        const n = t.filter((x) => x.cat === c.id).length;
-        const b = h('button', { class: 'tab', role: 'tab', id: 'tab-' + c.id, 'aria-selected': c.id === state.tab ? 'true' : 'false', 'aria-controls': 'cards' },
-          esc(c.name) + '<span class="count">' + n + '</span>');
-        b.addEventListener('click', () => { state.tab = c.id; store.set('tab', c.id); renderHome(); document.getElementById('tab-' + c.id).focus(); });
-        tabs.appendChild(b);
-      });
-      tabs.addEventListener('keydown', (e) => {
-        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-        const i = state.cats.findIndex((c) => c.id === state.tab);
-        const ni = (i + (e.key === 'ArrowRight' ? 1 : state.cats.length - 1)) % state.cats.length;
-        state.tab = state.cats[ni].id; store.set('tab', state.tab); renderHome(); document.getElementById('tab-' + state.tab).focus();
-      });
-      main.appendChild(tabs);
+    const grid = h('div', { class: 'picks', id: 'picks' });
+    t.forEach((x) => grid.appendChild(pick(x)));
+
+    // 고르기: 남은 그림의 자리는 그대로 두고 나머지만 흐리게 한다
+    const opts = [['', '전체']].concat(state.cats.map((c) => ['cat:' + c.id, c.name]), [['ses:1', '1차시'], ['ses:2', '2차시']]);
+    const bar = h('div', { class: 'home-filter', role: 'group', 'aria-label': '주제 고르기' });
+    const mark = h('span', { class: 'home-mark', 'aria-hidden': 'true' });
+    const buttons = opts.map(([key, name]) => {
+      const b = h('button', { type: 'button', 'aria-pressed': 'false' }, esc(name));
+      b.addEventListener('click', () => { choose(key); if (window.innerWidth <= 820) window.scrollTo(0, 0); });
+      bar.appendChild(b);
+      return b;
+    });
+    bar.appendChild(mark);
+    function place() {
+      const b = buttons.find((x) => x.getAttribute('aria-pressed') === 'true');
+      mark.style.left = b.offsetLeft + 'px'; mark.style.width = b.offsetWidth + 'px';
     }
-    const list = useTabs ? t.filter((x) => x.cat === state.tab) : t;
-    const grid = h('div', { class: 'grid' + (list.length <= 6 ? ' few n' + list.length : ''), id: 'cards', role: useTabs ? 'tabpanel' : null, 'aria-labelledby': useTabs ? 'tab-' + state.tab : null });
-    list.forEach((x) => grid.appendChild(card(x)));
-    gridWrap.appendChild(grid);
-    const note = h('div', { class: 'soon-note', hidden: true, id: 'soon-note' });
-    gridWrap.appendChild(note);
-    main.appendChild(gridWrap);
-    main.appendChild(h('footer', { class: 'footer' },
-      '<span>매뉴얼 데이터: <code>data/manuals/</code> 폴더의 JSON 파일</span><span>외부 도구는 각 기관의 무료 공개 서비스입니다 (NCBI, EMBL-EBI, RCSB PDB 등)</span>'));
+    function choose(key) {
+      state.filter = key;
+      const [k, v] = key.split(':');
+      buttons.forEach((b, i) => b.setAttribute('aria-pressed', opts[i][0] === key ? 'true' : 'false'));
+      grid.querySelectorAll('.pick').forEach((el) => {
+        const off = !!k && el.dataset[k] !== v;
+        el.classList.toggle('off', off);
+        el.tabIndex = off ? -1 : 0;
+        el.setAttribute('aria-hidden', off ? 'true' : 'false');
+      });
+      place();
+    }
+    const nav = h('nav', { class: 'home-nav' });
+    nav.appendChild(bar);
+    main.append(nav, grid);
     app.replaceChildren(main);
-    animateRibbon(main);
+    choose(opts.some((o) => o[0] === state.filter) ? state.filter : '');
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (document.body.contains(bar)) place(); });
+    window.onresize = () => { if (document.body.contains(bar)) place(); };
     window.scrollTo(0, 0);
   }
 
-  function card(x) {
-    const ready = x.status === 'ready';
-    const b = h('button', { class: 'card ' + (ready ? 'ready' : 'soon'), 'aria-label': x.no + '번 ' + x.title + (ready ? '' : ' (제작 예정)') });
-    b.innerHTML =
-      '<div class="card-top"><span class="card-no">#' + String(x.no).padStart(2, '0') + '</span>' +
-      '<span class="pill ' + (ready ? 'ready' : 'soon') + '">' + (ready ? '매뉴얼 있음' : '제작 예정') + '</span></div>' +
-      '<h3>' + esc(x.title) + '</h3>' +
-      '<dl><div><dt>어디에 쓰나</dt><dd>' + esc(x.use) + '</dd></div><div><dt>무엇을 알 수 있나</dt><dd>' + esc(x.learn) + '</dd></div></dl>' +
-      (x.steps ? '<ol class="steps-in">' + x.steps.map((s) => '<li>' + esc(s) + '</li>').join('') + '</ol>' : '') +
-      '<div class="chips">' + (x.videos ? '<span class="chip vid">▶ 영상 ' + x.videos + '편</span>' : '') +
-      '<span class="chip">' + x.sessions + '차시</span><span class="chip"><span class="level" aria-hidden="true">' + levelDots(x.level) + '</span> ' + levelName(x.level) + '</span>' +
-      (x.tools || []).slice(0, 3).map((tl) => '<span class="chip">' + esc(tl) + '</span>').join('') + '</div>';
-    b.addEventListener('click', () => {
-      if (ready) { location.hash = x.id; return; }
-      const n = document.getElementById('soon-note');
-      n.hidden = false;
-      n.innerHTML = '<b>#' + String(x.no).padStart(2, '0') + ' ' + esc(x.title) + '</b> 매뉴얼은 제작 중입니다. 계획된 활동: ' + esc(x.plan || x.learn);
-      n.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
-    });
-    return b;
+  function pick(x) {
+    const size = x.id === 'insulin' ? ' lead' : x.id === 'primer' ? ' wide' : '';
+    const svg = state.pics && state.pics[x.id];
+    return h('a', { class: 'pick' + size, href: '#' + x.id, 'data-cat': x.cat, 'data-ses': String(x.sessions) },
+      '<div class="pick-pic">' + (svg || '<img alt="" src="assets/home/' + esc(x.id) + '.webp">') + (x.id === 'covid' ? '<em>501번 자리</em>' : '') + '</div>' +
+      (x.id === 'insulin' ? insulinHTML() : '') +
+      '<div class="pick-text"><h2>' + esc(x.title) + '</h2><p><b>' + x.no + '번</b>' + x.sessions + '차시 ' + levelName(x.level) + '</p></div>');
   }
 
   // ---------- manual ----------
   async function renderManual(id) {
     const topic = state.topics.find((t) => t.id === id);
+    document.body.classList.remove('at-home');
     app.replaceChildren(h('main', { id: 'main', class: 'wrap' }, '<p class="loading">매뉴얼을 불러오는 중입니다…</p>'));
     let m;
     try {
@@ -539,6 +511,7 @@
     try {
       const d = await loadJSON('data/topics.json');
       state.topics = d.topics; state.cats = d.categories;
+      try { state.pics = await loadJSON('assets/home/svg.json'); } catch (e) { state.pics = null; }
       try { state.primer = await loadJSON('data/primer.json'); } catch (e) { state.primer = null; }
     } catch (e) {
       app.replaceChildren(h('main', { id: 'main', class: 'wrap' }, '<p class="loading">주제 목록(data/topics.json)을 불러오지 못했습니다. 파일을 직접 열었다면 웹 서버(GitHub Pages 등)로 열어 주세요.</p>'));
