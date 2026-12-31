@@ -35,15 +35,22 @@ async def main():
             # 홈
             errs.clear()
             await pg.goto(f'http://localhost:{PORT}/', wait_until='networkidle')
-            tabs = await pg.locator('.tabs button, [role=tab]').count()
-            total = 0
-            for i in range(tabs):
-                await pg.locator('.tabs button, [role=tab]').nth(i).click()
-                await pg.wait_for_timeout(200)
-                total += await pg.locator('.card').count()
-            print(f'홈: 탭 {tabs}개, 전체 카드 {total}개' + (f'  ⚠ {errs}' if errs else '  ✓'))
-            if errs or total != 20:
-                fails.append(('home', errs or f'카드 합계 {total}개'))
+            # 갈래를 하나씩 눌러 켜진 주제를 더하면 20개, 그림은 하나도 빠지지 않아야 한다
+            btns = pg.locator('.home-filter button')
+            cats = len(topics['categories'])
+            shown = []
+            for i in range(cats + 1):
+                await btns.nth(i).click()
+                await pg.wait_for_timeout(300)
+                shown.append(await pg.locator('.pick:not(.off)').count())
+            await btns.nth(0).click()
+            total = sum(shown[1:])
+            nopic = await pg.evaluate("""() => [...document.querySelectorAll('.pick')].filter((e) => {
+                const g = e.querySelector('.pick-pic > img'); return g ? !g.naturalWidth : !e.querySelector('.pick-pic > svg'); }).map((e) => e.hash)""")
+            good = not errs and total == 20 and shown[0] == 20 and all(shown) and not nopic
+            print(f'홈: 전체 {shown[0]}개, 갈래별 {shown[1:]}, 그림 없는 주제 {nopic}' + ('  ✓' if good else f'  ⚠ {errs}'))
+            if not good:
+                fails.append(('home', errs, shown, nopic))
             for tid in ids:
                 errs.clear()
                 await pg.goto(f'http://localhost:{PORT}/#{tid}', wait_until='networkidle')
